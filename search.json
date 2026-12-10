@@ -321,7 +321,7 @@
     "href": "index.html#how-to-use-this-site",
     "title": "Quantum Topological Data Analysis",
     "section": "How to use this site",
-    "text": "How to use this site\n\nLectures walk through the primary papers in their original order of appearance, grouping (a) the pipeline, (b) the foundational papers, (c) the advantage debate, (d) the current research frontier.\nLab 1 implements a toy LGZ-style algorithm in Qiskit on a 3-vertex simplicial complex — enough to see the mechanics; not enough to argue advantage.\nResources is the page you will return to. It is the curated reading pathway.",
+    "text": "How to use this site\n\n\n1\n\nLectures\n\n\nMathematical content with figures, proofs, and small illustrative computations.\n\n\n\n2\n\nLabs\n\n\nRunnable notebooks you can re-use on your own data.\n\n\n\n3\n\nExercises\n\n\nTwelve problems with solutions — click Random exercise for a shuffled draw.",
     "crumbs": [
       "Overview"
     ]
