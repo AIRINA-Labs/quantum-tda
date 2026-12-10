@@ -1,0 +1,20 @@
+---
+title: "3 · Lloyd, Garnerone & Zanardi (2016)"
+subtitle: "The foundational quantum-TDA algorithm"
+author: "AIRINA Labs"
+date: last-modified
+---
+
+**Reference.** Lloyd, S., Garnerone, S., & Zanardi, P. (2016). *Quantum algorithms for topological and geometric analysis of data.* Nature Communications 7, 10138. [DOI: 10.1038/ncomms10138](https://doi.org/10.1038/ncomms10138). Open access.
+
+## The claim
+
+An efficient quantum algorithm for estimating **normalised Betti numbers** of simplicial complexes built from point-cloud data, with running time polynomial in the number of points, the homology dimension, and the inverse accuracy.
+
+*To be written: the three subroutines (Grover-style simplex membership, mixed-state preparation, phase estimation on the combinatorial Laplacian) · exact statement of the complexity theorem · what the normalisation hides · the implicit input-model assumption that distinguishes LGZ from a problem-solving algorithm.*
+
+## Why it matters
+
+LGZ was the first paper to argue a **polynomial-vs-combinatorial** separation for a natural learning-adjacent task, and it set the vocabulary (clique-dense inputs, normalised Betti, Laplacian spectrum) that every subsequent paper uses.
+
+→ [Lecture 4 · Hayakawa (2022)](04-hayakawa-2022.qmd)

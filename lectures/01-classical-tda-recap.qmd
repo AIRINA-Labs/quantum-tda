@@ -1,0 +1,23 @@
+---
+title: "1 · Classical TDA recap"
+subtitle: "Just enough to compare against the quantum algorithms"
+author: "AIRINA Labs"
+date: last-modified
+---
+
+This lecture is deliberately a compact pointer to the full [AIRINA Labs TDA course](https://airina-labs.github.io/tda/). If you have read Chazal & Michel's survey, you can skip to Lecture 2.
+
+## The four objects you need
+
+1. **Simplicial complex** — combinatorial structure built from the data at a scale $\varepsilon$.
+2. **Filtration** — nested sequence $K_0 \subseteq K_1 \subseteq \cdots$ as $\varepsilon$ grows.
+3. **Boundary operator $\partial_k$** — linear map $C_k \to C_{k-1}$ with $\partial \circ \partial = 0$.
+4. **Persistent Betti numbers** — $\beta_k^{i,j} = \mathrm{rank}\bigl(\mathrm{im}(H_k(K_i) \to H_k(K_j))\bigr)$.
+
+## The classical cost
+
+Standard boundary-matrix reduction runs in $O(n^3)$ for $n$ simplices worst case, near-linear in practice on sparse filtrations typical of applied TDA. **The scaling wall is the number of simplices, not the number of points.** For $n$ points in general position in $\mathbb{R}^d$ at useful $\varepsilon$, $|VR(X, \varepsilon)| \in O(n^d)$ — the **clique count** explodes combinatorially.
+
+This is the wall quantum TDA tries to climb.
+
+→ [Lecture 2 · The quantum-TDA pipeline](02-quantum-tda-pipeline.qmd)

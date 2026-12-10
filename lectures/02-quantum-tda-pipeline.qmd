@@ -1,0 +1,21 @@
+---
+title: "2 · The quantum-TDA pipeline"
+subtitle: "From a dataset to a quantum circuit that spits out a Betti-number estimate"
+author: "AIRINA Labs"
+date: last-modified
+---
+
+Following Dunjko's (Leiden University) exposition. The quantum-TDA pipeline mirrors the classical one, with three quantum substitutions:
+
+1. **Simplicial complex → Hilbert space.** Simplices of $K$ become basis states $|\sigma\rangle$ of a Hilbert space $\mathcal{H}_K$. Chain groups become subspaces.
+2. **Boundary operator → Hermitian operator.** $\partial_k$ becomes a sparse Hermitian operator we can simulate.
+3. **Betti numbers → eigenvalue estimation.** $\beta_k = \dim \ker \Delta_k$ where $\Delta_k = \partial_k^\dagger \partial_k + \partial_{k+1} \partial_{k+1}^\dagger$ is the combinatorial Laplacian. Quantum phase estimation reads off the dimension of the kernel.
+
+*To be written: formal statement of the pipeline · ingredients (Grover, Hamiltonian simulation, phase estimation) · what "normalised" Betti numbers means and why the normalisation matters for honest advantage claims.*
+
+::: {.callout-warning}
+#### The "normalised" caveat
+Quantum TDA algorithms typically estimate $\beta_k / N_k$, where $N_k$ is the number of $k$-simplices in the complex. If $N_k$ grows combinatorially, a quantum "polynomial speed-up in $k$ and dimension" is still buying you an *estimate* of a very small number, not the raw Betti number itself. Section 9.4 of Dalzell et al. 2023 lays this out honestly.
+:::
+
+→ [Lecture 3 · Lloyd-Garnerone-Zanardi (2016)](03-lgz-2016.qmd)

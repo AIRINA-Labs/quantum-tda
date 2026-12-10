@@ -1,0 +1,53 @@
+---
+title: "Resources — curated reading pathway"
+---
+
+Quantum TDA has no textbook. The reading pathway below is organised in the order a mathematician would want to read it.
+
+## 1 · Classical TDA background (if you need it)
+
+- **Frédéric Chazal & Bertrand Michel**, [*An introduction to topological data analysis: fundamental and practical aspects for data scientists*](https://arxiv.org/abs/1710.04019). Front. Artif. Intell. 4, 667963 (2021). Clear, rigorous, practical.
+- **Edelsbrunner & Harer**, *Computational Topology: An Introduction* (AMS, 2010).
+- **Carlsson**, *Topology and Data*, Bull. AMS 46, 255–308 (2009).
+- **Software:** [GUDHI](https://gudhi.inria.fr/), [Ripser](https://github.com/Ripser/ripser), [giotto-tda](https://giotto-ai.github.io/gtda-docs/). Baselines to compare quantum results against.
+
+**Internal:** the [AIRINA Labs TDA course](https://airina-labs.github.io/tda/) covers this pathway in full.
+
+## 2 · Introductory teaching material
+
+- **Vedran Dunjko**, *quantum-algorithms lecture* (Leiden University). Slides. Walks through the TDA pipeline — dataset → topological object → homology — and shows what quantum brings, including the Lloyd–Garnerone–Zanardi algorithm. *The most accessible entry point.*
+- **Dalzell et al.**, [*Quantum algorithms: A survey of applications and end-to-end complexities*](https://arxiv.org/abs/2310.03011). Section 9.4 explains that the textbook classical algorithm's cost grows polynomially with the number of cliques (which can explode combinatorially), whereas quantum algorithms estimate Betti numbers *normalised by the clique count*, at cost polynomial in $(N, k)$ for clique-dense complexes. Honest, rigorous summary.
+
+## 3 · Founding papers
+
+- **Lloyd, Garnerone, Zanardi** (2016), [*Quantum algorithms for topological and geometric analysis of data*](https://doi.org/10.1038/ncomms10138), Nature Communications. Open access. **The starting point.** Built from well-known quantum primitives: Grover-style search, Hamiltonian simulation, phase estimation.
+- **Hayakawa** (2022), [*Quantum algorithm for persistent Betti numbers and topological data analysis*](https://quantum-journal.org/papers/q-2022-12-07-873/), Quantum. The first quantum algorithm estimating **(normalised) persistent** Betti numbers in arbitrary dimension.
+- **Ubaru, Akhalwaya et al.** (IBM), *quantum TDA based on stochastic rank estimation*, plus a NISQ-friendly version ([*Towards quantum advantage on noisy quantum computers*](https://arxiv.org/abs/2209.09371)). Pathway from theoretical algorithm to near-term hardware.
+
+## 4 · The quantum-advantage debate — essential
+
+- **Gyurik, Cade & Dunjko** (2022), [*Towards quantum advantage via topological data analysis*](https://quantum-journal.org/papers/q-2022-11-10-855/), Quantum. Where the speedup is possible.
+- **Schmidhuber & Lloyd** (2023), [*Complexity-theoretic limitations on quantum algorithms for topological data analysis*](https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.4.040349), PRX Quantum. Where the speedup is impossible.
+- **Berry et al.** (2024), [*Analyzing prospects for quantum advantage in topological data analysis*](https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.5.010319), PRX Quantum. Detailed resource estimates.
+- [arXiv:2410.21258](https://arxiv.org/abs/2410.21258). An efficient quantum algorithm for deciding whether a given hole persists across length scales; proves the problem is **BQP₁-hard**, so a classical polynomial-time solution is very unlikely.
+
+## 5 · Recent work (2025–2026)
+
+- **Lee & Nghiem**, [*New aspects of quantum topological data analysis*](https://arxiv.org/abs/2506.01432) (arXiv:2506.01432). Since general complexity results limit the speedup, the authors use a more structured input model and show extra topological information yields better algorithms for Betti and persistent Betti numbers.
+- **Parzygnat**, [*Quantum encodings that preserve persistent homology*](https://arxiv.org/abs/2605.28927) (arXiv:2605.28927). Categorical, metric approach (Gromov–Hausdorff distance, stability theorem). **Good fit for a mathematician.**
+- [*Practical Quantum TDA with Applications to High-Dimensional Feature Extraction and Time Series Analysis*](https://arxiv.org/abs/2607.27206) (arXiv:2607.27206). Applications + resource comparison against state-of-the-art classical software.
+- [*Quantum Persistent Homology*](https://arxiv.org/abs/2202.12965) (arXiv:2202.12965). Algorithm based on a persistent Dirac operator, linear in the boundary operator, whose square gives the persistent combinatorial Laplacian and hence the persistent Betti numbers.
+
+## Suggested reading path
+
+1. Chazal & Michel (1) — if you need classical TDA.
+2. Dunjko's slides (2) — the pipeline, intuitively.
+3. **LGZ 2016 (3)** — the foundational paper.
+4. Dalzell survey section 9.4 (2) — complexity-regime summary.
+5. **Gyurik–Cade–Dunjko (4)** and **Schmidhuber–Lloyd (4)** — the advantage debate.
+6. Berry et al. (4) — current resource estimates.
+7. Recent work (5) in whichever order suits your taste; Parzygnat first if you want category theory.
+
+## To put it into practice
+
+Implement a small LGZ in Qiskit or PennyLane, using the combinatorial Laplacian and phase estimation on a 3-to-5-vertex simplicial complex. The course's [Lab 1](labs/01-lgz-toy-implementation.qmd) does exactly this at toy scale.

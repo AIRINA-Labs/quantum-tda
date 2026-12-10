@@ -1,0 +1,67 @@
+---
+title: "Quantum Topological Data Analysis"
+subtitle: "Where quantum computing meets persistent homology — a research-pathway course"
+author: "AIRINA Labs"
+date: last-modified
+listing:
+  - id: lectures-list
+    contents:
+      - lectures/*.qmd
+    type: table
+    fields: [title, subtitle]
+    sort: "filename"
+    sort-ui: false
+    filter-ui: false
+  - id: labs-list
+    contents:
+      - labs/*.qmd
+    type: table
+    fields: [title, subtitle]
+    sort: "filename"
+    sort-ui: false
+    filter-ui: false
+format:
+  html:
+    toc: false
+    page-layout: full
+---
+
+## What this course is
+
+Quantum TDA is **still mostly a research topic.** There are no structured courses yet, and the literature moves quarter by quarter. This course is organised as a reading pathway through the primary papers, grouped so that someone with a math PhD can walk from Chazal & Michel (classical TDA) to the 2026 persistent-Dirac-operator papers without a wasted hour.
+
+Headline question: **does quantum computing give a provable, resource-accountable speed-up for computing Betti numbers of simplicial complexes built from data?** The short answer: *sometimes, under specific input models*. The long answer is this course.
+
+## How to use this site
+
+- **Lectures** walk through the primary papers in their original order of appearance, grouping (a) the pipeline, (b) the foundational papers, (c) the advantage debate, (d) the current research frontier.
+- **Lab 1** implements a toy LGZ-style algorithm in Qiskit on a 3-vertex simplicial complex — enough to see the mechanics; not enough to argue advantage.
+- **Resources** is the page you will return to. It is the curated reading pathway.
+
+## Lectures
+
+::: {#lectures-list}
+:::
+
+## Labs
+
+::: {#labs-list}
+:::
+
+## Where this fits
+
+Prerequisites: **[TDA](https://airina-labs.github.io/tda/)** (through persistent homology and the stability theorem) and **[Quantum Computing](https://airina-labs.github.io/quantum-computing/)** (through Grover + phase estimation).
+
+Natural neighbour: **[Quantum Machine Learning](https://airina-labs.github.io/quantum-ml/)** — the same honest-scope discipline applies.
+
+## Take this course home
+
+::: {.download-panel}
+
+**Repository.** <https://github.com/AIRINA-Labs/quantum-tda> — source for every lecture, lab, and figure. Licensed CC BY 4.0; remix freely with attribution.
+
+**Full archive (.zip).** [`quantum-tda-main.zip`](https://github.com/AIRINA-Labs/quantum-tda/archive/refs/heads/main.zip) — the complete course tree as a snapshot; read offline or fork locally.
+
+**Fix a bug / suggest a change.** Open an [issue](https://github.com/AIRINA-Labs/quantum-tda/issues/new), or click *Edit this page* in the top-right of any lecture to send a pull request.
+
+:::

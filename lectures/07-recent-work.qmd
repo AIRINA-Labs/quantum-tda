@@ -1,0 +1,32 @@
+---
+title: "7 · Recent work (2025–2026) and open directions"
+subtitle: "Where the research frontier currently sits"
+author: "AIRINA Labs"
+date: last-modified
+---
+
+## Papers worth tracking
+
+### Structured-input algorithms
+
+**Lee & Nghiem** (2026), [*New aspects of quantum topological data analysis*](https://arxiv.org/abs/2506.01432), arXiv:2506.01432. Since general complexity results limit the speedup, the authors use a more structured input model and show extra topological information leads to better algorithms for Betti and persistent Betti numbers.
+
+### Categorical / metric foundations
+
+**Parzygnat** (2026), [*Quantum encodings that preserve persistent homology*](https://arxiv.org/abs/2605.28927), arXiv:2605.28927. A categorical, metric approach using Gromov–Hausdorff distance and the stability theorem. **Good fit for a mathematician.**
+
+### Practical / applied
+
+[*Practical Quantum TDA with Applications to High-Dimensional Feature Extraction and Time Series Analysis*](https://arxiv.org/abs/2607.27206), arXiv:2607.27206. Applications side + resource comparison against state-of-the-art classical software.
+
+### Dirac-operator approaches
+
+[*Quantum Persistent Homology*](https://arxiv.org/abs/2202.12965), arXiv:2202.12965. Uses a persistent Dirac operator linear in the boundary operator; its square gives the persistent combinatorial Laplacian and hence the persistent Betti numbers. Opens a cleaner algebraic path than the Laplacian-first formulation.
+
+## Open directions
+
+1. **Which structured input models give a provable advantage?** Lee & Nghiem started this; the question is open.
+2. **Is there a quantum algorithm for the Mapper graph, with a comparable complexity-theoretic analysis?** Essentially unanswered.
+3. **Hardware roadmap.** At what fault-tolerant qubit count does QTDA cross the GUDHI / Ripser line on real instances? Berry et al. 2024 starts the accounting; needs a replication.
+
+Return to the [course home](../index.qmd).

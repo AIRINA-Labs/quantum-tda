@@ -1,0 +1,21 @@
+---
+title: "6 · Berry et al. (2024) — resource estimates"
+subtitle: "How many logical qubits, how many T-gates, how many shots — for a QTDA advantage in practice"
+author: "AIRINA Labs"
+date: last-modified
+---
+
+**Reference.** Berry, D. W., et al. (2024). *Analyzing prospects for quantum advantage in topological data analysis.* PRX Quantum 5, 010319.
+
+## What this paper adds
+
+Previous work argued *asymptotic* speed-ups. Berry et al. ask the harder question: **given the current state of fault-tolerant quantum computing, how many resources would a QTDA advantage actually require?** They write down the full logical-qubit count, T-gate count, and query complexity for several problem families, and compare against GUDHI / Ripser on the same inputs.
+
+*To be written: the resource-estimation methodology · the specific instances where fault-tolerant QTDA plausibly beats classical · where the current gate-count is prohibitive · implications for NISQ-era QTDA.*
+
+::: {.callout-important}
+#### Why this paper matters
+It replaces vague "exponential-vs-polynomial" claims with concrete resource counts. The exercise it puts the field through — "write down the gate count, include every subroutine, be honest about the constants" — should be mandatory for every QTDA paper.
+:::
+
+→ [Lecture 7 · Recent work (2025–2026)](07-recent-work.qmd)

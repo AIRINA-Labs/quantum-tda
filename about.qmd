@@ -1,0 +1,27 @@
+---
+title: "About"
+---
+
+## Audience
+
+Mathematicians, theoretical computer scientists, and quantum-computing researchers. The course assumes **TDA background** (through persistent homology and stability — see the [AIRINA Labs TDA course](https://airina-labs.github.io/tda/)) and **quantum computing** (through Grover + phase estimation — see the [Quantum Computing course](https://airina-labs.github.io/quantum-computing/)).
+
+## Status
+
+**Research-pathway course.** The field has no textbook. This course is a curated reading pathway with annotated commentary on each paper. It will track the literature; expect updates each quarter.
+
+## Licence
+
+CC BY 4.0.
+
+## Citation
+
+```bibtex
+@misc{airina2026qtda,
+  title  = {Quantum Topological Data Analysis — a course by AIRINA Labs},
+  author = {{AIRINA Labs}},
+  year   = {2026},
+  url    = {https://airina-labs.github.io/quantum-tda/},
+  note   = {Open-access, CC BY 4.0}
+}
+```

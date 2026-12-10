@@ -1,0 +1,16 @@
+---
+title: "4 · Hayakawa (2022) — persistent Betti numbers"
+subtitle: "The first quantum algorithm for the persistent-homology object, not just a snapshot Betti number"
+author: "AIRINA Labs"
+date: last-modified
+---
+
+**Reference.** Hayakawa, R. (2022). *Quantum algorithm for persistent Betti numbers and topological data analysis.* Quantum 6, 873. [quantum-journal.org/papers/q-2022-12-07-873/](https://quantum-journal.org/papers/q-2022-12-07-873/).
+
+## What this adds to LGZ
+
+LGZ estimates a Betti number of a *fixed* simplicial complex. Hayakawa extends to **persistent** Betti numbers $\beta_k^{i,j}$ — the quantities actually used in applied TDA. Working with the **persistent combinatorial Laplacian** on the combined complex.
+
+*To be written: the persistent-Laplacian construction · the quantum algorithm · complexity relative to LGZ · open questions around the dependence on the filtration length.*
+
+→ [Lecture 5 · The quantum-advantage debate](05-advantage-debate.qmd)

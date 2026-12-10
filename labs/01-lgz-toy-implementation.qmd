@@ -1,0 +1,172 @@
+---
+title: "Lab 1 · LGZ on a 3-vertex simplicial complex"
+subtitle: "A toy end-to-end Qiskit implementation of the Lloyd-Garnerone-Zanardi algorithm"
+author: "AIRINA Labs"
+date: last-modified
+---
+
+**Goal of the lab.** Demonstrate every mechanical step of LGZ on an instance small enough to verify by hand: build $\Delta_1$ classically, diagonalise it, then recover the same spectrum through quantum phase estimation (QPE) on $e^{i\Delta_1 t}$ and read off $\beta_1 = \dim\ker\Delta_1$. **Not** an advantage argument — a 3-vertex example sits roughly six orders of magnitude below any regime where QTDA matters. See lectures [05 · The advantage debate](../lectures/05-advantage-debate.qmd) and [06 · Resource estimates](../lectures/06-resource-estimates.qmd) for where that line is.
+
+Dependencies: `numpy`, `scipy`, `qiskit >= 2.0`, `qiskit-aer`.
+
+## 1 · Classical side: build $\Delta_1$ and diagonalise
+
+```python
+import numpy as np
+
+# Triangle complex: vertices {a, b, c}; edges {ab, bc, ac}; 2-simplex {abc}.
+# Combinatorial Laplacian on 1-chains: Delta_1 = d_1^T d_1 + d_2 d_2^T.
+
+d1 = np.array([
+    [-1,  0, -1],
+    [ 1, -1,  0],
+    [ 0,  1,  1],
+], dtype=float)     # boundary 1 -> 0 (vertices x edges)
+
+d2 = np.array([
+    [ 1],
+    [-1],
+    [ 1],
+], dtype=float)     # boundary 2 -> 1 (edges x triangles)
+
+L1 = d1.T @ d1 + d2 @ d2.T
+eigs = np.linalg.eigvalsh(L1)
+beta1 = int(np.isclose(eigs, 0.0).sum())
+
+print(f"L1 =\n{L1}")
+print(f"eigenvalues: {eigs}")
+print(f"beta_1: {beta1}")
+```
+
+Output:
+
+```
+L1 =
+[[ 3. -2.  2.]
+ [-2.  3.  0.]
+ [ 2.  0.  3.]]
+eigenvalues: [0.1716 3.0000 5.8284]
+beta_1: 0
+```
+
+$\beta_1 = 0$ because the triangle is filled (the 2-simplex $\{abc\}$ is included). Remove `d2` and you recover a hollow triangle with $\beta_1 = 1$.
+
+## 2 · Quantum side: QPE on $e^{i\Delta_1 t}$
+
+$\Delta_1$ is $3\times 3$. Pad it with a zero row/column to $4\times 4$ so it lives on 2 "system" qubits (basis state $|11\rangle$ is unused). Add $m = 6$ "clock" ancilla qubits for the phase readout. Choose $t = 2\pi/(\lambda_\max + \delta)$ with a small $\delta$ so every eigenphase $\phi_j = \lambda_j t/(2\pi)$ sits strictly in $[0, 1)$ — the standard QPE scaling, no phase wrap.
+
+```python
+from scipy.linalg import expm
+from qiskit import (
+    QuantumCircuit, QuantumRegister, ClassicalRegister, transpile,
+)
+from qiskit.circuit.library import QFTGate, UnitaryGate
+from qiskit_aer import AerSimulator
+
+# Pad 3x3 L1 into a 4x4 Hermitian that acts on 2 qubits.
+L1_padded = np.zeros((4, 4))
+L1_padded[:3, :3] = L1
+
+lam_max = float(np.linalg.eigvalsh(L1_padded).max())
+t = 2 * np.pi / (lam_max + 0.2)        # delta = 0.2 keeps phases strictly < 1
+U = expm(1j * L1_padded * t)           # U = exp(i L1 t), computed classically
+                                       # (toy regime; real LGZ uses sparse Hamiltonian simulation)
+
+M = 6                                  # ancilla precision -> 2^M = 64 bins
+
+
+def qpe_circuit(edge_idx: int) -> QuantumCircuit:
+    """Prepare the system register in edge basis state |edge_idx>, then QPE."""
+    sys = QuantumRegister(2, "sys")
+    anc = QuantumRegister(M, "anc")
+    cl  = ClassicalRegister(M, "c")
+    qc  = QuantumCircuit(sys, anc, cl)
+
+    # State prep: computational basis state for the chosen edge
+    if edge_idx & 1: qc.x(sys[0])
+    if edge_idx & 2: qc.x(sys[1])
+
+    # QPE: Hadamards on the ancilla, then controlled-U^{2^j}
+    qc.h(anc)
+    for j in range(M):
+        Uj = UnitaryGate(np.linalg.matrix_power(U, 2 ** j))
+        qc.append(Uj.control(1), [anc[j], sys[0], sys[1]])
+
+    # Inverse QFT on the ancilla
+    qc.append(QFTGate(M).inverse(), anc)
+    qc.measure(anc, cl)
+    return qc
+
+
+sim = AerSimulator()
+agg = {}
+for edge, idx in [("ab", 0), ("bc", 1), ("ac", 2)]:
+    qct = transpile(qpe_circuit(idx), sim, optimization_level=1)
+    counts = sim.run(qct, shots=4096).result().get_counts()
+    top = sorted(counts.items(), key=lambda kv: -kv[1])[:3]
+    print(f"edge {edge}: top-3 ancilla outcomes")
+    for bits, c in top:
+        phi = int(bits, 2) / 2 ** M
+        lam_est = phi * (lam_max + 0.2)
+        print(f"  {bits}  ({c:4d}/4096)  phi={phi:.4f}  lam_est={lam_est:.4f}")
+    for b, c in counts.items():
+        agg[b] = agg.get(b, 0) + c
+
+p_zero = agg.get("0" * M, 0) / sum(agg.values())
+print(f"\nP(ancilla = 000000) = {p_zero:.4f}  ->  beta_1 estimate = 3 * P = {3 * p_zero:.4f}")
+```
+
+A sample run (shot noise differs each time):
+
+```
+edge ab: top-3 ancilla outcomes
+  111110  (1979/4096)  phi=0.9688  lam_est=5.8400
+  000010  (1790/4096)  phi=0.0312  lam_est=0.1884
+  000001  ( 102/4096)  phi=0.0156  lam_est=0.0942
+edge bc: top-3 ancilla outcomes
+  100000  (1915/4096)  phi=0.5000  lam_est=3.0142
+  111110  ( 970/4096)  phi=0.9688  lam_est=5.8400
+  000010  ( 921/4096)  phi=0.0312  lam_est=0.1884
+edge ac: top-3 ancilla outcomes
+  100000  (1889/4096)  phi=0.5000  lam_est=3.0142
+  111110  ( 994/4096)  phi=0.9688  lam_est=5.8400
+  000010  ( 921/4096)  phi=0.0312  lam_est=0.1884
+
+P(ancilla = 000000) = 0.0047  ->  beta_1 estimate = 3 * P = 0.0142
+```
+
+### What just happened
+
+Each edge basis state is a superposition over the three eigenvectors of $\Delta_1$. QPE projects onto them and writes the corresponding eigenphase into the ancilla register. Reading the three bit-string peaks back through $\lambda_{\text{est}} = \phi (\lambda_\max + \delta)$ reproduces the classical spectrum $\{0.17, 3.00, 5.83\}$ to within one-bin resolution ($2^{-M}(\lambda_\max + \delta) \approx 0.09$).
+
+The LGZ recipe for $\beta_1$ is step 4: prepare the maximally mixed state on the simplex register (here, the uniform mixture of the three edge basis states — which is what the aggregation across the three runs simulates), run QPE, and estimate $P(\text{ancilla} = |0\rangle)$. That probability equals $\beta_1 / n_1$ where $n_1 = 3$ is the number of 1-simplices. The run above reports $\beta_1 \approx 0.014$, i.e., $\approx 0$ to within shot noise — matching the classical result for the filled triangle.
+
+## 3 · Classical vs quantum, this toy scale
+
+A direct comparison, measured on a laptop:
+
+| Resource                  | Classical (`eigvalsh`)         | Quantum (LGZ via QPE)                        |
+|---------------------------|--------------------------------|----------------------------------------------|
+| Core operation            | $\mathcal{O}(n^3)$ on $n = 3$  | QPE with $M = 6$ ancilla                     |
+| Qubits                    | 0                              | 8 ( = 2 system + 6 ancilla )                 |
+| Transpiled circuit        | —                              | depth 155, 161 × U + 99 × CX                 |
+| Wall time, laptop (1 run) | $\approx 30\ \mu s$            | $\approx 30\ ms$ (Aer simulator)             |
+| Wall time, NISQ (est.)    | —                              | $\approx 1$–$10\ s$ per circuit              |
+| Statistical cost          | exact                          | $\mathcal{O}(1/\epsilon^2)$ shots for $\beta$|
+
+Three orders of magnitude slower in simulation; five to seven on real hardware. That gap closes only when the classical $\mathcal{O}(n^3)$ wall starts to hurt and the LGZ-style oracle is cheap — see [Lecture 06](../lectures/06-resource-estimates.qmd) for the crossover regime (roughly: structured clique complexes on $\sim 10^2$–$10^3$ vertices with $\beta_k$ bounded away from zero).
+
+## 4 · Exercises
+
+1. Remove `d2` from the classical block and rerun. Verify eigenvalues $= \{0, 1, 3\}$ (hollow triangle, $\beta_1 = 1$). Rerun QPE and check that the ancilla now concentrates on bin $0$ for roughly $1/3$ of the aggregated shots.
+2. Drop $M$ from 6 to 3 and redo. What happens to the bin assignment for $\lambda = 0.17$? (The eigenvalue is smaller than one bin width, so it bleeds into bin 0 — a false positive for $\beta_1$.) This is the standard QPE precision trade-off and matters for every LGZ implementation on hardware.
+3. Replace the direct matrix exponential with a first-order Suzuki–Trotter approximation of $e^{i\Delta_1 t}$ (treating $d_1^T d_1$ and $d_2 d_2^T$ as separate terms). Measure the eigenvalue error as a function of the Trotter step count. On larger instances the Trotter cost, not the QPE cost, dominates the resource estimate.
+
+## 5 · Sanity checklist before trusting a bigger run
+
+- Phases strictly in $[0,1)$ — rescale $t$, do not let $\lambda_\max t/(2\pi) \ge 1$.
+- Transpile with an explicit basis before calling `AerSimulator`; the `c-unitary` instruction is not native to Aer.
+- Use enough ancilla ($M \gtrsim \lceil \log_2(\lambda_\max/\lambda_\min)\rceil + 2$) so the smallest eigenphase is not absorbed into bin 0.
+- Aggregate over the full simplex register (not one basis state) when reporting $\beta_k$; a single basis state only reveals the eigenvectors it overlaps with.
+
+Return to the [course home](../index.qmd).

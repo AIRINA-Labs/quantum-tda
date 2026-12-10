@@ -1,0 +1,33 @@
+---
+title: "5 · The quantum-advantage debate"
+subtitle: "When a quantum TDA speed-up is possible, and when it is complexity-theoretically impossible"
+author: "AIRINA Labs"
+date: last-modified
+---
+
+This is the central lecture. Two papers between them pin down where quantum TDA can and cannot deliver a provable speed-up.
+
+## The "yes, under conditions" paper
+
+**Gyurik, Cade & Dunjko** (2022). *Towards quantum advantage via topological data analysis.* Quantum 6, 855. [quantum-journal.org/papers/q-2022-11-10-855/](https://quantum-journal.org/papers/q-2022-11-10-855/).
+
+*To be written: the input model they use · the specific Betti-number estimation problem that admits a BQP algorithm but not an efficient classical algorithm (under standard complexity assumptions) · the role of clique-dense complexes.*
+
+## The "no, in general" paper
+
+**Schmidhuber & Lloyd** (2023). *Complexity-theoretic limitations on quantum algorithms for topological data analysis.* PRX Quantum 4, 040349.
+
+*To be written: the dequantisation argument · for which input models a classical algorithm matches the quantum one up to polynomial factors · what this does NOT rule out.*
+
+## The BQP₁-hardness result
+
+[arXiv:2410.21258](https://arxiv.org/abs/2410.21258). Gives an efficient quantum algorithm for deciding whether a given 1-cycle persists across length scales, and proves the problem is **BQP₁-hard**. A classical polynomial-time solution is therefore very unlikely — one of the sharpest *complexity-theoretic* QTDA advantages on the record.
+
+*To be written: the exact problem statement · the reduction · what BQP₁ is and why the hardness is meaningful.*
+
+::: {.callout-warning}
+#### Reading guide
+Read both Gyurik-Cade-Dunjko and Schmidhuber-Lloyd **together**. They are in genuine dialogue; neither fully supersedes the other. The field now navigates between them.
+:::
+
+→ [Lecture 6 · Resource estimates (Berry et al. 2024)](06-resource-estimates.qmd)

@@ -1,0 +1,237 @@
+---
+title: "Exercises"
+subtitle: "A 12-item bank across the 7 lectures and Lab 1. Click *Random exercise* to draw one."
+author: "AIRINA Labs"
+date: last-modified
+---
+
+The exercises are graded **easy** / **medium** / **hard** and tagged by lecture. Solutions sit behind an expandable *Show solution* fold — try to write yours down first. Items marked **open** have no single correct answer; a satisfactory response is graded on the quality of the argument, not a numeric match.
+
+::: {.exercise-controls}
+<button id="exercise-shuffle" class="btn btn-primary">🎲 Random exercise</button>
+<button id="exercise-show-all" class="btn btn-outline-secondary">Show all</button>
+<span id="exercise-count"></span>
+:::
+
+## The bank
+
+::: {.exercise-card}
+
+**Exercise 01** · *Lecture 1 — Classical TDA recap · easy · conceptual*
+
+State the definition of the combinatorial Laplacian $\Delta_k$ on $k$-chains of a finite simplicial complex $K$, in terms of the boundary operators $d_k$. Then explain why $\dim \ker \Delta_k = \beta_k(K)$.
+
+<details>
+<summary>Show solution</summary>
+
+Let $C_k$ be the vector space of $k$-chains and $d_k : C_k \to C_{k-1}$ the boundary operator (with $d_{k-1} \circ d_k = 0$). The combinatorial Laplacian on $C_k$ is
+$$
+\Delta_k \;=\; d_k^{\!*} d_k \;+\; d_{k+1} d_{k+1}^{\!*}.
+$$
+Hodge decomposition gives $C_k = \mathcal{H}_k \oplus \operatorname{im} d_{k+1} \oplus \operatorname{im} d_k^{\!*}$, where $\mathcal{H}_k = \ker d_k \cap \ker d_{k+1}^{\!*} = \ker \Delta_k$ is the harmonic subspace. The map $\mathcal{H}_k \hookrightarrow Z_k \twoheadrightarrow H_k(K;\mathbb{R})$ is an isomorphism, so $\dim \ker \Delta_k = \dim H_k = \beta_k$.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 02** · *Lecture 1 — Classical TDA recap · medium · calculation*
+
+Let $K$ be the hollow triangle: vertices $\{a,b,c\}$, edges $\{ab, bc, ac\}$, **no** 2-simplex. With the orientation of $d_1$ fixed as in Lab 1, write $L_1 = d_1^{\!\top} d_1$ and its eigenvalues. Deduce $\beta_1(K)$.
+
+<details>
+<summary>Show solution</summary>
+
+With
+$$
+d_1 = \begin{pmatrix}-1 & 0 & -1 \\ 1 & -1 & 0 \\ 0 & 1 & 1\end{pmatrix},
+$$
+we get
+$$
+L_1 = d_1^{\!\top} d_1 = \begin{pmatrix}2 & -1 & 1 \\ -1 & 2 & 1 \\ 1 & 1 & 2\end{pmatrix},
+$$
+with eigenvalues $\{0, 3, 3\}$. Hence $\beta_1 = 1$: the triangle outline is a 1-cycle that is not a boundary, as expected for a hollow triangle.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 03** · *Lecture 2 — Quantum TDA pipeline · medium · conceptual*
+
+The LGZ pipeline has three stages: state preparation (maximally mixed state over $k$-simplices), Hamiltonian simulation of $e^{i\Delta_k t}$, and quantum phase estimation. Why is the state-preparation step essential, and what breaks if you input a single basis state instead?
+
+<details>
+<summary>Show solution</summary>
+
+The uniform mixture $\rho = \frac{1}{n_k}\sum_j |\sigma_j\rangle\langle\sigma_j|$ overlaps **every** eigenvector of $\Delta_k$. After QPE, the probability of reading the ancilla as $|0\cdots 0\rangle$ equals $\operatorname{tr}(P_{\ker \Delta_k}\rho) = \beta_k / n_k$ — the normalized Betti number. A single basis state $|\sigma_j\rangle$ only overlaps the eigenvectors it has nonzero inner product with, so the ancilla histogram carries only a projection of the spectrum, and $P(\text{bin } 0)$ no longer equals $\beta_k / n_k$. Inputting a pure basis state produces useful phase-estimation data for that state's spectral decomposition, but it is *not* a Betti-number estimate.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 04** · *Lecture 3 — LGZ 2016 · easy · conceptual*
+
+In the LGZ scheme, we scale the Laplacian so that $\lambda_{\max} t / (2\pi) < 1$. What goes wrong without this scaling?
+
+<details>
+<summary>Show solution</summary>
+
+QPE measures $\phi = \lambda t / (2\pi) \bmod 1$. If $\lambda_{\max} t / (2\pi) \ge 1$, large eigenvalues wrap and alias onto small phases — in particular, a high-$\lambda$ eigenvector can produce an ancilla outcome near $|0\cdots 0\rangle$, masquerading as a kernel eigenvector. Choosing $t = 2\pi/(\lambda_{\max} + \delta)$ with $\delta > 0$ confines every phase to $[0, 1)$, so bin 0 uniquely signals $\lambda = 0$ and the Betti-number readout is unambiguous.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 05** · *Lecture 3 — LGZ 2016 · medium · calculation*
+
+Lab 1 computes the filled-triangle $L_1$ with eigenvalues $\{0.17, 3.00, 5.83\}$. Using $M = 4$ ancilla qubits, in which bins do you expect the three eigenvalues to land? Is $M = 4$ sufficient?
+
+<details>
+<summary>Show solution</summary>
+
+Take $\lambda_{\max} = 5.83$, pick $\delta = 0.17$, so $\lambda_{\max} + \delta = 6.0$ and $t = 2\pi/6 \approx 1.047$. Phases: $0.17/6 \approx 0.028$, $3/6 = 0.500$, $5.83/6 \approx 0.972$. With $M = 4$, bin $= \phi \cdot 16$: respectively $\approx 0.45$ (nearest bin **0** — collides with the kernel!), $8$, and $\approx 15.6$ (bin 16 wraps to 0). The small eigenvalue cannot be distinguished from the true zero, and the large one aliases. $M = 4$ is insufficient. The resolution rule of thumb is $M \ge \lceil \log_2(\lambda_{\max}/\lambda_{\min}) \rceil + 2$; here $\lambda_{\max}/\lambda_{\min} \approx 34$, so $M \ge 7$. Lab 1 uses $M = 6$, which is just enough because the lab's padding + $\delta$-margin buys half a bit.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 06** · *Lecture 4 — Hayakawa 2022 · medium · conceptual*
+
+In what regime (in terms of the simplex count $n_k$ and the normalized Betti ratio $\beta_k / n_k$) does Hayakawa's improvement over LGZ actually bite?
+
+<details>
+<summary>Show solution</summary>
+
+Hayakawa's gain is in the *dense + non-tiny-Betti* regime: $n_k$ large (dense simplicial complex) **and** $\beta_k / n_k$ not exponentially small. In that regime, Hayakawa's amplitude-estimation-based readout achieves $\tilde{O}(n_k^{1/2})$ time to estimate $\beta_k / n_k$ at fixed additive precision, versus LGZ's $\tilde{O}(n_k)$. In the *sparse* regime (classical sparse Lanczos wins outright) or the *tiny-Betti* regime ($\beta_k / n_k < 1/\sqrt{n_k}$, where the shot cost swamps the amplitude-estimation gain), Hayakawa does not confer advantage.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 07** · *Lecture 5 — Advantage debate · medium · critique*
+
+Give three technical reasons why "quantum advantage for TDA" is contested in the post-2020 literature. Rank them by severity.
+
+<details>
+<summary>Show solution</summary>
+
+1. **Weak classical baseline.** The oft-cited "exponential speedup" is measured against dense diagonalization. Classical sparse Lanczos runs in polynomial time with small constants on sparse Laplacians, and that is the baseline that matters for real data.
+2. **Oracle cost.** LGZ assumes an input oracle over $k$-simplices. For a clique complex that oracle is non-trivial: either explicit enumeration ($O(n^k)$ classical pre-work) or a specialized quantum walk — neither is free.
+3. **Precision scaling.** QPE for an eigenvalue at precision $\epsilon$ needs $\tilde{O}(1/\epsilon)$ depth or $\tilde{O}(1/\epsilon^2)$ shots. For small $\beta_k / n_k$, the shot count dominates the resource estimate and quickly overwhelms any gate-complexity advantage.
+
+**Severity:** (1) is the deepest — it undermines the advantage framing. (2) is a reduction-cost subtlety that any honest resource estimate must include. (3) is a precision trade-off standard to QPE, correctable in principle but expensive in practice.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 08** · *Lecture 5 — Advantage debate · hard · open*
+
+Construct a concrete parameter regime (number of vertices $n$, dimension $k$, Betti ratio $\beta_k / n_k$) where you'd argue QTDA is *unlikely* to beat classical sparse Lanczos. Defend quantitatively.
+
+<details>
+<summary>Show solution (one defensible answer)</summary>
+
+Take a clique complex on $n = 100$ vertices with $k = 2$, $\beta_2 / n_2 \approx 10^{-3}$. Then $n_2 = \binom{100}{3} = 161\,700$. Sparse Lanczos on $L_2$: each matrix-vector product is $O(n_2 \cdot d)$ with $d = O(k)$ nonzeros per row — about $10^6$ FLOPs per iteration; $\sim 100$ iterations to converge at $\epsilon = 10^{-4}$; total $\sim 10^8$ FLOPs, milliseconds on a laptop. Quantum: $\lceil\log_2 n_2\rceil = 18$ qubits for the simplex register; QPE at precision $M = 15$ to resolve the small Betti ratio; depth on the order of $10^5$ gates; $\sim 10^6$ shots for an amplitude estimate at that precision. On NISQ this is years of wall time; even at $\mu s$-cycle FTQC, hours. Classical wins by many orders of magnitude.
+
+A different defensible regime: $n = 50$ in 2D, $k = 1$, Vietoris–Rips at low filtration — $n_1$ small, all eigenvalues $O(1)$, Lanczos is instant.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 09** · *Lecture 6 — Resource estimates · medium · estimation*
+
+For a Vietoris–Rips complex on $n = 50$ 2D points at a filtration radius giving $\beta_1 = 5$ and $n_1 \approx 300$ edges, how many system qubits does LGZ need for the edge register? How does the qubit count scale if $n \to 500$?
+
+<details>
+<summary>Show solution</summary>
+
+Edge-register qubits: $\lceil \log_2 n_1 \rceil = \lceil \log_2 300 \rceil = 9$.
+
+At $n = 500$ with the same density regime, $n_1$ grows roughly linearly for a fixed-radius 2D Vietoris–Rips at bounded density: $n_1 \sim c \cdot n$ with $c \sim 6$ for a typical radius. So $n_1 \sim 3000$ and the register needs $\lceil \log_2 3000 \rceil = 12$ qubits. The qubit count is logarithmic in $n_1$ — cheap. What grows is the circuit depth for Hamiltonian simulation: a sparse-Hamiltonian primitive at $k$-sparsity $d = O(k) = O(1)$ gives depth $\tilde{O}(n_1 \log(1/\epsilon))$ per QPE step. Qubits are not the bottleneck; depth is.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 10** · *Lecture 7 — Recent work · open · outlook*
+
+Identify one research direction in QTDA that still looks open to you after Lectures 5 and 7. Argue in 3–5 sentences whether a near-term resolution is likely.
+
+<details>
+<summary>Show solution (one defensible answer)</summary>
+
+**Tight classical lower bounds on persistent-Betti computation for sparse clique complexes** is my pick. Every quantum-advantage claim in QTDA is pinned against a *baseline* — and without a matching classical lower bound, we don't know whether the baseline is tight or whether a cleverer classical algorithm would close the gap. The recent trend (2024–2026) of specialized sparse-TDA algorithms (streaming persistent homology, matroid-based reductions) narrows the gap further for structured data, so I'd argue the near-term bottleneck is classical, not quantum. A clean lower bound is probably five years off, not one. Alternative defensible answers: *lower-depth Hamiltonian-simulation primitives for the Laplacian*; *practical identification of real data where $\beta_k / n_k$ sits in the Hayakawa-sweet-spot regime*.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 11** · *Lab 1 — LGZ toy implementation · easy · reproduction*
+
+Modify the Lab 1 LGZ code to compute $\beta_1$ for the **hollow** triangle (remove $d_2$). What eigenvalues of $L_1$ do you expect? Why does the aggregated QPE readout give $P(\text{bin 0}) \approx 1/3$?
+
+<details>
+<summary>Show solution</summary>
+
+Remove the `d2` block and set `L1 = d1.T @ d1`. By Exercise 02, eigenvalues are $\{0, 3, 3\}$ and $\beta_1 = 1$. Aggregated over the three edge basis states, the sum simulates the maximally mixed state $\rho = I/3$ on the edge register. $P(\text{ancilla}=0) = \operatorname{tr}(P_{\ker L_1}\rho) = \beta_1 / n_1 = 1/3$ in the infinite-shot limit. A finite-shot run gives $1/3 \pm O(1/\sqrt{\text{shots}})$.
+
+</details>
+:::
+
+::: {.exercise-card}
+
+**Exercise 12** · *Lab 1 — LGZ toy implementation · medium · tuning*
+
+Lab 1 uses $M = 6$ ancilla qubits. Drop to $M = 3$. What happens to the smallest eigenvalue $\lambda = 0.17$ of the filled triangle's $L_1$? Does the Betti-number readout still work?
+
+<details>
+<summary>Show solution</summary>
+
+At $M = 3$ there are $2^M = 8$ bins. Phase $\phi_{\min} = 0.17/6 \approx 0.028$, so the bin assignment is $\approx 0.028 \cdot 8 = 0.22$ — which rounds to **bin 0**, colliding with the true kernel. A single shot landing on bin 0 can now come from either the zero eigenvalue or the small nonzero one; the aggregated $P(\text{bin 0})$ no longer estimates $\beta_1 / n_1$ cleanly. For the filled triangle this reads out as $\beta_1 \approx 1$ instead of the true $\beta_1 = 0$ — a false positive. Lesson: $M$ must satisfy $M \gtrsim \lceil \log_2(\lambda_{\max}/\lambda_{\min})\rceil + 2 \approx 7$ for this spectrum; $M = 3$ is three bits short, $M = 6$ is just enough.
+
+</details>
+:::
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const cards = Array.from(document.querySelectorAll('.exercise-card'));
+  const shuffleBtn = document.getElementById('exercise-shuffle');
+  const showAllBtn = document.getElementById('exercise-show-all');
+  const counter = document.getElementById('exercise-count');
+  let lastIdx = -1;
+
+  function showAll() {
+    cards.forEach(c => c.style.display = '');
+    counter.textContent = `Showing all ${cards.length}`;
+  }
+
+  function showRandom() {
+    if (cards.length === 0) return;
+    let idx;
+    do { idx = Math.floor(Math.random() * cards.length); }
+    while (cards.length > 1 && idx === lastIdx);
+    lastIdx = idx;
+    cards.forEach((c, i) => c.style.display = (i === idx) ? '' : 'none');
+    counter.textContent = `Exercise ${idx + 1} of ${cards.length}`;
+    cards[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  shuffleBtn.addEventListener('click', showRandom);
+  showAllBtn.addEventListener('click', showAll);
+  // Default state: all visible
+  showAll();
+});
+</script>
+
+Return to the [course home](index.qmd).
