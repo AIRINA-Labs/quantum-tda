@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="AIRINA Labs">
+<meta name="dcterms.date" content="2026-12-10">
+
+<title>Exercises – Quantum TDA — AIRINA Labs</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./resources.html" rel="next">
+<link href="./labs/01-lgz-toy-implementation.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-cf4ee3f2a56ed626dcda9eaeb9372f4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-db57d11e7a795af70f882a508b90b36a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-cf4ee3f2a56ed626dcda9eaeb9372f4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Quantum TDA — AIRINA Labs</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lectures" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Lectures</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lectures">    
+        <li>
+    <a class="dropdown-item" href="./lectures/01-classical-tda-recap.html">
+ <span class="dropdown-text">1 · Classical TDA recap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lectures/02-quantum-tda-pipeline.html">
+ <span class="dropdown-text">2 · The quantum-TDA pipeline</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lectures/03-lgz-2016.html">
+ <span class="dropdown-text">3 · Lloyd, Garnerone &amp; Zanardi (2016)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lectures/04-hayakawa-2022.html">
+ <span class="dropdown-text">4 · Hayakawa (2022) — persistent Betti numbers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lectures/05-advantage-debate.html">
+ <span class="dropdown-text">5 · The quantum-advantage debate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lectures/06-resource-estimates.html">
+ <span class="dropdown-text">6 · Berry et al.&nbsp;(2024) — resource estimates</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lectures/07-recent-work.html">
+ <span class="dropdown-text">7 · Recent work (2025–2026) and open directions</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-labs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Labs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-labs">    
+        <li>
+    <a class="dropdown-item" href="./labs/01-lgz-toy-implementation.html">
+ <span class="dropdown-text">Lab 1 · LGZ on a 3-vertex simplicial complex</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./exercises.html"> 
+<span class="menu-text">Exercises</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./resources.html"> 
+<span class="menu-text">Resources</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://airina-labs.github.io/courses/"> 
+<span class="menu-text">Catalogue</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://airina-labs.github.io/AIRINA-Labs/"> 
+<span class="menu-text">AIRINA Labs</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/AIRINA-Labs/quantum-tda"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./exercises.html">Exercises</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lectures</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lectures/01-classical-tda-recap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 · Classical TDA recap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lectures/02-quantum-tda-pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 · The quantum-TDA pipeline</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lectures/03-lgz-2016.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 · Lloyd, Garnerone &amp; Zanardi (2016)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lectures/04-hayakawa-2022.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 · Hayakawa (2022) — persistent Betti numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lectures/05-advantage-debate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 · The quantum-advantage debate</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lectures/06-resource-estimates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 · Berry et al.&nbsp;(2024) — resource estimates</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lectures/07-recent-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 · Recent work (2025–2026) and open directions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Labs</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./labs/01-lgz-toy-implementation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 1 · LGZ on a 3-vertex simplicial complex</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./exercises.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Resources</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-bank" id="toc-the-bank" class="nav-link active" data-scroll-target="#the-bank">The bank</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/AIRINA-Labs/quantum-tda/edit/main/exercises.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/quantum-tda/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Exercises</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">A 12-item bank across the 7 lectures and Lab 1. Click <em>Random exercise</em> to draw one.</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>AIRINA Labs </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 10, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The exercises are graded <strong>easy</strong> / <strong>medium</strong> / <strong>hard</strong> and tagged by lecture. Solutions sit behind an expandable <em>Show solution</em> fold — try to write yours down first. Items marked <strong>open</strong> have no single correct answer; a satisfactory response is graded on the quality of the argument, not a numeric match.</p>
+<div class="exercise-controls">
+<button id="exercise-shuffle" class="btn btn-primary">
+🎲 Random exercise
+</button>
+<button id="exercise-show-all" class="btn btn-outline-secondary">
+Show all
+</button>
+<p><span id="exercise-count"></span></p>
+</div>
+<section id="the-bank" class="level2">
+<h2 class="anchored" data-anchor-id="the-bank">The bank</h2>
+<div class="exercise-card">
+<p><strong>Exercise 01</strong> · <em>Lecture 1 — Classical TDA recap · easy · conceptual</em></p>
+<p>State the definition of the combinatorial Laplacian <span class="math inline">\Delta_k</span> on <span class="math inline">k</span>-chains of a finite simplicial complex <span class="math inline">K</span>, in terms of the boundary operators <span class="math inline">d_k</span>. Then explain why <span class="math inline">\dim \ker \Delta_k = \beta_k(K)</span>.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>Let <span class="math inline">C_k</span> be the vector space of <span class="math inline">k</span>-chains and <span class="math inline">d_k : C_k \to C_{k-1}</span> the boundary operator (with <span class="math inline">d_{k-1} \circ d_k = 0</span>). The combinatorial Laplacian on <span class="math inline">C_k</span> is <span class="math display">
+\Delta_k \;=\; d_k^{\!*} d_k \;+\; d_{k+1} d_{k+1}^{\!*}.
+</span> Hodge decomposition gives <span class="math inline">C_k = \mathcal{H}_k \oplus \operatorname{im} d_{k+1} \oplus \operatorname{im} d_k^{\!*}</span>, where <span class="math inline">\mathcal{H}_k = \ker d_k \cap \ker d_{k+1}^{\!*} = \ker \Delta_k</span> is the harmonic subspace. The map <span class="math inline">\mathcal{H}_k \hookrightarrow Z_k \twoheadrightarrow H_k(K;\mathbb{R})</span> is an isomorphism, so <span class="math inline">\dim \ker \Delta_k = \dim H_k = \beta_k</span>.</p>
+</details>
+</div>
+<div class="exercise-card">
+<p><strong>Exercise 02</strong> · <em>Lecture 1 — Classical TDA recap · medium · calculation</em></p>
+<p>Let <span class="math inline">K</span> be the hollow triangle: vertices <span class="math inline">\{a,b,c\}</span>, edges <span class="math inline">\{ab, bc, ac\}</span>, <strong>no</strong> 2-simplex. With the orientation of <span class="math inline">d_1</span> fixed as in Lab 1, write <span class="math inline">L_1 = d_1^{\!\top} d_1</span> and its eigenvalues. Deduce <span class="math inline">\beta_1(K)</span>.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>With <span class="math display">
+d_1 = \begin{pmatrix}-1 &amp; 0 &amp; -1 \\ 1 &amp; -1 &amp; 0 \\ 0 &amp; 1 &amp; 1\end{pmatrix},
+</span> we get <span class="math display">
+L_1 = d_1^{\!\top} d_1 = \begin{pmatrix}2 &amp; -1 &amp; 1 \\ -1 &amp; 2 &amp; 1 \\ 1 &amp; 1 &amp; 2\end{pmatrix},
+</span> with eigenvalues <span class="math inline">\{0, 3, 3\}</span>. Hence <span class="math inline">\beta_1 = 1</span>: the triangle outline is a 1-cycle that is not a boundary, as expected for a hollow triangle.</p>
+</details>
+</div>
+<div class="exercise-card">
+<p><strong>Exercise 03</strong> · <em>Lecture 2 — Quantum TDA pipeline · medium · conceptual</em></p>
+<p>The LGZ pipeline has three stages: state preparation (maximally mixed state over <span class="math inline">k</span>-simplices), Hamiltonian simulation of <span class="math inline">e^{i\Delta_k t}</span>, and quantum phase estimation. Why is the state-preparation step essential, and what breaks if you input a single basis state instead?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The uniform mixture <span class="math inline">\rho = \frac{1}{n_k}\sum_j |\sigma_j\rangle\langle\sigma_j|</span> overlaps <strong>every</strong> eigenvector of <span class="math inline">\Delta_k</span>. After QPE, the probability of reading the ancilla as <span class="math inline">|0\cdots 0\rangle</span> equals <span class="math inline">\operatorname{tr}(P_{\ker \Delta_k}\rho) = \beta_k / n_k</span> — the normalized Betti number. A single basis state <span class="math inline">|\sigma_j\rangle</span> only overlaps the eigenvectors it has nonzero inner product with, so the ancilla histogram carries only a projection of the spectrum, and <span class="math inline">P(\text{bin } 0)</span> no longer equals <span class="math inline">\beta_k / n_k</span>. Inputting a pure basis state produces useful phase-estimation data for that state’s spectral decomposition, but it is <em>not</em> a Betti-number estimate.</p>
+</details>
+</div>
+<div class="exercise-card">
+<p><strong>Exercise 04</strong> · <em>Lecture 3 — LGZ 2016 · easy · conceptual</em></p>
+<p>In the LGZ scheme, we scale the Laplacian so that <span class="math inline">\lambda_{\max} t / (2\pi) &lt; 1</span>. What goes wrong without this scaling?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>QPE measures <span class="math inline">\phi = \lambda t / (2\pi) \bmod 1</span>. If <span class="math inline">\lambda_{\max} t / (2\pi) \ge 1</span>, large eigenvalues wrap and alias onto small phases — in particular, a high-<span class="math inline">\lambda</span> eigenvector can produce an ancilla outcome near <span class="math inline">|0\cdots 0\rangle</span>, masquerading as a kernel eigenvector. Choosing <span class="math inline">t = 2\pi/(\lambda_{\max} + \delta)</span> with <span class="math inline">\delta &gt; 0</span> confines every phase to <span class="math inline">[0, 1)</span>, so bin 0 uniquely signals <span class="math inline">\lambda = 0</span> and the Betti-number readout is unambiguous.</p>
+</details>
+</div>
+<div class="exercise-card">
+<p><strong>Exercise 05</strong> · <em>Lecture 3 — LGZ 2016 · medium · calculation</em></p>
+<p>Lab 1 computes the filled-triangle <span class="math inline">L_1</span> with eigenvalues <span class="math inline">\{0.17, 3.00, 5.83\}</span>. Using <span class="math inline">M = 4</span> ancilla qubits, in which bins do you expect the three eigenvalues to land? Is <span class="math inline">M = 4</span> sufficient?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>Take <span class="math inline">\lambda_{\max} = 5.83</span>, pick <span class="math inline">\delta = 0.17</span>, so <span class="math inline">\lambda_{\max} + \delta = 6.0</span> and <span class="math inline">t = 2\pi/6 \approx 1.047</span>. Phases: <span class="math inline">0.17/6 \approx 0.028</span>, <span class="math inline">3/6 = 0.500</span>, <span class="math inline">5.83/6 \approx 0.972</span>. With <span class="math inline">M = 4</span>, bin <span class="math inline">= \phi \cdot 16</span>: respectively <span class="math inline">\approx 0.45</span> (nearest bin <strong>0</strong> — collides with the kernel!), <span class="math inline">8</span>, and <span class="math inline">\approx 15.6</span> (bin 16 wraps to 0). The small eigenvalue cannot be distinguished from the true zero, and the large one aliases. <span class="math inline">M = 4</span> is insufficient. The resolution rule of thumb is <span class="math inline">M \ge \lceil \log_2(\lambda_{\max}/\lambda_{\min}) \rceil + 2</span>; here <span class="math inline">\lambda_{\max}/\lambda_{\min} \approx 34</span>, so <span class="math inline">M \ge 7</span>. Lab 1 uses <span class="math inline">M = 6</span>, which is just enough because the lab’s padding + <span class="math inline">\delta</span>-margin buys half a bit.</p>
+</details>
+</div>
+<div class="exercise-card">
+<p><strong>Exercise 06</strong> · <em>Lecture 4 — Hayakawa 2022 · medium · conceptual</em></p>
+<p>In what regime (in terms of the simplex count <span class="math inline">n_k</span> and the normalized Betti ratio <span class="math inline">\beta_k / n_k</span>) does Hayakawa’s improvement over LGZ actually bite?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>Hayakawa’s gain is in the <em>dense + non-tiny-Betti</em> regime: <span class="math inline">n_k</span> large (dense simplicial complex) <strong>and</strong> <span class="math inline">\beta_k / n_k</span> not exponentially small. In that regime, Hayakawa’s amplitude-estimation-based readout achieves <span class="math inline">\tilde{O}(n_k^{1/2})</span> time to estimate <span class="math inline">\beta_k / n_k</span> at fixed additive precision, versus LGZ’s <span class="math inline">\tilde{O}(n_k)</span>. In the <em>sparse</em> regime (classical sparse Lanczos wins outright) or the <em>tiny-Betti</em> regime (<span class="math inline">\beta_k / n_k &lt; 1/\sqrt{n_k}</span>, where the shot cost swamps the amplitude-estimation gain), Hayakawa does not confer advantage.</p>
+</details>
+</div>
+<div class="exercise-card">
+<p><strong>Exercise 07</strong> · <em>Lecture 5 — Advantage debate · medium · critique</em></p>
+<p>Give three technical reasons why “quantum advantage for TDA” is contested in the post-2020 literature. Rank them by severity.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<ol type="1">
+<li><strong>Weak classical baseline.</strong> The oft-cited “exponential speedup” is measured against dense diagonalization. Classical sparse Lanczos runs in polynomial time with small constants on sparse Laplacians, and that is the baseline that matters for real data.</li>
+<li><strong>Oracle cost.</strong> LGZ assumes an input oracle over <span class="math inline">k</span>-simplices. For a clique complex that oracle is non-trivial: either explicit enumeration (<span class="math inline">O(n^k)</span> classical pre-work) or a specialized quantum walk — neither is free.</li>
+<li><strong>Precision scaling.</strong> QPE for an eigenvalue at precision <span class="math inline">\epsilon</span> needs <span class="math inline">\tilde{O}(1/\epsilon)</span> depth or <span class="math inline">\tilde{O}(1/\epsilon^2)</span> shots. For small <span class="math inline">\beta_k / n_k</span>, the shot count dominates the resource estimate and quickly overwhelms any gate-complexity advantage.</li>
+</ol>
+<p><strong>Severity:</strong> (1) is the deepest — it undermines the advantage framing. (2) is a reduction-cost subtlety that any honest resource estimate must include. (3) is a precision trade-off standard to QPE, correctable in principle but expensive in practice.</p>
+</details>
+</div>
+<div class="exercise-card">
+<p><strong>Exercise 08</strong> · <em>Lecture 5 — Advantage debate · hard · open</em></p>
+<p>Construct a concrete parameter regime (number of vertices <span class="math inline">n</span>, dimension <span class="math inline">k</span>, Betti ratio <span class="math inline">\beta_k / n_k</span>) where you’d argue QTDA is <em>unlikely</em> to beat classical sparse Lanczos. Defend quantitatively.</p>
+<details>
+<summary>
+Show solution (one defensible answer)
+</summary>
+<p>Take a clique complex on <span class="math inline">n = 100</span> vertices with <span class="math inline">k = 2</span>, <span class="math inline">\beta_2 / n_2 \approx 10^{-3}</span>. Then <span class="math inline">n_2 = \binom{100}{3} = 161\,700</span>. Sparse Lanczos on <span class="math inline">L_2</span>: each matrix-vector product is <span class="math inline">O(n_2 \cdot d)</span> with <span class="math inline">d = O(k)</span> nonzeros per row — about <span class="math inline">10^6</span> FLOPs per iteration; <span class="math inline">\sim 100</span> iterations to converge at <span class="math inline">\epsilon = 10^{-4}</span>; total <span class="math inline">\sim 10^8</span> FLOPs, milliseconds on a laptop. Quantum: <span class="math inline">\lceil\log_2 n_2\rceil = 18</span> qubits for the simplex register; QPE at precision <span class="math inline">M = 15</span> to resolve the small Betti ratio; depth on the order of <span class="math inline">10^5</span> gates; <span class="math inline">\sim 10^6</span> shots for an amplitude estimate at that precision. On NISQ this is years of wall time; even at <span class="math inline">\mu s</span>-cycle FTQC, hours. Classical wins by many orders of magnitude.</p>
+<p>A different defensible regime: <span class="math inline">n = 50</span> in 2D, <span class="math inline">k = 1</span>, Vietoris–Rips at low filtration — <span class="math inline">n_1</span> small, all eigenvalues <span class="math inline">O(1)</span>, Lanczos is instant.</p>
+</details>
+</div>
+<div class="exercise-card">
+<p><strong>Exercise 09</strong> · <em>Lecture 6 — Resource estimates · medium · estimation</em></p>
+<p>For a Vietoris–Rips complex on <span class="math inline">n = 50</span> 2D points at a filtration radius giving <span class="math inline">\beta_1 = 5</span> and <span class="math inline">n_1 \approx 300</span> edges, how many system qubits does LGZ need for the edge register? How does the qubit count scale if <span class="math inline">n \to 500</span>?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>Edge-register qubits: <span class="math inline">\lceil \log_2 n_1 \rceil = \lceil \log_2 300 \rceil = 9</span>.</p>
+<p>At <span class="math inline">n = 500</span> with the same density regime, <span class="math inline">n_1</span> grows roughly linearly for a fixed-radius 2D Vietoris–Rips at bounded density: <span class="math inline">n_1 \sim c \cdot n</span> with <span class="math inline">c \sim 6</span> for a typical radius. So <span class="math inline">n_1 \sim 3000</span> and the register needs <span class="math inline">\lceil \log_2 3000 \rceil = 12</span> qubits. The qubit count is logarithmic in <span class="math inline">n_1</span> — cheap. What grows is the circuit depth for Hamiltonian simulation: a sparse-Hamiltonian primitive at <span class="math inline">k</span>-sparsity <span class="math inline">d = O(k) = O(1)</span> gives depth <span class="math inline">\tilde{O}(n_1 \log(1/\epsilon))</span> per QPE step. Qubits are not the bottleneck; depth is.</p>
+</details>
+</div>
+<div class="exercise-card">
+<p><strong>Exercise 10</strong> · <em>Lecture 7 — Recent work · open · outlook</em></p>
+<p>Identify one research direction in QTDA that still looks open to you after Lectures 5 and 7. Argue in 3–5 sentences whether a near-term resolution is likely.</p>
+<details>
+<summary>
+Show solution (one defensible answer)
+</summary>
+<p><strong>Tight classical lower bounds on persistent-Betti computation for sparse clique complexes</strong> is my pick. Every quantum-advantage claim in QTDA is pinned against a <em>baseline</em> — and without a matching classical lower bound, we don’t know whether the baseline is tight or whether a cleverer classical algorithm would close the gap. The recent trend (2024–2026) of specialized sparse-TDA algorithms (streaming persistent homology, matroid-based reductions) narrows the gap further for structured data, so I’d argue the near-term bottleneck is classical, not quantum. A clean lower bound is probably five years off, not one. Alternative defensible answers: <em>lower-depth Hamiltonian-simulation primitives for the Laplacian</em>; <em>practical identification of real data where <span class="math inline">\beta_k / n_k</span> sits in the Hayakawa-sweet-spot regime</em>.</p>
+</details>
+</div>
+<div class="exercise-card">
+<p><strong>Exercise 11</strong> · <em>Lab 1 — LGZ toy implementation · easy · reproduction</em></p>
+<p>Modify the Lab 1 LGZ code to compute <span class="math inline">\beta_1</span> for the <strong>hollow</strong> triangle (remove <span class="math inline">d_2</span>). What eigenvalues of <span class="math inline">L_1</span> do you expect? Why does the aggregated QPE readout give <span class="math inline">P(\text{bin 0}) \approx 1/3</span>?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>Remove the <code>d2</code> block and set <code>L1 = d1.T @ d1</code>. By Exercise 02, eigenvalues are <span class="math inline">\{0, 3, 3\}</span> and <span class="math inline">\beta_1 = 1</span>. Aggregated over the three edge basis states, the sum simulates the maximally mixed state <span class="math inline">\rho = I/3</span> on the edge register. <span class="math inline">P(\text{ancilla}=0) = \operatorname{tr}(P_{\ker L_1}\rho) = \beta_1 / n_1 = 1/3</span> in the infinite-shot limit. A finite-shot run gives <span class="math inline">1/3 \pm O(1/\sqrt{\text{shots}})</span>.</p>
+</details>
+</div>
+<div class="exercise-card">
+<p><strong>Exercise 12</strong> · <em>Lab 1 — LGZ toy implementation · medium · tuning</em></p>
+<p>Lab 1 uses <span class="math inline">M = 6</span> ancilla qubits. Drop to <span class="math inline">M = 3</span>. What happens to the smallest eigenvalue <span class="math inline">\lambda = 0.17</span> of the filled triangle’s <span class="math inline">L_1</span>? Does the Betti-number readout still work?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>At <span class="math inline">M = 3</span> there are <span class="math inline">2^M = 8</span> bins. Phase <span class="math inline">\phi_{\min} = 0.17/6 \approx 0.028</span>, so the bin assignment is <span class="math inline">\approx 0.028 \cdot 8 = 0.22</span> — which rounds to <strong>bin 0</strong>, colliding with the true kernel. A single shot landing on bin 0 can now come from either the zero eigenvalue or the small nonzero one; the aggregated <span class="math inline">P(\text{bin 0})</span> no longer estimates <span class="math inline">\beta_1 / n_1</span> cleanly. For the filled triangle this reads out as <span class="math inline">\beta_1 \approx 1</span> instead of the true <span class="math inline">\beta_1 = 0</span> — a false positive. Lesson: <span class="math inline">M</span> must satisfy <span class="math inline">M \gtrsim \lceil \log_2(\lambda_{\max}/\lambda_{\min})\rceil + 2 \approx 7</span> for this spectrum; <span class="math inline">M = 3</span> is three bits short, <span class="math inline">M = 6</span> is just enough.</p>
+</details>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const cards = Array.from(document.querySelectorAll('.exercise-card'));
+  const shuffleBtn = document.getElementById('exercise-shuffle');
+  const showAllBtn = document.getElementById('exercise-show-all');
+  const counter = document.getElementById('exercise-count');
+  let lastIdx = -1;
+
+  function showAll() {
+    cards.forEach(c => c.style.display = '');
+    counter.textContent = `Showing all ${cards.length}`;
+  }
+
+  function showRandom() {
+    if (cards.length === 0) return;
+    let idx;
+    do { idx = Math.floor(Math.random() * cards.length); }
+    while (cards.length > 1 && idx === lastIdx);
+    lastIdx = idx;
+    cards.forEach((c, i) => c.style.display = (i === idx) ? '' : 'none');
+    counter.textContent = `Exercise ${idx + 1} of ${cards.length}`;
+    cards[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  shuffleBtn.addEventListener('click', showRandom);
+  showAllBtn.addEventListener('click', showAll);
+  // Default state: all visible
+  showAll();
+});
+</script>
+<p>Return to the <a href="./index.html">course home</a>.</p>
+
+
+<!-- -->
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/airina-labs\.github\.io\/quantum-tda\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./labs/01-lgz-toy-implementation.html" class="pagination-link" aria-label="Lab 1 · LGZ on a 3-vertex simplicial complex">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Lab 1 · LGZ on a 3-vertex simplicial complex</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./resources.html" class="pagination-link" aria-label="Resources">
+        <span class="nav-page-text">Resources</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Exercises"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "A 12-item bank across the 7 lectures and Lab 1. Click *Random exercise* to draw one."</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "AIRINA Labs"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>The exercises are graded **easy** / **medium** / **hard** and tagged by lecture. Solutions sit behind an expandable *Show solution* fold — try to write yours down first. Items marked **open** have no single correct answer; a satisfactory response is graded on the quality of the argument, not a numeric match.</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>::: {.exercise-controls}</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> id</span><span class="op">=</span><span class="st">"exercise-shuffle"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"btn btn-primary"</span><span class="dt">&gt;</span>🎲 Random exercise<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> id</span><span class="op">=</span><span class="st">"exercise-show-all"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"btn btn-outline-secondary"</span><span class="dt">&gt;</span>Show all<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> id</span><span class="op">=</span><span class="st">"exercise-count"</span><span class="dt">&gt;&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## The bank</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>::: {.exercise-card}</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>**Exercise 01** · *Lecture 1 — Classical TDA recap · easy · conceptual*</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>State the definition of the combinatorial Laplacian $\Delta_k$ on $k$-chains of a finite simplicial complex $K$, in terms of the boundary operators $d_k$. Then explain why $\dim \ker \Delta_k = \beta_k(K)$.</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Show solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>Let $C_k$ be the vector space of $k$-chains and $d_k : C_k \to C_{k-1}$ the boundary operator (with $d_{k-1} \circ d_k = 0$). The combinatorial Laplacian on $C_k$ is</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>\Delta_k \;=\; d_k^{<span class="sc">\!</span>*} d_k \;+\; d_{k+1} d_{k+1}^{\!*}.</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>Hodge decomposition gives $C_k = \mathcal{H}_k \oplus \operatorname{im} d_{k+1} \oplus \operatorname{im} d_k^{\!*}$, where $\mathcal{H}_k = \ker d_k \cap \ker d_{k+1}^{<span class="sc">\!</span>*} = \ker \Delta_k$ is the harmonic subspace. The map $\mathcal{H}_k \hookrightarrow Z_k \twoheadrightarrow H_k(K;\mathbb{R})$ is an isomorphism, so $\dim \ker \Delta_k = \dim H_k = \beta_k$.</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>::: {.exercise-card}</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>**Exercise 02** · *Lecture 1 — Classical TDA recap · medium · calculation*</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>Let $K$ be the hollow triangle: vertices $<span class="sc">\{</span>a,b,c<span class="sc">\}</span>$, edges $<span class="sc">\{</span>ab, bc, ac<span class="sc">\}</span>$, **no** 2-simplex. With the orientation of $d_1$ fixed as in Lab 1, write $L_1 = d_1^{<span class="sc">\!</span>\top} d_1$ and its eigenvalues. Deduce $\beta_1(K)$.</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Show solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>With</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>d_1 = \begin{pmatrix}-1 &amp; 0 &amp; -1 <span class="sc">\\</span> 1 &amp; -1 &amp; 0 <span class="sc">\\</span> 0 &amp; 1 &amp; 1\end{pmatrix},</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>we get</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>L_1 = d_1^{<span class="sc">\!</span>\top} d_1 = \begin{pmatrix}2 &amp; -1 &amp; 1 <span class="sc">\\</span> -1 &amp; 2 &amp; 1 <span class="sc">\\</span> 1 &amp; 1 &amp; 2\end{pmatrix},</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>with eigenvalues $<span class="sc">\{</span>0, 3, 3<span class="sc">\}</span>$. Hence $\beta_1 = 1$: the triangle outline is a 1-cycle that is not a boundary, as expected for a hollow triangle.</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>::: {.exercise-card}</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>**Exercise 03** · *Lecture 2 — Quantum TDA pipeline · medium · conceptual*</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>The LGZ pipeline has three stages: state preparation (maximally mixed state over $k$-simplices), Hamiltonian simulation of $e^{i\Delta_k t}$, and quantum phase estimation. Why is the state-preparation step essential, and what breaks if you input a single basis state instead?</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Show solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>The uniform mixture $\rho = \frac{1}{n_k}\sum_j |\sigma_j\rangle\langle\sigma_j|$ overlaps **every** eigenvector of $\Delta_k$. After QPE, the probability of reading the ancilla as $|0\cdots 0\rangle$ equals $\operatorname{tr}(P_{\ker \Delta_k}\rho) = \beta_k / n_k$ — the normalized Betti number. A single basis state $|\sigma_j\rangle$ only overlaps the eigenvectors it has nonzero inner product with, so the ancilla histogram carries only a projection of the spectrum, and $P(\text{bin } 0)$ no longer equals $\beta_k / n_k$. Inputting a pure basis state produces useful phase-estimation data for that state's spectral decomposition, but it is *not* a Betti-number estimate.</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>::: {.exercise-card}</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>**Exercise 04** · *Lecture 3 — LGZ 2016 · easy · conceptual*</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>In the LGZ scheme, we scale the Laplacian so that $\lambda_{\max} t / (2\pi) &lt; 1$. What goes wrong without this scaling?</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Show solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>QPE measures $\phi = \lambda t / (2\pi) \bmod 1$. If $\lambda_{\max} t / (2\pi) \ge 1$, large eigenvalues wrap and alias onto small phases — in particular, a high-$\lambda$ eigenvector can produce an ancilla outcome near $|0\cdots 0\rangle$, masquerading as a kernel eigenvector. Choosing $t = 2\pi/(\lambda_{\max} + \delta)$ with $\delta &gt; 0$ confines every phase to $[0, 1)$, so bin 0 uniquely signals $\lambda = 0$ and the Betti-number readout is unambiguous.</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>::: {.exercise-card}</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>**Exercise 05** · *Lecture 3 — LGZ 2016 · medium · calculation*</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>Lab 1 computes the filled-triangle $L_1$ with eigenvalues $<span class="sc">\{</span>0.17, 3.00, 5.83<span class="sc">\}</span>$. Using $M = 4$ ancilla qubits, in which bins do you expect the three eigenvalues to land? Is $M = 4$ sufficient?</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Show solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>Take $\lambda_{\max} = 5.83$, pick $\delta = 0.17$, so $\lambda_{\max} + \delta = 6.0$ and $t = 2\pi/6 \approx 1.047$. Phases: $0.17/6 \approx 0.028$, $3/6 = 0.500$, $5.83/6 \approx 0.972$. With $M = 4$, bin $= \phi \cdot 16$: respectively $\approx 0.45$ (nearest bin **0** — collides with the kernel!), $8$, and $\approx 15.6$ (bin 16 wraps to 0). The small eigenvalue cannot be distinguished from the true zero, and the large one aliases. $M = 4$ is insufficient. The resolution rule of thumb is $M \ge \lceil \log_2(\lambda_{\max}/\lambda_{\min}) \rceil + 2$; here $\lambda_{\max}/\lambda_{\min} \approx 34$, so $M \ge 7$. Lab 1 uses $M = 6$, which is just enough because the lab's padding + $\delta$-margin buys half a bit.</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>::: {.exercise-card}</span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>**Exercise 06** · *Lecture 4 — Hayakawa 2022 · medium · conceptual*</span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>In what regime (in terms of the simplex count $n_k$ and the normalized Betti ratio $\beta_k / n_k$) does Hayakawa's improvement over LGZ actually bite?</span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Show solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>Hayakawa's gain is in the *dense + non-tiny-Betti* regime: $n_k$ large (dense simplicial complex) **and** $\beta_k / n_k$ not exponentially small. In that regime, Hayakawa's amplitude-estimation-based readout achieves $\tilde{O}(n_k^{1/2})$ time to estimate $\beta_k / n_k$ at fixed additive precision, versus LGZ's $\tilde{O}(n_k)$. In the *sparse* regime (classical sparse Lanczos wins outright) or the *tiny-Betti* regime ($\beta_k / n_k &lt; 1/\sqrt{n_k}$, where the shot cost swamps the amplitude-estimation gain), Hayakawa does not confer advantage.</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>::: {.exercise-card}</span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>**Exercise 07** · *Lecture 5 — Advantage debate · medium · critique*</span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>Give three technical reasons why "quantum advantage for TDA" is contested in the post-2020 literature. Rank them by severity.</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Show solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Weak classical baseline.** The oft-cited "exponential speedup" is measured against dense diagonalization. Classical sparse Lanczos runs in polynomial time with small constants on sparse Laplacians, and that is the baseline that matters for real data.</span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Oracle cost.** LGZ assumes an input oracle over $k$-simplices. For a clique complex that oracle is non-trivial: either explicit enumeration ($O(n^k)$ classical pre-work) or a specialized quantum walk — neither is free.</span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Precision scaling.** QPE for an eigenvalue at precision $\epsilon$ needs $\tilde{O}(1/\epsilon)$ depth or $\tilde{O}(1/\epsilon^2)$ shots. For small $\beta_k / n_k$, the shot count dominates the resource estimate and quickly overwhelms any gate-complexity advantage.</span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>**Severity:** (1) is the deepest — it undermines the advantage framing. (2) is a reduction-cost subtlety that any honest resource estimate must include. (3) is a precision trade-off standard to QPE, correctable in principle but expensive in practice.</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>::: {.exercise-card}</span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>**Exercise 08** · *Lecture 5 — Advantage debate · hard · open*</span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>Construct a concrete parameter regime (number of vertices $n$, dimension $k$, Betti ratio $\beta_k / n_k$) where you'd argue QTDA is *unlikely* to beat classical sparse Lanczos. Defend quantitatively.</span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Show solution (one defensible answer)<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>Take a clique complex on $n = 100$ vertices with $k = 2$, $\beta_2 / n_2 \approx 10^{-3}$. Then $n_2 = \binom{100}{3} = 161\,700$. Sparse Lanczos on $L_2$: each matrix-vector product is $O(n_2 \cdot d)$ with $d = O(k)$ nonzeros per row — about $10^6$ FLOPs per iteration; $\sim 100$ iterations to converge at $\epsilon = 10^{-4}$; total $\sim 10^8$ FLOPs, milliseconds on a laptop. Quantum: $\lceil\log_2 n_2\rceil = 18$ qubits for the simplex register; QPE at precision $M = 15$ to resolve the small Betti ratio; depth on the order of $10^5$ gates; $\sim 10^6$ shots for an amplitude estimate at that precision. On NISQ this is years of wall time; even at $\mu s$-cycle FTQC, hours. Classical wins by many orders of magnitude.</span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>A different defensible regime: $n = 50$ in 2D, $k = 1$, Vietoris–Rips at low filtration — $n_1$ small, all eigenvalues $O(1)$, Lanczos is instant.</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>::: {.exercise-card}</span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>**Exercise 09** · *Lecture 6 — Resource estimates · medium · estimation*</span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>For a Vietoris–Rips complex on $n = 50$ 2D points at a filtration radius giving $\beta_1 = 5$ and $n_1 \approx 300$ edges, how many system qubits does LGZ need for the edge register? How does the qubit count scale if $n \to 500$?</span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Show solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>Edge-register qubits: $\lceil \log_2 n_1 \rceil = \lceil \log_2 300 \rceil = 9$.</span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>At $n = 500$ with the same density regime, $n_1$ grows roughly linearly for a fixed-radius 2D Vietoris–Rips at bounded density: $n_1 \sim c \cdot n$ with $c \sim 6$ for a typical radius. So $n_1 \sim 3000$ and the register needs $\lceil \log_2 3000 \rceil = 12$ qubits. The qubit count is logarithmic in $n_1$ — cheap. What grows is the circuit depth for Hamiltonian simulation: a sparse-Hamiltonian primitive at $k$-sparsity $d = O(k) = O(1)$ gives depth $\tilde{O}(n_1 \log(1/\epsilon))$ per QPE step. Qubits are not the bottleneck; depth is.</span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>::: {.exercise-card}</span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>**Exercise 10** · *Lecture 7 — Recent work · open · outlook*</span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>Identify one research direction in QTDA that still looks open to you after Lectures 5 and 7. Argue in 3–5 sentences whether a near-term resolution is likely.</span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Show solution (one defensible answer)<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>**Tight classical lower bounds on persistent-Betti computation for sparse clique complexes** is my pick. Every quantum-advantage claim in QTDA is pinned against a *baseline* — and without a matching classical lower bound, we don't know whether the baseline is tight or whether a cleverer classical algorithm would close the gap. The recent trend (2024–2026) of specialized sparse-TDA algorithms (streaming persistent homology, matroid-based reductions) narrows the gap further for structured data, so I'd argue the near-term bottleneck is classical, not quantum. A clean lower bound is probably five years off, not one. Alternative defensible answers: *lower-depth Hamiltonian-simulation primitives for the Laplacian*; *practical identification of real data where $\beta_k / n_k$ sits in the Hayakawa-sweet-spot regime*.</span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a>::: {.exercise-card}</span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a>**Exercise 11** · *Lab 1 — LGZ toy implementation · easy · reproduction*</span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>Modify the Lab 1 LGZ code to compute $\beta_1$ for the **hollow** triangle (remove $d_2$). What eigenvalues of $L_1$ do you expect? Why does the aggregated QPE readout give $P(\text{bin 0}) \approx 1/3$?</span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Show solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a>Remove the <span class="in">`d2`</span> block and set <span class="in">`L1 = d1.T @ d1`</span>. By Exercise 02, eigenvalues are $<span class="sc">\{</span>0, 3, 3<span class="sc">\}</span>$ and $\beta_1 = 1$. Aggregated over the three edge basis states, the sum simulates the maximally mixed state $\rho = I/3$ on the edge register. $P(\text{ancilla}=0) = \operatorname{tr}(P_{\ker L_1}\rho) = \beta_1 / n_1 = 1/3$ in the infinite-shot limit. A finite-shot run gives $1/3 \pm O(1/\sqrt{\text{shots}})$.</span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a>::: {.exercise-card}</span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>**Exercise 12** · *Lab 1 — LGZ toy implementation · medium · tuning*</span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a>Lab 1 uses $M = 6$ ancilla qubits. Drop to $M = 3$. What happens to the smallest eigenvalue $\lambda = 0.17$ of the filled triangle's $L_1$? Does the Betti-number readout still work?</span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Show solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>At $M = 3$ there are $2^M = 8$ bins. Phase $\phi_{\min} = 0.17/6 \approx 0.028$, so the bin assignment is $\approx 0.028 \cdot 8 = 0.22$ — which rounds to **bin 0**, colliding with the true kernel. A single shot landing on bin 0 can now come from either the zero eigenvalue or the small nonzero one; the aggregated $P(\text{bin 0})$ no longer estimates $\beta_1 / n_1$ cleanly. For the filled triangle this reads out as $\beta_1 \approx 1$ instead of the true $\beta_1 = 0$ — a false positive. Lesson: $M$ must satisfy $M \gtrsim \lceil \log_2(\lambda_{\max}/\lambda_{\min})\rceil + 2 \approx 7$ for this spectrum; $M = 3$ is three bits short, $M = 6$ is just enough.</span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span><span class="dt">&gt;</span></span>
+<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a><span class="bu">document</span><span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">'DOMContentLoaded'</span><span class="op">,</span> <span class="kw">function</span>() {</span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> cards <span class="op">=</span> <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>(<span class="bu">document</span><span class="op">.</span><span class="fu">querySelectorAll</span>(<span class="st">'.exercise-card'</span>))<span class="op">;</span></span>
+<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> shuffleBtn <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">getElementById</span>(<span class="st">'exercise-shuffle'</span>)<span class="op">;</span></span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> showAllBtn <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">getElementById</span>(<span class="st">'exercise-show-all'</span>)<span class="op">;</span></span>
+<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> counter <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">getElementById</span>(<span class="st">'exercise-count'</span>)<span class="op">;</span></span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> lastIdx <span class="op">=</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a>  <span class="kw">function</span> <span class="fu">showAll</span>() {</span>
+<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a>    cards<span class="op">.</span><span class="fu">forEach</span>(c <span class="kw">=&gt;</span> c<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">display</span> <span class="op">=</span> <span class="st">''</span>)<span class="op">;</span></span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a>    counter<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`Showing all </span><span class="sc">${</span>cards<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
+<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a>  <span class="kw">function</span> <span class="fu">showRandom</span>() {</span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (cards<span class="op">.</span><span class="at">length</span> <span class="op">===</span> <span class="dv">0</span>) <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> idx<span class="op">;</span></span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a>    <span class="cf">do</span> { idx <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">random</span>() <span class="op">*</span> cards<span class="op">.</span><span class="at">length</span>)<span class="op">;</span> }</span>
+<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> (cards<span class="op">.</span><span class="at">length</span> <span class="op">&gt;</span> <span class="dv">1</span> <span class="op">&amp;&amp;</span> idx <span class="op">===</span> lastIdx)<span class="op">;</span></span>
+<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a>    lastIdx <span class="op">=</span> idx<span class="op">;</span></span>
+<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a>    cards<span class="op">.</span><span class="fu">forEach</span>((c<span class="op">,</span> i) <span class="kw">=&gt;</span> c<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">display</span> <span class="op">=</span> (i <span class="op">===</span> idx) <span class="op">?</span> <span class="st">''</span> <span class="op">:</span> <span class="st">'none'</span>)<span class="op">;</span></span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a>    counter<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`Exercise </span><span class="sc">${</span>idx <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="vs"> of </span><span class="sc">${</span>cards<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
+<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a>    cards[idx]<span class="op">.</span><span class="fu">scrollIntoView</span>({ <span class="dt">behavior</span><span class="op">:</span> <span class="st">'smooth'</span><span class="op">,</span> <span class="dt">block</span><span class="op">:</span> <span class="st">'start'</span> })<span class="op">;</span></span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a>  shuffleBtn<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">'click'</span><span class="op">,</span> showRandom)<span class="op">;</span></span>
+<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a>  showAllBtn<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">'click'</span><span class="op">,</span> showAll)<span class="op">;</span></span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Default state: all visible</span></span>
+<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a>  <span class="fu">showAll</span>()<span class="op">;</span></span>
+<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
+<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span>
+<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a>Return to the <span class="co">[</span><span class="ot">course home</span><span class="co">](index.qmd)</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Quantum TDA — a course by AIRINA Labs. Open-access, CC BY 4.0.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/AIRINA-Labs/quantum-tda/edit/main/exercises.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/quantum-tda/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://airina-labs.github.io/courses/">
+<p>Catalogue</p>
+</a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/AIRINA-Labs/quantum-tda">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

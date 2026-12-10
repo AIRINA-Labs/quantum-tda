@@ -1,0 +1,15 @@
+[
+  {
+    "listing": "/index.html",
+    "items": [
+      "/lectures/01-classical-tda-recap.html",
+      "/lectures/02-quantum-tda-pipeline.html",
+      "/lectures/03-lgz-2016.html",
+      "/lectures/04-hayakawa-2022.html",
+      "/lectures/05-advantage-debate.html",
+      "/lectures/06-resource-estimates.html",
+      "/lectures/07-recent-work.html",
+      "/labs/01-lgz-toy-implementation.html"
+    ]
+  }
+]

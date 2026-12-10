@@ -1,0 +1,525 @@
+[
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Resources — curated reading pathway",
+    "section": "",
+    "text": "Quantum TDA has no textbook. The reading pathway below is organised in the order a mathematician would want to read it.",
+    "crumbs": [
+      "Overview",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#classical-tda-background-if-you-need-it",
+    "href": "resources.html#classical-tda-background-if-you-need-it",
+    "title": "Resources — curated reading pathway",
+    "section": "1 · Classical TDA background (if you need it)",
+    "text": "1 · Classical TDA background (if you need it)\n\nFrédéric Chazal & Bertrand Michel, An introduction to topological data analysis: fundamental and practical aspects for data scientists. Front. Artif. Intell. 4, 667963 (2021). Clear, rigorous, practical.\nEdelsbrunner & Harer, Computational Topology: An Introduction (AMS, 2010).\nCarlsson, Topology and Data, Bull. AMS 46, 255–308 (2009).\nSoftware: GUDHI, Ripser, giotto-tda. Baselines to compare quantum results against.\n\nInternal: the AIRINA Labs TDA course covers this pathway in full.",
+    "crumbs": [
+      "Overview",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#introductory-teaching-material",
+    "href": "resources.html#introductory-teaching-material",
+    "title": "Resources — curated reading pathway",
+    "section": "2 · Introductory teaching material",
+    "text": "2 · Introductory teaching material\n\nVedran Dunjko, quantum-algorithms lecture (Leiden University). Slides. Walks through the TDA pipeline — dataset → topological object → homology — and shows what quantum brings, including the Lloyd–Garnerone–Zanardi algorithm. The most accessible entry point.\nDalzell et al., Quantum algorithms: A survey of applications and end-to-end complexities. Section 9.4 explains that the textbook classical algorithm’s cost grows polynomially with the number of cliques (which can explode combinatorially), whereas quantum algorithms estimate Betti numbers normalised by the clique count, at cost polynomial in (N, k) for clique-dense complexes. Honest, rigorous summary.",
+    "crumbs": [
+      "Overview",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#founding-papers",
+    "href": "resources.html#founding-papers",
+    "title": "Resources — curated reading pathway",
+    "section": "3 · Founding papers",
+    "text": "3 · Founding papers\n\nLloyd, Garnerone, Zanardi (2016), Quantum algorithms for topological and geometric analysis of data, Nature Communications. Open access. The starting point. Built from well-known quantum primitives: Grover-style search, Hamiltonian simulation, phase estimation.\nHayakawa (2022), Quantum algorithm for persistent Betti numbers and topological data analysis, Quantum. The first quantum algorithm estimating (normalised) persistent Betti numbers in arbitrary dimension.\nUbaru, Akhalwaya et al. (IBM), quantum TDA based on stochastic rank estimation, plus a NISQ-friendly version (Towards quantum advantage on noisy quantum computers). Pathway from theoretical algorithm to near-term hardware.",
+    "crumbs": [
+      "Overview",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#the-quantum-advantage-debate-essential",
+    "href": "resources.html#the-quantum-advantage-debate-essential",
+    "title": "Resources — curated reading pathway",
+    "section": "4 · The quantum-advantage debate — essential",
+    "text": "4 · The quantum-advantage debate — essential\n\nGyurik, Cade & Dunjko (2022), Towards quantum advantage via topological data analysis, Quantum. Where the speedup is possible.\nSchmidhuber & Lloyd (2023), Complexity-theoretic limitations on quantum algorithms for topological data analysis, PRX Quantum. Where the speedup is impossible.\nBerry et al. (2024), Analyzing prospects for quantum advantage in topological data analysis, PRX Quantum. Detailed resource estimates.\narXiv:2410.21258. An efficient quantum algorithm for deciding whether a given hole persists across length scales; proves the problem is BQP₁-hard, so a classical polynomial-time solution is very unlikely.",
+    "crumbs": [
+      "Overview",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#recent-work-20252026",
+    "href": "resources.html#recent-work-20252026",
+    "title": "Resources — curated reading pathway",
+    "section": "5 · Recent work (2025–2026)",
+    "text": "5 · Recent work (2025–2026)\n\nLee & Nghiem, New aspects of quantum topological data analysis (arXiv:2506.01432). Since general complexity results limit the speedup, the authors use a more structured input model and show extra topological information yields better algorithms for Betti and persistent Betti numbers.\nParzygnat, Quantum encodings that preserve persistent homology (arXiv:2605.28927). Categorical, metric approach (Gromov–Hausdorff distance, stability theorem). Good fit for a mathematician.\nPractical Quantum TDA with Applications to High-Dimensional Feature Extraction and Time Series Analysis (arXiv:2607.27206). Applications + resource comparison against state-of-the-art classical software.\nQuantum Persistent Homology (arXiv:2202.12965). Algorithm based on a persistent Dirac operator, linear in the boundary operator, whose square gives the persistent combinatorial Laplacian and hence the persistent Betti numbers.",
+    "crumbs": [
+      "Overview",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#suggested-reading-path",
+    "href": "resources.html#suggested-reading-path",
+    "title": "Resources — curated reading pathway",
+    "section": "Suggested reading path",
+    "text": "Suggested reading path\n\nChazal & Michel (1) — if you need classical TDA.\nDunjko’s slides (2) — the pipeline, intuitively.\nLGZ 2016 (3) — the foundational paper.\nDalzell survey section 9.4 (2) — complexity-regime summary.\nGyurik–Cade–Dunjko (4) and Schmidhuber–Lloyd (4) — the advantage debate.\nBerry et al. (4) — current resource estimates.\nRecent work (5) in whichever order suits your taste; Parzygnat first if you want category theory.",
+    "crumbs": [
+      "Overview",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#to-put-it-into-practice",
+    "href": "resources.html#to-put-it-into-practice",
+    "title": "Resources — curated reading pathway",
+    "section": "To put it into practice",
+    "text": "To put it into practice\nImplement a small LGZ in Qiskit or PennyLane, using the combinatorial Laplacian and phase estimation on a 3-to-5-vertex simplicial complex. The course’s Lab 1 does exactly this at toy scale.",
+    "crumbs": [
+      "Overview",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "lectures/06-resource-estimates.html",
+    "href": "lectures/06-resource-estimates.html",
+    "title": "6 · Berry et al. (2024) — resource estimates",
+    "section": "",
+    "text": "Reference. Berry, D. W., et al. (2024). Analyzing prospects for quantum advantage in topological data analysis. PRX Quantum 5, 010319.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "6 · Berry et al. (2024) — resource estimates"
+    ]
+  },
+  {
+    "objectID": "lectures/06-resource-estimates.html#what-this-paper-adds",
+    "href": "lectures/06-resource-estimates.html#what-this-paper-adds",
+    "title": "6 · Berry et al. (2024) — resource estimates",
+    "section": "What this paper adds",
+    "text": "What this paper adds\nPrevious work argued asymptotic speed-ups. Berry et al. ask the harder question: given the current state of fault-tolerant quantum computing, how many resources would a QTDA advantage actually require? They write down the full logical-qubit count, T-gate count, and query complexity for several problem families, and compare against GUDHI / Ripser on the same inputs.\nTo be written: the resource-estimation methodology · the specific instances where fault-tolerant QTDA plausibly beats classical · where the current gate-count is prohibitive · implications for NISQ-era QTDA.\n\n\n\n\n\n\nImportantWhy this paper matters\n\n\n\nIt replaces vague “exponential-vs-polynomial” claims with concrete resource counts. The exercise it puts the field through — “write down the gate count, include every subroutine, be honest about the constants” — should be mandatory for every QTDA paper.\n\n\n→ Lecture 7 · Recent work (2025–2026)",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "6 · Berry et al. (2024) — resource estimates"
+    ]
+  },
+  {
+    "objectID": "lectures/04-hayakawa-2022.html",
+    "href": "lectures/04-hayakawa-2022.html",
+    "title": "4 · Hayakawa (2022) — persistent Betti numbers",
+    "section": "",
+    "text": "Reference. Hayakawa, R. (2022). Quantum algorithm for persistent Betti numbers and topological data analysis. Quantum 6, 873. quantum-journal.org/papers/q-2022-12-07-873/.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "4 · Hayakawa (2022) — persistent Betti numbers"
+    ]
+  },
+  {
+    "objectID": "lectures/04-hayakawa-2022.html#what-this-adds-to-lgz",
+    "href": "lectures/04-hayakawa-2022.html#what-this-adds-to-lgz",
+    "title": "4 · Hayakawa (2022) — persistent Betti numbers",
+    "section": "What this adds to LGZ",
+    "text": "What this adds to LGZ\nLGZ estimates a Betti number of a fixed simplicial complex. Hayakawa extends to persistent Betti numbers \\beta_k^{i,j} — the quantities actually used in applied TDA. Working with the persistent combinatorial Laplacian on the combined complex.\nTo be written: the persistent-Laplacian construction · the quantum algorithm · complexity relative to LGZ · open questions around the dependence on the filtration length.\n→ Lecture 5 · The quantum-advantage debate",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "4 · Hayakawa (2022) — persistent Betti numbers"
+    ]
+  },
+  {
+    "objectID": "lectures/02-quantum-tda-pipeline.html",
+    "href": "lectures/02-quantum-tda-pipeline.html",
+    "title": "2 · The quantum-TDA pipeline",
+    "section": "",
+    "text": "Following Dunjko’s (Leiden University) exposition. The quantum-TDA pipeline mirrors the classical one, with three quantum substitutions:\n\nSimplicial complex → Hilbert space. Simplices of K become basis states |\\sigma\\rangle of a Hilbert space \\mathcal{H}_K. Chain groups become subspaces.\nBoundary operator → Hermitian operator. \\partial_k becomes a sparse Hermitian operator we can simulate.\nBetti numbers → eigenvalue estimation. \\beta_k = \\dim \\ker \\Delta_k where \\Delta_k = \\partial_k^\\dagger \\partial_k + \\partial_{k+1} \\partial_{k+1}^\\dagger is the combinatorial Laplacian. Quantum phase estimation reads off the dimension of the kernel.\n\nTo be written: formal statement of the pipeline · ingredients (Grover, Hamiltonian simulation, phase estimation) · what “normalised” Betti numbers means and why the normalisation matters for honest advantage claims.\n\n\n\n\n\n\nWarningThe “normalised” caveat\n\n\n\nQuantum TDA algorithms typically estimate \\beta_k / N_k, where N_k is the number of k-simplices in the complex. If N_k grows combinatorially, a quantum “polynomial speed-up in k and dimension” is still buying you an estimate of a very small number, not the raw Betti number itself. Section 9.4 of Dalzell et al. 2023 lays this out honestly.\n\n\n→ Lecture 3 · Lloyd-Garnerone-Zanardi (2016)\n\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "2 · The quantum-TDA pipeline"
+    ]
+  },
+  {
+    "objectID": "labs/01-lgz-toy-implementation.html",
+    "href": "labs/01-lgz-toy-implementation.html",
+    "title": "Lab 1 · LGZ on a 3-vertex simplicial complex",
+    "section": "",
+    "text": "Goal of the lab. Demonstrate every mechanical step of LGZ on an instance small enough to verify by hand: build \\Delta_1 classically, diagonalise it, then recover the same spectrum through quantum phase estimation (QPE) on e^{i\\Delta_1 t} and read off \\beta_1 = \\dim\\ker\\Delta_1. Not an advantage argument — a 3-vertex example sits roughly six orders of magnitude below any regime where QTDA matters. See lectures 05 · The advantage debate and 06 · Resource estimates for where that line is.\nDependencies: numpy, scipy, qiskit &gt;= 2.0, qiskit-aer.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 1 · LGZ on a 3-vertex simplicial complex"
+    ]
+  },
+  {
+    "objectID": "labs/01-lgz-toy-implementation.html#classical-side-build-delta_1-and-diagonalise",
+    "href": "labs/01-lgz-toy-implementation.html#classical-side-build-delta_1-and-diagonalise",
+    "title": "Lab 1 · LGZ on a 3-vertex simplicial complex",
+    "section": "1 · Classical side: build \\Delta_1 and diagonalise",
+    "text": "1 · Classical side: build \\Delta_1 and diagonalise\nimport numpy as np\n\n# Triangle complex: vertices {a, b, c}; edges {ab, bc, ac}; 2-simplex {abc}.\n# Combinatorial Laplacian on 1-chains: Delta_1 = d_1^T d_1 + d_2 d_2^T.\n\nd1 = np.array([\n    [-1,  0, -1],\n    [ 1, -1,  0],\n    [ 0,  1,  1],\n], dtype=float)     # boundary 1 -&gt; 0 (vertices x edges)\n\nd2 = np.array([\n    [ 1],\n    [-1],\n    [ 1],\n], dtype=float)     # boundary 2 -&gt; 1 (edges x triangles)\n\nL1 = d1.T @ d1 + d2 @ d2.T\neigs = np.linalg.eigvalsh(L1)\nbeta1 = int(np.isclose(eigs, 0.0).sum())\n\nprint(f\"L1 =\\n{L1}\")\nprint(f\"eigenvalues: {eigs}\")\nprint(f\"beta_1: {beta1}\")\nOutput:\nL1 =\n[[ 3. -2.  2.]\n [-2.  3.  0.]\n [ 2.  0.  3.]]\neigenvalues: [0.1716 3.0000 5.8284]\nbeta_1: 0\n\\beta_1 = 0 because the triangle is filled (the 2-simplex \\{abc\\} is included). Remove d2 and you recover a hollow triangle with \\beta_1 = 1.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 1 · LGZ on a 3-vertex simplicial complex"
+    ]
+  },
+  {
+    "objectID": "labs/01-lgz-toy-implementation.html#quantum-side-qpe-on-eidelta_1-t",
+    "href": "labs/01-lgz-toy-implementation.html#quantum-side-qpe-on-eidelta_1-t",
+    "title": "Lab 1 · LGZ on a 3-vertex simplicial complex",
+    "section": "2 · Quantum side: QPE on e^{i\\Delta_1 t}",
+    "text": "2 · Quantum side: QPE on e^{i\\Delta_1 t}\n\\Delta_1 is 3\\times 3. Pad it with a zero row/column to 4\\times 4 so it lives on 2 “system” qubits (basis state |11\\rangle is unused). Add m = 6 “clock” ancilla qubits for the phase readout. Choose t = 2\\pi/(\\lambda_\\max + \\delta) with a small \\delta so every eigenphase \\phi_j = \\lambda_j t/(2\\pi) sits strictly in [0, 1) — the standard QPE scaling, no phase wrap.\nfrom scipy.linalg import expm\nfrom qiskit import (\n    QuantumCircuit, QuantumRegister, ClassicalRegister, transpile,\n)\nfrom qiskit.circuit.library import QFTGate, UnitaryGate\nfrom qiskit_aer import AerSimulator\n\n# Pad 3x3 L1 into a 4x4 Hermitian that acts on 2 qubits.\nL1_padded = np.zeros((4, 4))\nL1_padded[:3, :3] = L1\n\nlam_max = float(np.linalg.eigvalsh(L1_padded).max())\nt = 2 * np.pi / (lam_max + 0.2)        # delta = 0.2 keeps phases strictly &lt; 1\nU = expm(1j * L1_padded * t)           # U = exp(i L1 t), computed classically\n                                       # (toy regime; real LGZ uses sparse Hamiltonian simulation)\n\nM = 6                                  # ancilla precision -&gt; 2^M = 64 bins\n\n\ndef qpe_circuit(edge_idx: int) -&gt; QuantumCircuit:\n    \"\"\"Prepare the system register in edge basis state |edge_idx&gt;, then QPE.\"\"\"\n    sys = QuantumRegister(2, \"sys\")\n    anc = QuantumRegister(M, \"anc\")\n    cl  = ClassicalRegister(M, \"c\")\n    qc  = QuantumCircuit(sys, anc, cl)\n\n    # State prep: computational basis state for the chosen edge\n    if edge_idx & 1: qc.x(sys[0])\n    if edge_idx & 2: qc.x(sys[1])\n\n    # QPE: Hadamards on the ancilla, then controlled-U^{2^j}\n    qc.h(anc)\n    for j in range(M):\n        Uj = UnitaryGate(np.linalg.matrix_power(U, 2 ** j))\n        qc.append(Uj.control(1), [anc[j], sys[0], sys[1]])\n\n    # Inverse QFT on the ancilla\n    qc.append(QFTGate(M).inverse(), anc)\n    qc.measure(anc, cl)\n    return qc\n\n\nsim = AerSimulator()\nagg = {}\nfor edge, idx in [(\"ab\", 0), (\"bc\", 1), (\"ac\", 2)]:\n    qct = transpile(qpe_circuit(idx), sim, optimization_level=1)\n    counts = sim.run(qct, shots=4096).result().get_counts()\n    top = sorted(counts.items(), key=lambda kv: -kv[1])[:3]\n    print(f\"edge {edge}: top-3 ancilla outcomes\")\n    for bits, c in top:\n        phi = int(bits, 2) / 2 ** M\n        lam_est = phi * (lam_max + 0.2)\n        print(f\"  {bits}  ({c:4d}/4096)  phi={phi:.4f}  lam_est={lam_est:.4f}\")\n    for b, c in counts.items():\n        agg[b] = agg.get(b, 0) + c\n\np_zero = agg.get(\"0\" * M, 0) / sum(agg.values())\nprint(f\"\\nP(ancilla = 000000) = {p_zero:.4f}  -&gt;  beta_1 estimate = 3 * P = {3 * p_zero:.4f}\")\nA sample run (shot noise differs each time):\nedge ab: top-3 ancilla outcomes\n  111110  (1979/4096)  phi=0.9688  lam_est=5.8400\n  000010  (1790/4096)  phi=0.0312  lam_est=0.1884\n  000001  ( 102/4096)  phi=0.0156  lam_est=0.0942\nedge bc: top-3 ancilla outcomes\n  100000  (1915/4096)  phi=0.5000  lam_est=3.0142\n  111110  ( 970/4096)  phi=0.9688  lam_est=5.8400\n  000010  ( 921/4096)  phi=0.0312  lam_est=0.1884\nedge ac: top-3 ancilla outcomes\n  100000  (1889/4096)  phi=0.5000  lam_est=3.0142\n  111110  ( 994/4096)  phi=0.9688  lam_est=5.8400\n  000010  ( 921/4096)  phi=0.0312  lam_est=0.1884\n\nP(ancilla = 000000) = 0.0047  -&gt;  beta_1 estimate = 3 * P = 0.0142\n\nWhat just happened\nEach edge basis state is a superposition over the three eigenvectors of \\Delta_1. QPE projects onto them and writes the corresponding eigenphase into the ancilla register. Reading the three bit-string peaks back through \\lambda_{\\text{est}} = \\phi (\\lambda_\\max + \\delta) reproduces the classical spectrum \\{0.17, 3.00, 5.83\\} to within one-bin resolution (2^{-M}(\\lambda_\\max + \\delta) \\approx 0.09).\nThe LGZ recipe for \\beta_1 is step 4: prepare the maximally mixed state on the simplex register (here, the uniform mixture of the three edge basis states — which is what the aggregation across the three runs simulates), run QPE, and estimate P(\\text{ancilla} = |0\\rangle). That probability equals \\beta_1 / n_1 where n_1 = 3 is the number of 1-simplices. The run above reports \\beta_1 \\approx 0.014, i.e., \\approx 0 to within shot noise — matching the classical result for the filled triangle.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 1 · LGZ on a 3-vertex simplicial complex"
+    ]
+  },
+  {
+    "objectID": "labs/01-lgz-toy-implementation.html#classical-vs-quantum-this-toy-scale",
+    "href": "labs/01-lgz-toy-implementation.html#classical-vs-quantum-this-toy-scale",
+    "title": "Lab 1 · LGZ on a 3-vertex simplicial complex",
+    "section": "3 · Classical vs quantum, this toy scale",
+    "text": "3 · Classical vs quantum, this toy scale\nA direct comparison, measured on a laptop:\n\n\n\n\n\n\n\n\nResource\nClassical (eigvalsh)\nQuantum (LGZ via QPE)\n\n\n\n\nCore operation\n\\mathcal{O}(n^3) on n = 3\nQPE with M = 6 ancilla\n\n\nQubits\n0\n8 ( = 2 system + 6 ancilla )\n\n\nTranspiled circuit\n—\ndepth 155, 161 × U + 99 × CX\n\n\nWall time, laptop (1 run)\n\\approx 30\\ \\mu s\n\\approx 30\\ ms (Aer simulator)\n\n\nWall time, NISQ (est.)\n—\n\\approx 1–10\\ s per circuit\n\n\nStatistical cost\nexact\n\\mathcal{O}(1/\\epsilon^2) shots for \\beta\n\n\n\nThree orders of magnitude slower in simulation; five to seven on real hardware. That gap closes only when the classical \\mathcal{O}(n^3) wall starts to hurt and the LGZ-style oracle is cheap — see Lecture 06 for the crossover regime (roughly: structured clique complexes on \\sim 10^2–10^3 vertices with \\beta_k bounded away from zero).",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 1 · LGZ on a 3-vertex simplicial complex"
+    ]
+  },
+  {
+    "objectID": "labs/01-lgz-toy-implementation.html#exercises",
+    "href": "labs/01-lgz-toy-implementation.html#exercises",
+    "title": "Lab 1 · LGZ on a 3-vertex simplicial complex",
+    "section": "4 · Exercises",
+    "text": "4 · Exercises\n\nRemove d2 from the classical block and rerun. Verify eigenvalues = \\{0, 1, 3\\} (hollow triangle, \\beta_1 = 1). Rerun QPE and check that the ancilla now concentrates on bin 0 for roughly 1/3 of the aggregated shots.\nDrop M from 6 to 3 and redo. What happens to the bin assignment for \\lambda = 0.17? (The eigenvalue is smaller than one bin width, so it bleeds into bin 0 — a false positive for \\beta_1.) This is the standard QPE precision trade-off and matters for every LGZ implementation on hardware.\nReplace the direct matrix exponential with a first-order Suzuki–Trotter approximation of e^{i\\Delta_1 t} (treating d_1^T d_1 and d_2 d_2^T as separate terms). Measure the eigenvalue error as a function of the Trotter step count. On larger instances the Trotter cost, not the QPE cost, dominates the resource estimate.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 1 · LGZ on a 3-vertex simplicial complex"
+    ]
+  },
+  {
+    "objectID": "labs/01-lgz-toy-implementation.html#sanity-checklist-before-trusting-a-bigger-run",
+    "href": "labs/01-lgz-toy-implementation.html#sanity-checklist-before-trusting-a-bigger-run",
+    "title": "Lab 1 · LGZ on a 3-vertex simplicial complex",
+    "section": "5 · Sanity checklist before trusting a bigger run",
+    "text": "5 · Sanity checklist before trusting a bigger run\n\nPhases strictly in [0,1) — rescale t, do not let \\lambda_\\max t/(2\\pi) \\ge 1.\nTranspile with an explicit basis before calling AerSimulator; the c-unitary instruction is not native to Aer.\nUse enough ancilla (M \\gtrsim \\lceil \\log_2(\\lambda_\\max/\\lambda_\\min)\\rceil + 2) so the smallest eigenphase is not absorbed into bin 0.\nAggregate over the full simplex register (not one basis state) when reporting \\beta_k; a single basis state only reveals the eigenvectors it overlaps with.\n\nReturn to the course home.",
+    "crumbs": [
+      "Overview",
+      "Labs",
+      "Lab 1 · LGZ on a 3-vertex simplicial complex"
+    ]
+  },
+  {
+    "objectID": "exercises.html",
+    "href": "exercises.html",
+    "title": "Exercises",
+    "section": "",
+    "text": "The exercises are graded easy / medium / hard and tagged by lecture. Solutions sit behind an expandable Show solution fold — try to write yours down first. Items marked open have no single correct answer; a satisfactory response is graded on the quality of the argument, not a numeric match.",
+    "crumbs": [
+      "Overview",
+      "Exercises"
+    ]
+  },
+  {
+    "objectID": "exercises.html#the-bank",
+    "href": "exercises.html#the-bank",
+    "title": "Exercises",
+    "section": "The bank",
+    "text": "The bank\n\nExercise 01 · Lecture 1 — Classical TDA recap · easy · conceptual\nState the definition of the combinatorial Laplacian \\Delta_k on k-chains of a finite simplicial complex K, in terms of the boundary operators d_k. Then explain why \\dim \\ker \\Delta_k = \\beta_k(K).\n\n\nShow solution\n\nLet C_k be the vector space of k-chains and d_k : C_k \\to C_{k-1} the boundary operator (with d_{k-1} \\circ d_k = 0). The combinatorial Laplacian on C_k is \n\\Delta_k \\;=\\; d_k^{\\!*} d_k \\;+\\; d_{k+1} d_{k+1}^{\\!*}.\n Hodge decomposition gives C_k = \\mathcal{H}_k \\oplus \\operatorname{im} d_{k+1} \\oplus \\operatorname{im} d_k^{\\!*}, where \\mathcal{H}_k = \\ker d_k \\cap \\ker d_{k+1}^{\\!*} = \\ker \\Delta_k is the harmonic subspace. The map \\mathcal{H}_k \\hookrightarrow Z_k \\twoheadrightarrow H_k(K;\\mathbb{R}) is an isomorphism, so \\dim \\ker \\Delta_k = \\dim H_k = \\beta_k.\n\n\n\nExercise 02 · Lecture 1 — Classical TDA recap · medium · calculation\nLet K be the hollow triangle: vertices \\{a,b,c\\}, edges \\{ab, bc, ac\\}, no 2-simplex. With the orientation of d_1 fixed as in Lab 1, write L_1 = d_1^{\\!\\top} d_1 and its eigenvalues. Deduce \\beta_1(K).\n\n\nShow solution\n\nWith \nd_1 = \\begin{pmatrix}-1 & 0 & -1 \\\\ 1 & -1 & 0 \\\\ 0 & 1 & 1\\end{pmatrix},\n we get \nL_1 = d_1^{\\!\\top} d_1 = \\begin{pmatrix}2 & -1 & 1 \\\\ -1 & 2 & 1 \\\\ 1 & 1 & 2\\end{pmatrix},\n with eigenvalues \\{0, 3, 3\\}. Hence \\beta_1 = 1: the triangle outline is a 1-cycle that is not a boundary, as expected for a hollow triangle.\n\n\n\nExercise 03 · Lecture 2 — Quantum TDA pipeline · medium · conceptual\nThe LGZ pipeline has three stages: state preparation (maximally mixed state over k-simplices), Hamiltonian simulation of e^{i\\Delta_k t}, and quantum phase estimation. Why is the state-preparation step essential, and what breaks if you input a single basis state instead?\n\n\nShow solution\n\nThe uniform mixture \\rho = \\frac{1}{n_k}\\sum_j |\\sigma_j\\rangle\\langle\\sigma_j| overlaps every eigenvector of \\Delta_k. After QPE, the probability of reading the ancilla as |0\\cdots 0\\rangle equals \\operatorname{tr}(P_{\\ker \\Delta_k}\\rho) = \\beta_k / n_k — the normalized Betti number. A single basis state |\\sigma_j\\rangle only overlaps the eigenvectors it has nonzero inner product with, so the ancilla histogram carries only a projection of the spectrum, and P(\\text{bin } 0) no longer equals \\beta_k / n_k. Inputting a pure basis state produces useful phase-estimation data for that state’s spectral decomposition, but it is not a Betti-number estimate.\n\n\n\nExercise 04 · Lecture 3 — LGZ 2016 · easy · conceptual\nIn the LGZ scheme, we scale the Laplacian so that \\lambda_{\\max} t / (2\\pi) &lt; 1. What goes wrong without this scaling?\n\n\nShow solution\n\nQPE measures \\phi = \\lambda t / (2\\pi) \\bmod 1. If \\lambda_{\\max} t / (2\\pi) \\ge 1, large eigenvalues wrap and alias onto small phases — in particular, a high-\\lambda eigenvector can produce an ancilla outcome near |0\\cdots 0\\rangle, masquerading as a kernel eigenvector. Choosing t = 2\\pi/(\\lambda_{\\max} + \\delta) with \\delta &gt; 0 confines every phase to [0, 1), so bin 0 uniquely signals \\lambda = 0 and the Betti-number readout is unambiguous.\n\n\n\nExercise 05 · Lecture 3 — LGZ 2016 · medium · calculation\nLab 1 computes the filled-triangle L_1 with eigenvalues \\{0.17, 3.00, 5.83\\}. Using M = 4 ancilla qubits, in which bins do you expect the three eigenvalues to land? Is M = 4 sufficient?\n\n\nShow solution\n\nTake \\lambda_{\\max} = 5.83, pick \\delta = 0.17, so \\lambda_{\\max} + \\delta = 6.0 and t = 2\\pi/6 \\approx 1.047. Phases: 0.17/6 \\approx 0.028, 3/6 = 0.500, 5.83/6 \\approx 0.972. With M = 4, bin = \\phi \\cdot 16: respectively \\approx 0.45 (nearest bin 0 — collides with the kernel!), 8, and \\approx 15.6 (bin 16 wraps to 0). The small eigenvalue cannot be distinguished from the true zero, and the large one aliases. M = 4 is insufficient. The resolution rule of thumb is M \\ge \\lceil \\log_2(\\lambda_{\\max}/\\lambda_{\\min}) \\rceil + 2; here \\lambda_{\\max}/\\lambda_{\\min} \\approx 34, so M \\ge 7. Lab 1 uses M = 6, which is just enough because the lab’s padding + \\delta-margin buys half a bit.\n\n\n\nExercise 06 · Lecture 4 — Hayakawa 2022 · medium · conceptual\nIn what regime (in terms of the simplex count n_k and the normalized Betti ratio \\beta_k / n_k) does Hayakawa’s improvement over LGZ actually bite?\n\n\nShow solution\n\nHayakawa’s gain is in the dense + non-tiny-Betti regime: n_k large (dense simplicial complex) and \\beta_k / n_k not exponentially small. In that regime, Hayakawa’s amplitude-estimation-based readout achieves \\tilde{O}(n_k^{1/2}) time to estimate \\beta_k / n_k at fixed additive precision, versus LGZ’s \\tilde{O}(n_k). In the sparse regime (classical sparse Lanczos wins outright) or the tiny-Betti regime (\\beta_k / n_k &lt; 1/\\sqrt{n_k}, where the shot cost swamps the amplitude-estimation gain), Hayakawa does not confer advantage.\n\n\n\nExercise 07 · Lecture 5 — Advantage debate · medium · critique\nGive three technical reasons why “quantum advantage for TDA” is contested in the post-2020 literature. Rank them by severity.\n\n\nShow solution\n\n\nWeak classical baseline. The oft-cited “exponential speedup” is measured against dense diagonalization. Classical sparse Lanczos runs in polynomial time with small constants on sparse Laplacians, and that is the baseline that matters for real data.\nOracle cost. LGZ assumes an input oracle over k-simplices. For a clique complex that oracle is non-trivial: either explicit enumeration (O(n^k) classical pre-work) or a specialized quantum walk — neither is free.\nPrecision scaling. QPE for an eigenvalue at precision \\epsilon needs \\tilde{O}(1/\\epsilon) depth or \\tilde{O}(1/\\epsilon^2) shots. For small \\beta_k / n_k, the shot count dominates the resource estimate and quickly overwhelms any gate-complexity advantage.\n\nSeverity: (1) is the deepest — it undermines the advantage framing. (2) is a reduction-cost subtlety that any honest resource estimate must include. (3) is a precision trade-off standard to QPE, correctable in principle but expensive in practice.\n\n\n\nExercise 08 · Lecture 5 — Advantage debate · hard · open\nConstruct a concrete parameter regime (number of vertices n, dimension k, Betti ratio \\beta_k / n_k) where you’d argue QTDA is unlikely to beat classical sparse Lanczos. Defend quantitatively.\n\n\nShow solution (one defensible answer)\n\nTake a clique complex on n = 100 vertices with k = 2, \\beta_2 / n_2 \\approx 10^{-3}. Then n_2 = \\binom{100}{3} = 161\\,700. Sparse Lanczos on L_2: each matrix-vector product is O(n_2 \\cdot d) with d = O(k) nonzeros per row — about 10^6 FLOPs per iteration; \\sim 100 iterations to converge at \\epsilon = 10^{-4}; total \\sim 10^8 FLOPs, milliseconds on a laptop. Quantum: \\lceil\\log_2 n_2\\rceil = 18 qubits for the simplex register; QPE at precision M = 15 to resolve the small Betti ratio; depth on the order of 10^5 gates; \\sim 10^6 shots for an amplitude estimate at that precision. On NISQ this is years of wall time; even at \\mu s-cycle FTQC, hours. Classical wins by many orders of magnitude.\nA different defensible regime: n = 50 in 2D, k = 1, Vietoris–Rips at low filtration — n_1 small, all eigenvalues O(1), Lanczos is instant.\n\n\n\nExercise 09 · Lecture 6 — Resource estimates · medium · estimation\nFor a Vietoris–Rips complex on n = 50 2D points at a filtration radius giving \\beta_1 = 5 and n_1 \\approx 300 edges, how many system qubits does LGZ need for the edge register? How does the qubit count scale if n \\to 500?\n\n\nShow solution\n\nEdge-register qubits: \\lceil \\log_2 n_1 \\rceil = \\lceil \\log_2 300 \\rceil = 9.\nAt n = 500 with the same density regime, n_1 grows roughly linearly for a fixed-radius 2D Vietoris–Rips at bounded density: n_1 \\sim c \\cdot n with c \\sim 6 for a typical radius. So n_1 \\sim 3000 and the register needs \\lceil \\log_2 3000 \\rceil = 12 qubits. The qubit count is logarithmic in n_1 — cheap. What grows is the circuit depth for Hamiltonian simulation: a sparse-Hamiltonian primitive at k-sparsity d = O(k) = O(1) gives depth \\tilde{O}(n_1 \\log(1/\\epsilon)) per QPE step. Qubits are not the bottleneck; depth is.\n\n\n\nExercise 10 · Lecture 7 — Recent work · open · outlook\nIdentify one research direction in QTDA that still looks open to you after Lectures 5 and 7. Argue in 3–5 sentences whether a near-term resolution is likely.\n\n\nShow solution (one defensible answer)\n\nTight classical lower bounds on persistent-Betti computation for sparse clique complexes is my pick. Every quantum-advantage claim in QTDA is pinned against a baseline — and without a matching classical lower bound, we don’t know whether the baseline is tight or whether a cleverer classical algorithm would close the gap. The recent trend (2024–2026) of specialized sparse-TDA algorithms (streaming persistent homology, matroid-based reductions) narrows the gap further for structured data, so I’d argue the near-term bottleneck is classical, not quantum. A clean lower bound is probably five years off, not one. Alternative defensible answers: lower-depth Hamiltonian-simulation primitives for the Laplacian; practical identification of real data where \\beta_k / n_k sits in the Hayakawa-sweet-spot regime.\n\n\n\nExercise 11 · Lab 1 — LGZ toy implementation · easy · reproduction\nModify the Lab 1 LGZ code to compute \\beta_1 for the hollow triangle (remove d_2). What eigenvalues of L_1 do you expect? Why does the aggregated QPE readout give P(\\text{bin 0}) \\approx 1/3?\n\n\nShow solution\n\nRemove the d2 block and set L1 = d1.T @ d1. By Exercise 02, eigenvalues are \\{0, 3, 3\\} and \\beta_1 = 1. Aggregated over the three edge basis states, the sum simulates the maximally mixed state \\rho = I/3 on the edge register. P(\\text{ancilla}=0) = \\operatorname{tr}(P_{\\ker L_1}\\rho) = \\beta_1 / n_1 = 1/3 in the infinite-shot limit. A finite-shot run gives 1/3 \\pm O(1/\\sqrt{\\text{shots}}).\n\n\n\nExercise 12 · Lab 1 — LGZ toy implementation · medium · tuning\nLab 1 uses M = 6 ancilla qubits. Drop to M = 3. What happens to the smallest eigenvalue \\lambda = 0.17 of the filled triangle’s L_1? Does the Betti-number readout still work?\n\n\nShow solution\n\nAt M = 3 there are 2^M = 8 bins. Phase \\phi_{\\min} = 0.17/6 \\approx 0.028, so the bin assignment is \\approx 0.028 \\cdot 8 = 0.22 — which rounds to bin 0, colliding with the true kernel. A single shot landing on bin 0 can now come from either the zero eigenvalue or the small nonzero one; the aggregated P(\\text{bin 0}) no longer estimates \\beta_1 / n_1 cleanly. For the filled triangle this reads out as \\beta_1 \\approx 1 instead of the true \\beta_1 = 0 — a false positive. Lesson: M must satisfy M \\gtrsim \\lceil \\log_2(\\lambda_{\\max}/\\lambda_{\\min})\\rceil + 2 \\approx 7 for this spectrum; M = 3 is three bits short, M = 6 is just enough.\n\n\n\nReturn to the course home.",
+    "crumbs": [
+      "Overview",
+      "Exercises"
+    ]
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "Mathematicians, theoretical computer scientists, and quantum-computing researchers. The course assumes TDA background (through persistent homology and stability — see the AIRINA Labs TDA course) and quantum computing (through Grover + phase estimation — see the Quantum Computing course).",
+    "crumbs": [
+      "Overview",
+      "About"
+    ]
+  },
+  {
+    "objectID": "about.html#audience",
+    "href": "about.html#audience",
+    "title": "About",
+    "section": "",
+    "text": "Mathematicians, theoretical computer scientists, and quantum-computing researchers. The course assumes TDA background (through persistent homology and stability — see the AIRINA Labs TDA course) and quantum computing (through Grover + phase estimation — see the Quantum Computing course).",
+    "crumbs": [
+      "Overview",
+      "About"
+    ]
+  },
+  {
+    "objectID": "about.html#status",
+    "href": "about.html#status",
+    "title": "About",
+    "section": "Status",
+    "text": "Status\nResearch-pathway course. The field has no textbook. This course is a curated reading pathway with annotated commentary on each paper. It will track the literature; expect updates each quarter.",
+    "crumbs": [
+      "Overview",
+      "About"
+    ]
+  },
+  {
+    "objectID": "about.html#licence",
+    "href": "about.html#licence",
+    "title": "About",
+    "section": "Licence",
+    "text": "Licence\nCC BY 4.0.",
+    "crumbs": [
+      "Overview",
+      "About"
+    ]
+  },
+  {
+    "objectID": "about.html#citation",
+    "href": "about.html#citation",
+    "title": "About",
+    "section": "Citation",
+    "text": "Citation\n@misc{airina2026qtda,\n  title  = {Quantum Topological Data Analysis — a course by AIRINA Labs},\n  author = {{AIRINA Labs}},\n  year   = {2026},\n  url    = {https://airina-labs.github.io/quantum-tda/},\n  note   = {Open-access, CC BY 4.0}\n}",
+    "crumbs": [
+      "Overview",
+      "About"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Quantum Topological Data Analysis",
+    "section": "",
+    "text": "Quantum TDA is still mostly a research topic. There are no structured courses yet, and the literature moves quarter by quarter. This course is organised as a reading pathway through the primary papers, grouped so that someone with a math PhD can walk from Chazal & Michel (classical TDA) to the 2026 persistent-Dirac-operator papers without a wasted hour.\nHeadline question: does quantum computing give a provable, resource-accountable speed-up for computing Betti numbers of simplicial complexes built from data? The short answer: sometimes, under specific input models. The long answer is this course.",
+    "crumbs": [
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#what-this-course-is",
+    "href": "index.html#what-this-course-is",
+    "title": "Quantum Topological Data Analysis",
+    "section": "",
+    "text": "Quantum TDA is still mostly a research topic. There are no structured courses yet, and the literature moves quarter by quarter. This course is organised as a reading pathway through the primary papers, grouped so that someone with a math PhD can walk from Chazal & Michel (classical TDA) to the 2026 persistent-Dirac-operator papers without a wasted hour.\nHeadline question: does quantum computing give a provable, resource-accountable speed-up for computing Betti numbers of simplicial complexes built from data? The short answer: sometimes, under specific input models. The long answer is this course.",
+    "crumbs": [
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#how-to-use-this-site",
+    "href": "index.html#how-to-use-this-site",
+    "title": "Quantum Topological Data Analysis",
+    "section": "How to use this site",
+    "text": "How to use this site\n\nLectures walk through the primary papers in their original order of appearance, grouping (a) the pipeline, (b) the foundational papers, (c) the advantage debate, (d) the current research frontier.\nLab 1 implements a toy LGZ-style algorithm in Qiskit on a 3-vertex simplicial complex — enough to see the mechanics; not enough to argue advantage.\nResources is the page you will return to. It is the curated reading pathway.",
+    "crumbs": [
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#lectures",
+    "href": "index.html#lectures",
+    "title": "Quantum Topological Data Analysis",
+    "section": "Lectures",
+    "text": "Lectures\n\n\n\n\n\n\nTitle\n\n\n\nSubtitle\n\n\n\n\n\n\n\n\n1 · Classical TDA recap\n\n\nJust enough to compare against the quantum algorithms\n\n\n\n\n\n\n2 · The quantum-TDA pipeline\n\n\nFrom a dataset to a quantum circuit that spits out a Betti-number estimate\n\n\n\n\n\n\n3 · Lloyd, Garnerone & Zanardi (2016)\n\n\nThe foundational quantum-TDA algorithm\n\n\n\n\n\n\n4 · Hayakawa (2022) — persistent Betti numbers\n\n\nThe first quantum algorithm for the persistent-homology object, not just a snapshot Betti number\n\n\n\n\n\n\n5 · The quantum-advantage debate\n\n\nWhen a quantum TDA speed-up is possible, and when it is complexity-theoretically impossible\n\n\n\n\n\n\n6 · Berry et al. (2024) — resource estimates\n\n\nHow many logical qubits, how many T-gates, how many shots — for a QTDA advantage in practice\n\n\n\n\n\n\n7 · Recent work (2025–2026) and open directions\n\n\nWhere the research frontier currently sits\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#labs",
+    "href": "index.html#labs",
+    "title": "Quantum Topological Data Analysis",
+    "section": "Labs",
+    "text": "Labs\n\n\n\n\n\n\nTitle\n\n\n\nSubtitle\n\n\n\n\n\n\n\n\nLab 1 · LGZ on a 3-vertex simplicial complex\n\n\nA toy end-to-end Qiskit implementation of the Lloyd-Garnerone-Zanardi algorithm\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#where-this-fits",
+    "href": "index.html#where-this-fits",
+    "title": "Quantum Topological Data Analysis",
+    "section": "Where this fits",
+    "text": "Where this fits\nPrerequisites: TDA (through persistent homology and the stability theorem) and Quantum Computing (through Grover + phase estimation).\nNatural neighbour: Quantum Machine Learning — the same honest-scope discipline applies.",
+    "crumbs": [
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#take-this-course-home",
+    "href": "index.html#take-this-course-home",
+    "title": "Quantum Topological Data Analysis",
+    "section": "Take this course home",
+    "text": "Take this course home\n\nRepository. https://github.com/AIRINA-Labs/quantum-tda — source for every lecture, lab, and figure. Licensed CC BY 4.0; remix freely with attribution.\nFull archive (.zip). quantum-tda-main.zip — the complete course tree as a snapshot; read offline or fork locally.\nFix a bug / suggest a change. Open an issue, or click Edit this page in the top-right of any lecture to send a pull request.",
+    "crumbs": [
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "lectures/01-classical-tda-recap.html",
+    "href": "lectures/01-classical-tda-recap.html",
+    "title": "1 · Classical TDA recap",
+    "section": "",
+    "text": "This lecture is deliberately a compact pointer to the full AIRINA Labs TDA course. If you have read Chazal & Michel’s survey, you can skip to Lecture 2.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "1 · Classical TDA recap"
+    ]
+  },
+  {
+    "objectID": "lectures/01-classical-tda-recap.html#the-four-objects-you-need",
+    "href": "lectures/01-classical-tda-recap.html#the-four-objects-you-need",
+    "title": "1 · Classical TDA recap",
+    "section": "The four objects you need",
+    "text": "The four objects you need\n\nSimplicial complex — combinatorial structure built from the data at a scale \\varepsilon.\nFiltration — nested sequence K_0 \\subseteq K_1 \\subseteq \\cdots as \\varepsilon grows.\nBoundary operator \\partial_k — linear map C_k \\to C_{k-1} with \\partial \\circ \\partial = 0.\nPersistent Betti numbers — \\beta_k^{i,j} = \\mathrm{rank}\\bigl(\\mathrm{im}(H_k(K_i) \\to H_k(K_j))\\bigr).",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "1 · Classical TDA recap"
+    ]
+  },
+  {
+    "objectID": "lectures/01-classical-tda-recap.html#the-classical-cost",
+    "href": "lectures/01-classical-tda-recap.html#the-classical-cost",
+    "title": "1 · Classical TDA recap",
+    "section": "The classical cost",
+    "text": "The classical cost\nStandard boundary-matrix reduction runs in O(n^3) for n simplices worst case, near-linear in practice on sparse filtrations typical of applied TDA. The scaling wall is the number of simplices, not the number of points. For n points in general position in \\mathbb{R}^d at useful \\varepsilon, |VR(X, \\varepsilon)| \\in O(n^d) — the clique count explodes combinatorially.\nThis is the wall quantum TDA tries to climb.\n→ Lecture 2 · The quantum-TDA pipeline",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "1 · Classical TDA recap"
+    ]
+  },
+  {
+    "objectID": "lectures/03-lgz-2016.html",
+    "href": "lectures/03-lgz-2016.html",
+    "title": "3 · Lloyd, Garnerone & Zanardi (2016)",
+    "section": "",
+    "text": "Reference. Lloyd, S., Garnerone, S., & Zanardi, P. (2016). Quantum algorithms for topological and geometric analysis of data. Nature Communications 7, 10138. DOI: 10.1038/ncomms10138. Open access.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "3 · Lloyd, Garnerone & Zanardi (2016)"
+    ]
+  },
+  {
+    "objectID": "lectures/03-lgz-2016.html#the-claim",
+    "href": "lectures/03-lgz-2016.html#the-claim",
+    "title": "3 · Lloyd, Garnerone & Zanardi (2016)",
+    "section": "The claim",
+    "text": "The claim\nAn efficient quantum algorithm for estimating normalised Betti numbers of simplicial complexes built from point-cloud data, with running time polynomial in the number of points, the homology dimension, and the inverse accuracy.\nTo be written: the three subroutines (Grover-style simplex membership, mixed-state preparation, phase estimation on the combinatorial Laplacian) · exact statement of the complexity theorem · what the normalisation hides · the implicit input-model assumption that distinguishes LGZ from a problem-solving algorithm.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "3 · Lloyd, Garnerone & Zanardi (2016)"
+    ]
+  },
+  {
+    "objectID": "lectures/03-lgz-2016.html#why-it-matters",
+    "href": "lectures/03-lgz-2016.html#why-it-matters",
+    "title": "3 · Lloyd, Garnerone & Zanardi (2016)",
+    "section": "Why it matters",
+    "text": "Why it matters\nLGZ was the first paper to argue a polynomial-vs-combinatorial separation for a natural learning-adjacent task, and it set the vocabulary (clique-dense inputs, normalised Betti, Laplacian spectrum) that every subsequent paper uses.\n→ Lecture 4 · Hayakawa (2022)",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "3 · Lloyd, Garnerone & Zanardi (2016)"
+    ]
+  },
+  {
+    "objectID": "lectures/05-advantage-debate.html",
+    "href": "lectures/05-advantage-debate.html",
+    "title": "5 · The quantum-advantage debate",
+    "section": "",
+    "text": "This is the central lecture. Two papers between them pin down where quantum TDA can and cannot deliver a provable speed-up.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "5 · The quantum-advantage debate"
+    ]
+  },
+  {
+    "objectID": "lectures/05-advantage-debate.html#the-yes-under-conditions-paper",
+    "href": "lectures/05-advantage-debate.html#the-yes-under-conditions-paper",
+    "title": "5 · The quantum-advantage debate",
+    "section": "The “yes, under conditions” paper",
+    "text": "The “yes, under conditions” paper\nGyurik, Cade & Dunjko (2022). Towards quantum advantage via topological data analysis. Quantum 6, 855. quantum-journal.org/papers/q-2022-11-10-855/.\nTo be written: the input model they use · the specific Betti-number estimation problem that admits a BQP algorithm but not an efficient classical algorithm (under standard complexity assumptions) · the role of clique-dense complexes.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "5 · The quantum-advantage debate"
+    ]
+  },
+  {
+    "objectID": "lectures/05-advantage-debate.html#the-no-in-general-paper",
+    "href": "lectures/05-advantage-debate.html#the-no-in-general-paper",
+    "title": "5 · The quantum-advantage debate",
+    "section": "The “no, in general” paper",
+    "text": "The “no, in general” paper\nSchmidhuber & Lloyd (2023). Complexity-theoretic limitations on quantum algorithms for topological data analysis. PRX Quantum 4, 040349.\nTo be written: the dequantisation argument · for which input models a classical algorithm matches the quantum one up to polynomial factors · what this does NOT rule out.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "5 · The quantum-advantage debate"
+    ]
+  },
+  {
+    "objectID": "lectures/05-advantage-debate.html#the-bqp₁-hardness-result",
+    "href": "lectures/05-advantage-debate.html#the-bqp₁-hardness-result",
+    "title": "5 · The quantum-advantage debate",
+    "section": "The BQP₁-hardness result",
+    "text": "The BQP₁-hardness result\narXiv:2410.21258. Gives an efficient quantum algorithm for deciding whether a given 1-cycle persists across length scales, and proves the problem is BQP₁-hard. A classical polynomial-time solution is therefore very unlikely — one of the sharpest complexity-theoretic QTDA advantages on the record.\nTo be written: the exact problem statement · the reduction · what BQP₁ is and why the hardness is meaningful.\n\n\n\n\n\n\nWarningReading guide\n\n\n\nRead both Gyurik-Cade-Dunjko and Schmidhuber-Lloyd together. They are in genuine dialogue; neither fully supersedes the other. The field now navigates between them.\n\n\n→ Lecture 6 · Resource estimates (Berry et al. 2024)",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "5 · The quantum-advantage debate"
+    ]
+  },
+  {
+    "objectID": "lectures/07-recent-work.html",
+    "href": "lectures/07-recent-work.html",
+    "title": "7 · Recent work (2025–2026) and open directions",
+    "section": "",
+    "text": "Lee & Nghiem (2026), New aspects of quantum topological data analysis, arXiv:2506.01432. Since general complexity results limit the speedup, the authors use a more structured input model and show extra topological information leads to better algorithms for Betti and persistent Betti numbers.\n\n\n\nParzygnat (2026), Quantum encodings that preserve persistent homology, arXiv:2605.28927. A categorical, metric approach using Gromov–Hausdorff distance and the stability theorem. Good fit for a mathematician.\n\n\n\nPractical Quantum TDA with Applications to High-Dimensional Feature Extraction and Time Series Analysis, arXiv:2607.27206. Applications side + resource comparison against state-of-the-art classical software.\n\n\n\nQuantum Persistent Homology, arXiv:2202.12965. Uses a persistent Dirac operator linear in the boundary operator; its square gives the persistent combinatorial Laplacian and hence the persistent Betti numbers. Opens a cleaner algebraic path than the Laplacian-first formulation.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "7 · Recent work (2025–2026) and open directions"
+    ]
+  },
+  {
+    "objectID": "lectures/07-recent-work.html#papers-worth-tracking",
+    "href": "lectures/07-recent-work.html#papers-worth-tracking",
+    "title": "7 · Recent work (2025–2026) and open directions",
+    "section": "",
+    "text": "Lee & Nghiem (2026), New aspects of quantum topological data analysis, arXiv:2506.01432. Since general complexity results limit the speedup, the authors use a more structured input model and show extra topological information leads to better algorithms for Betti and persistent Betti numbers.\n\n\n\nParzygnat (2026), Quantum encodings that preserve persistent homology, arXiv:2605.28927. A categorical, metric approach using Gromov–Hausdorff distance and the stability theorem. Good fit for a mathematician.\n\n\n\nPractical Quantum TDA with Applications to High-Dimensional Feature Extraction and Time Series Analysis, arXiv:2607.27206. Applications side + resource comparison against state-of-the-art classical software.\n\n\n\nQuantum Persistent Homology, arXiv:2202.12965. Uses a persistent Dirac operator linear in the boundary operator; its square gives the persistent combinatorial Laplacian and hence the persistent Betti numbers. Opens a cleaner algebraic path than the Laplacian-first formulation.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "7 · Recent work (2025–2026) and open directions"
+    ]
+  },
+  {
+    "objectID": "lectures/07-recent-work.html#open-directions",
+    "href": "lectures/07-recent-work.html#open-directions",
+    "title": "7 · Recent work (2025–2026) and open directions",
+    "section": "Open directions",
+    "text": "Open directions\n\nWhich structured input models give a provable advantage? Lee & Nghiem started this; the question is open.\nIs there a quantum algorithm for the Mapper graph, with a comparable complexity-theoretic analysis? Essentially unanswered.\nHardware roadmap. At what fault-tolerant qubit count does QTDA cross the GUDHI / Ripser line on real instances? Berry et al. 2024 starts the accounting; needs a replication.\n\nReturn to the course home.",
+    "crumbs": [
+      "Overview",
+      "Lectures",
+      "7 · Recent work (2025–2026) and open directions"
+    ]
+  }
+]
