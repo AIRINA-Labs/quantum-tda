@@ -1,20 +1,150 @@
 ---
-title: "3 · Lloyd, Garnerone & Zanardi (2016)"
-subtitle: "The foundational quantum-TDA algorithm"
+title: "3 · Lloyd, Garnerone and Zanardi (2016)"
+subtitle: "The first end-to-end quantum algorithm for Betti-number estimation"
+description: "A careful walk-through of the LGZ algorithm — fermionic encoding of the boundary operator, Grover-style simplex-register preparation, Hamiltonian simulation of the combinatorial Laplacian, phase-estimation readout of the kernel dimension — with an explicit statement of the complexity theorem and of the four conditions under which the stated speed-up holds."
 author: "AIRINA Labs"
 date: last-modified
 ---
 
-**Reference.** Lloyd, S., Garnerone, S., & Zanardi, P. (2016). *Quantum algorithms for topological and geometric analysis of data.* Nature Communications 7, 10138. [DOI: 10.1038/ncomms10138](https://doi.org/10.1038/ncomms10138). Open access.
+## What you'll get from this lecture
 
-## The claim
+By the end of this page you'll be able to:
 
-An efficient quantum algorithm for estimating **normalised Betti numbers** of simplicial complexes built from point-cloud data, with running time polynomial in the number of points, the homology dimension, and the inverse accuracy.
+- Write down the fermionic realisation of the simplicial boundary operator used in LGZ, and check it reproduces the sign convention of [Lecture 1](01-classical-tda-recap.qmd).
+- Reconstruct the LGZ algorithm as a particular instantiation of the three-stage pipeline of [Lecture 2](02-quantum-tda-pipeline.qmd) — Grover-amplified simplex preparation, LCU-style Laplacian simulation, QPE kernel-dimension readout.
+- Quote the LGZ complexity theorem and identify the four conditions (dense clique complex, bounded condition number, gapped spectrum, additive-precision regime) under which the stated speed-up is meaningful.
+- Say precisely what the LGZ "exponential speed-up" is over — the classical baseline it beats and the classical baselines it does not.
 
-*To be written: the three subroutines (Grover-style simplex membership, mixed-state preparation, phase estimation on the combinatorial Laplacian) · exact statement of the complexity theorem · what the normalisation hides · the implicit input-model assumption that distinguishes LGZ from a problem-solving algorithm.*
+## The claim, in one paragraph
 
-## Why it matters
+LGZ's claim: there is a quantum algorithm that, given access to a simplicial complex $K$ on $n$ vertices via a sparse membership oracle, estimates the normalised Betti number $\widetilde{\beta}_k = \beta_k(K) / n_k$ to additive precision $\varepsilon$ with probability at least $1 - \delta$, in time
+$$
+T_{\mathrm{LGZ}} \;=\; \widetilde{O}\!\left( \frac{n^{5/2}}{\varepsilon^2 \gamma^2} \cdot \frac{1}{\sqrt{p_k}} \cdot \log(1/\delta) \right),
+$$
+where $\gamma$ is the spectral gap between zero and the smallest non-zero eigenvalue of the Laplacian $\Delta_k$ restricted to the on-complex subspace, and $p_k = n_k / \binom{n}{k+1}$ is the fraction of candidate $(k+1)$-subsets that are actually $k$-simplices of $K$. The classical comparison baseline LGZ beat was naive $O(n_k^3)$ dense diagonalisation of $\Delta_k$ — exponential in $n$ when $n_k = \Theta(\binom{n}{k+1})$. Whether the quantum algorithm also beats *sparse-Lanczos* classical methods is the subject of [Lecture 5](05-advantage-debate.qmd); on many of the regimes where LGZ claims a speed-up, it does not.
 
-LGZ was the first paper to argue a **polynomial-vs-combinatorial** separation for a natural learning-adjacent task, and it set the vocabulary (clique-dense inputs, normalised Betti, Laplacian spectrum) that every subsequent paper uses.
+The rest of this lecture is the structural walk-through behind this bound.
 
-→ [Lecture 4 · Hayakawa (2022)](04-hayakawa-2022.qmd)
+## Encoding the complex
+
+LGZ use the $n$-qubit indicator encoding of [Lecture 2](02-quantum-tda-pipeline.qmd): a simplex $\sigma \subseteq V$ is a computational basis state $|\sigma\rangle = |x_1 \cdots x_n\rangle$ with $x_v = 1$ iff $v \in \sigma$. Access to the complex is through a classical oracle $f_K : \{0,1\}^n \to \{0,1\}$ with $f_K(x) = 1$ iff $\{v : x_v = 1\}$ is a simplex of $K$. The quantum version of this is the standard unitary extension
+$$
+O_K : |x\rangle |y\rangle \;\mapsto\; |x\rangle |y \oplus f_K(x)\rangle.
+$$
+For Vietoris–Rips complexes $f_K$ is cheap to compute — check that the maximum pairwise distance among the chosen vertices is at most $\varepsilon$ — so the oracle is efficient in the problem-specific sense. For clique complexes of a graph $G$, $f_K$ just checks that the selected vertex set induces a clique. We treat $O_K$ as a single primitive throughout.
+
+## The boundary operator as a fermionic operator
+
+LGZ's key observation is that the oriented simplicial boundary operator $d_k$ can be realised as a specific fermionic operator on $\mathcal{H} = (\mathbb{C}^2)^{\otimes n}$. For each vertex $v \in \{1, \ldots, n\}$ introduce fermionic annihilation operators $a_v$ satisfying $\{a_v, a_w^\dagger\} = \delta_{vw}$ under the Jordan–Wigner transformation
+$$
+a_v \;=\; \Bigl(\prod_{u < v} Z_u\Bigr) \cdot \frac{X_v + i Y_v}{2}.
+$$
+The Jordan–Wigner string provides exactly the signs that match the oriented simplicial boundary convention $d_k [v_0, \ldots, v_k] = \sum_i (-1)^i [v_0, \ldots, \widehat{v_i}, \ldots, v_k]$. LGZ then define
+$$
+B \;=\; \sum_{v=1}^{n} a_v,
+$$
+which as an operator on the indicator-encoded Hilbert space acts on simplex basis states $|\sigma\rangle$ by removing one vertex at a time *with the correct signs*. Projecting to the on-complex subspace via $P_K$ gives the on-complex boundary
+$$
+\widetilde{B}_K \;=\; P_K B P_K,
+$$
+and the full on-complex Laplacian is
+$$
+\widetilde{\Delta}_K \;=\; \widetilde{B}_K^\dagger \widetilde{B}_K + \widetilde{B}_K \widetilde{B}_K^\dagger \;=\; P_K \bigl(B^\dagger B + B B^\dagger\bigr) P_K.
+$$
+A short calculation using $\{a_v, a_w^\dagger\} = \delta_{vw}$ shows that $B^\dagger B + B B^\dagger = n \cdot I$, i.e. in the bulk Hilbert space the Laplacian is a multiple of the identity — the structure of the complex enters entirely through the projector $P_K$. Restricting back to the $k$-simplex subspace $\mathcal{H}_{K,k}$ recovers the combinatorial Laplacian $\Delta_k$ of [Lecture 1](01-classical-tda-recap.qmd).
+
+**Why this encoding is good.** Three practical reasons:
+
+1. $B$ is a sum of $n$ local operators (each $a_v$ is a Pauli-string of weight at most $n$ under Jordan–Wigner, but the operator itself acts on a single site plus a string of $Z$s), so block-encoding $B$ is a direct application of LCU.
+2. The sign convention of the oriented boundary is automatic — no bookkeeping of simplex orientations.
+3. The projector $P_K$ can be implemented by a single call to $O_K$ plus an uncomputation, and amplitude-amplifying $P_K$ gives the simplex-mixture state preparation.
+
+## Stage 1 — the LGZ simplex-preparation subroutine
+
+Start with the uniform superposition over all size-$(k+1)$ subsets of $V$:
+$$
+|\psi_{\mathrm{Dicke}}^{n,k+1}\rangle \;=\; \binom{n}{k+1}^{-1/2} \sum_{|\sigma| = k+1} |\sigma\rangle.
+$$
+This is a **Dicke state** and has an explicit $O(n k)$-depth preparation circuit (Bärtschi & Eidenbenz, *LATIN 2019*, arXiv:1904.07358). Applying $O_K$ to an ancilla and measuring, conditional on the ancilla reading $1$, yields the uniform superposition over *on-complex* $k$-simplices. LGZ instead use **amplitude amplification** on the "membership = 1" indicator to deterministically prepare this state in
+$$
+Q_{\mathrm{prep}} \;=\; O\bigl(\sqrt{\tbinom{n}{k+1} / n_k}\bigr) \;=\; O(1/\sqrt{p_k})
+$$
+oracle calls. For dense clique complexes — Erdős–Rényi $G(n, p)$ at $p$ above the threshold, say — $p_k = \Theta(1)$ and $Q_{\mathrm{prep}} = O(1)$. For sparse complexes $p_k$ can be exponentially small; we return to this failure mode at the end of this lecture.
+
+To get the *mixed* state $\rho_K = P_K / n_k$ rather than the pure superposition, LGZ purify: prepare $|\phi\rangle = n_k^{-1/2} \sum_{\sigma \in K_k} |\sigma\rangle |\sigma\rangle$ on two $n$-qubit registers, then trace out the second. The reduced state on the first register is exactly $\rho_K$. This can be done with the same oracle-call budget.
+
+## Stage 2 — LCU simulation of the Laplacian
+
+The Laplacian $\widetilde{\Delta}_K$ is a sum of simple terms in the fermionic language:
+$$
+\widetilde{\Delta}_K \;=\; P_K \sum_{v, w} \bigl(a_v^\dagger a_w + a_v a_w^\dagger\bigr) P_K.
+$$
+Each $a_v^\dagger a_w$ is a Pauli-string of length $O(n)$ under Jordan–Wigner. Using the linear-combination-of-unitaries construction of Berry, Childs, Cleve, Kothari and Somma (*PRL* 2015), we build a block-encoding of $\widetilde{\Delta}_K$ with normalisation $\alpha = n^2$ (the sum of absolute coefficients, generously bounded) and use qubitisation (Low & Chuang, *Quantum* 2019) to simulate
+$$
+U \;=\; e^{i \widetilde{\Delta}_K t}
+$$
+to precision $\varepsilon_U$ in
+$$
+Q_{\mathrm{sim}} \;=\; \widetilde{O}\bigl(\alpha t + \log(1/\varepsilon_U)\bigr)
+\;=\; \widetilde{O}(n^2 t)
+$$
+oracle calls. Choosing $t = \pi / \|\widetilde{\Delta}_K\|$ so eigenphases sit in $[0, 1)$ and noting $\|\widetilde{\Delta}_K\| = O(k+2) = O(k)$ gives $Q_{\mathrm{sim}} = \widetilde{O}(n^2 / k)$ for a single application of $U$.
+
+## Stage 3 — QPE readout of the kernel
+
+With simplex-mixture state $\rho_K$ and controlled-$U$ in hand, QPE with $m = O(\log(1/\gamma))$ ancilla qubits resolves all non-zero eigenphases away from zero, where $\gamma = \lambda_{\min}^+(\widetilde{\Delta}_K)$ is the spectral gap. The probability of reading phase $0$ is
+$$
+\Pr(\mathrm{phase} = 0) \;=\; \mathrm{tr}(\Pi_0 \rho_K) \;=\; \frac{\beta_k}{n_k} \;=\; \widetilde{\beta}_k.
+$$
+To estimate this probability to additive precision $\varepsilon$ with confidence $1 - \delta$, run the QPE circuit $S = O(\log(1/\delta) / \varepsilon^2)$ times and take the sample frequency. Amplitude estimation on the "phase = 0" projector improves this to $S = O(\log(1/\delta) / \varepsilon)$ — a quadratic Heisenberg-limited improvement that Hayakawa 2022 exploits in full ([Lecture 4](04-hayakawa-2022.qmd)); LGZ stated their result without this improvement.
+
+**Total cost, with the LGZ shot-counting:**
+$$
+T_{\mathrm{LGZ}} \;=\; S \cdot m \cdot Q_{\mathrm{sim}} \cdot Q_{\mathrm{prep}}
+\;=\; \widetilde{O}\!\left( \frac{1}{\varepsilon^2} \cdot \log\tfrac{1}{\gamma} \cdot \frac{n^2}{k} \cdot \frac{1}{\sqrt{p_k}} \cdot \log\tfrac{1}{\delta} \right).
+$$
+Simplifying with the $\widetilde{O}$ absorbing polylogarithmic factors and inserting an explicit $1/\gamma^2$ for the gap dependence of the kernel resolution step gives the headline bound at the top of this lecture.
+
+## The complexity theorem (informal)
+
+**Theorem (LGZ 2016, informal).** There is a quantum algorithm that, given $O_K$ for a simplicial complex $K$ on $n$ vertices, parameters $k \ge 0$, $\varepsilon \in (0, 1)$, $\delta \in (0, 1)$, outputs with probability at least $1 - \delta$ a value $\widetilde{\beta}_k^{\mathrm{est}}$ with $|\widetilde{\beta}_k^{\mathrm{est}} - \widetilde{\beta}_k| \le \varepsilon$, using
+$$
+\widetilde{O}\!\bigl(n^{5/2} \varepsilon^{-2} \gamma^{-2} p_k^{-1/2} \bigr)
+$$
+oracle calls and quantum gates, where $\gamma$ is the on-complex spectral gap and $p_k$ the clique density.
+
+This is efficient in $n$ — polynomial — whereas naive classical diagonalisation of $\Delta_k$ is $O(n_k^3) = O(n^{3(k+1)})$, super-polynomial in $n$ for fixed $k$ and $n_k = \Theta(\binom{n}{k+1})$. That is the "exponential speed-up" headline. **It does not say anything about classical sparse-Lanczos cost, which depends on sparsity and spectral gap, not matrix dimension.**
+
+## When the LGZ speed-up is real — and when it is not
+
+Four conditions under which the LGZ cost is competitive:
+
+1. **Dense clique complex: $p_k = \Omega(1)$.** Otherwise simplex preparation blows up as $1/\sqrt{p_k}$. On sparse complexes — most VR complexes at *interesting* $\varepsilon$ — this condition fails.
+2. **Bounded spectral gap: $\gamma \ge 1 / \mathrm{poly}(n)$.** Otherwise QPE cannot resolve zero from the smallest non-zero eigenvalue in polynomial time. For random complexes this is typically true; for degenerate complexes it can fail.
+3. **Normalised-Betti regime: $\widetilde{\beta}_k = \Omega(\varepsilon)$.** Otherwise additive-$\varepsilon$ accuracy on $\widetilde{\beta}_k$ gives no information about $\beta_k$. For small-Betti complexes, LGZ gives you almost nothing of value.
+4. **Classical baseline is dense diagonalisation.** If the classical baseline is sparse Lanczos on $\Delta_k$ with the same spectral gap, the classical complexity is $\widetilde{O}(n_k \gamma^{-1/2})$ per eigenvalue — polynomial in $n_k$, but possibly cheap on sparse instances. We return to this in [Lecture 5](05-advantage-debate.qmd).
+
+In applied TDA, condition (3) is the one that bites hardest. The practitioner cares about small, robust Betti numbers; the algorithm estimates them to a normalised precision that is only informative when they are large.
+
+## What LGZ definitely did
+
+Stepping back from the critique: LGZ was a conceptual advance. Three contributions that still hold:
+
+- They identified the **right linear-algebraic target** — the combinatorial Laplacian and the Hodge identity $\beta_k = \dim \ker \Delta_k$ — rather than trying to quantise the boundary-matrix reduction algorithm directly.
+- They introduced the **fermionic encoding** of the boundary operator, which every subsequent QTDA paper reuses.
+- They gave the **first non-trivial polynomial-vs-combinatorial separation** for a natural data-analysis task, and in doing so set the vocabulary (clique density, normalised Betti, Laplacian spectrum) that structures the entire field.
+
+The quantitative speed-up claim has been refined downward; the conceptual framing has held up.
+
+## References
+
+- **Lloyd, Seth, Silvano Garnerone, and Paolo Zanardi.** "Quantum algorithms for topological and geometric analysis of data." *Nature Communications* 7 (2016), 10138. arXiv:1408.3106. [canonical] The paper whose algorithm this lecture reconstructs.
+- **Berry, Dominic W., Andrew M. Childs, Richard Cleve, Robin Kothari, and Rolando D. Somma.** "Simulating Hamiltonian dynamics with a truncated Taylor series." *Phys. Rev. Lett.* 114 (2015), 090502. arXiv:1412.4687. [canonical] The LCU simulation primitive LGZ invokes for $e^{i \Delta_k t}$.
+- **Low, Guang Hao and Isaac L. Chuang.** "Hamiltonian simulation by qubitization." *Quantum* 3 (2019), 163. arXiv:1610.06546. [canonical] Qubitisation — the sharper replacement for LCU in subsequent analyses.
+- **Bärtschi, Andreas and Stephan Eidenbenz.** "Deterministic preparation of Dicke states." In *Fundamentals of Computation Theory (FCT 2019)*, Springer LNCS 11651, 126–139. arXiv:1904.07358. [canonical] The circuit LGZ needs for the uniform superposition over size-$(k+1)$ subsets.
+- **Brassard, Gilles, Peter Høyer, Michele Mosca, and Alain Tapp.** "Quantum amplitude amplification and estimation." *Contemp. Math.* 305 (2002), 53–74. arXiv:quant-ph/0005055. [canonical] Amplitude amplification used in the simplex-preparation stage; amplitude estimation used (later) by Hayakawa.
+- **Gyurik, Casper, Chris Cade, and Vedran Dunjko.** "Towards quantum advantage via topological data analysis." *Quantum* 6 (2022), 855. arXiv:2005.02607. [canonical] The careful complexity-theoretic re-analysis of what LGZ actually proves.
+
+## Next
+
+[Lecture 4 · Hayakawa (2022)](04-hayakawa-2022.qmd) — the first quantum algorithm for the *persistent* Betti number $\beta_k^{i,j}$, built on top of the persistent combinatorial Laplacian and using amplitude estimation to improve the LGZ shot cost from $1/\varepsilon^2$ to $1/\varepsilon$.

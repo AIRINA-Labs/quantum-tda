@@ -1,16 +1,146 @@
 ---
 title: "4 · Hayakawa (2022) — persistent Betti numbers"
-subtitle: "The first quantum algorithm for the persistent-homology object, not just a snapshot Betti number"
+subtitle: "From single-complex Betti to the persistence-module invariant, and the amplitude-estimation improvement"
+description: "Hayakawa's 2022 algorithm — the first quantum algorithm for persistent Betti numbers $\\beta_k^{i,j}$ via the persistent combinatorial Laplacian, with the amplitude-estimation improvement from $1/\\varepsilon^2$ to $1/\\varepsilon$ in shot cost and the narrow regime where the gain is practically meaningful."
 author: "AIRINA Labs"
 date: last-modified
 ---
 
-**Reference.** Hayakawa, R. (2022). *Quantum algorithm for persistent Betti numbers and topological data analysis.* Quantum 6, 873. [quantum-journal.org/papers/q-2022-12-07-873/](https://quantum-journal.org/papers/q-2022-12-07-873/).
+## What you'll get from this lecture
 
-## What this adds to LGZ
+By the end of this page you'll be able to:
 
-LGZ estimates a Betti number of a *fixed* simplicial complex. Hayakawa extends to **persistent** Betti numbers $\beta_k^{i,j}$ — the quantities actually used in applied TDA. Working with the **persistent combinatorial Laplacian** on the combined complex.
+- Write down the persistent combinatorial Laplacian $\Delta_k^{i,j}$ and explain why $\beta_k^{i,j} = \dim \ker \Delta_k^{i,j}$ is the correct quantum target for persistent homology.
+- Reconstruct Hayakawa's algorithm as an LGZ-style pipeline where the amplitude-estimation step improves the shot cost from $\widetilde{O}(1/\varepsilon^2)$ to $\widetilde{O}(1/\varepsilon)$ on the normalised persistent Betti number.
+- State the complexity theorem and locate the "narrow regime of practical interest" where the improvement over LGZ matters — dense clique filtrations with non-trivial persistent Betti ratio.
+- Name three places where Hayakawa does not remove the LGZ-era caveats (normalised-vs-raw Betti, clique-density precondition, persistence-length dependence).
 
-*To be written: the persistent-Laplacian construction · the quantum algorithm · complexity relative to LGZ · open questions around the dependence on the filtration length.*
+## Why single-complex Betti is not what TDA practitioners actually want
 
-→ [Lecture 5 · The quantum-advantage debate](05-advantage-debate.qmd)
+The LGZ algorithm of [Lecture 3](03-lgz-2016.qmd) estimates $\widetilde{\beta}_k = \beta_k / n_k$ for a *fixed* simplicial complex $K$. Applied topological data analysis almost never asks that question. It asks: *which topological features persist across a range of scales $\varepsilon$?* That question is answered by the **persistent Betti number**
+$$
+\beta_k^{i,j} \;=\; \dim\bigl( \mathrm{im}\bigl( H_k(K_i) \to H_k(K_j) \bigr) \bigr), \qquad 0 \le i \le j \le N,
+$$
+of the Vietoris–Rips filtration $K_0 \subseteq K_1 \subseteq \cdots \subseteq K_N$, as reviewed in [Lecture 1](01-classical-tda-recap.qmd). Persistence diagrams, barcodes, persistence landscapes — the objects every applied-TDA pipeline produces — are built from $\{\beta_k^{i,j}\}$.
+
+Running LGZ on each $K_i$ separately gives $\{\beta_k(K_i)\}$, not $\{\beta_k^{i,j}\}$. The map $H_k(K_i) \to H_k(K_j)$ is a *relation* between the two complexes, and knowing both marginal dimensions does not determine the rank of the map. Hayakawa's contribution is to lift the Hodge framing to this persistent setting.
+
+## The persistent combinatorial Laplacian
+
+The key linear-algebraic object is the **persistent combinatorial Laplacian** of Wang, Nguyen and Wei (*J. Comput. Phys.* 2020), building on Lim (*SIAM J. Matrix Anal. Appl.* 2020). For a filtration pair $(K_i, K_j)$ with $i \le j$, define
+$$
+\Delta_k^{i,j} \;=\; d_k^{(i)} d_k^{(i) *} \;+\; d_{k+1}^{j \to i} d_{k+1}^{j \to i *}.
+$$
+Here:
+
+- $d_k^{(i)} : C_k(K_i) \to C_{k-1}(K_i)$ is the ordinary boundary of the smaller complex $K_i$ — the "down" piece.
+- $d_{k+1}^{j \to i} : C_{k+1}(K_j; K_i) \to C_k(K_i)$ is the restricted boundary that sends a $(k+1)$-simplex of the larger complex $K_j$ to its boundary, keeping only the part supported in $K_i$ — the "up" piece lifted through the filtration inclusion.
+
+The crucial identity, proved in Wang–Nguyen–Wei:
+$$
+\boxed{\;\beta_k^{i,j} \;=\; \dim \ker \Delta_k^{i,j}.\;}
+$$
+This is the exact persistent analogue of the Hodge identity of [Lecture 1](01-classical-tda-recap.qmd). The quantum algorithm's job is now to estimate the kernel dimension of $\Delta_k^{i,j}$ by phase estimation — exactly as in the LGZ pipeline, but on a different Hermitian operator.
+
+A subtlety worth flagging: $\Delta_k^{i,j}$ is a Hermitian operator on the $k$-chain space of the *smaller* complex $K_i$, so its dimension is $n_k^{(i)} = |K_{i,k}|$. The "up" piece reaches into the larger complex $K_j$ for the $(k+1)$-simplices but projects back down. This asymmetry is what gives $\beta_k^{i,j}$ its persistence content.
+
+## The Hayakawa algorithm — LGZ with a persistent Laplacian and amplitude estimation
+
+**Stage 1 — simplex register.** Prepare the uniform mixture $\rho_{K_i,k} = P_{K_i,k} / n_k^{(i)}$ over on-$K_i$ $k$-simplices, using the LGZ Dicke-state + amplitude-amplification construction of [Lecture 3](03-lgz-2016.qmd). The clique-density precondition carries over: the oracle-call cost is $\widetilde{O}(1/\sqrt{p_k^{(i)}})$, where $p_k^{(i)} = n_k^{(i)} / \binom{n}{k+1}$.
+
+**Stage 2 — Hamiltonian simulation of the persistent Laplacian.** The persistent Laplacian $\Delta_k^{i,j}$ is sparse and local in the same sense as the ordinary Laplacian — it is a sum of terms built from the fermionic boundary $B$ of [Lecture 3](03-lgz-2016.qmd) composed with the two projectors $P_{K_i}$ and $P_{K_j}$. Standard sparse-Hamiltonian-simulation primitives (LCU + qubitisation) give a block-encoding with normalisation $\alpha^{i,j} = O(n^2)$, and the simulation cost for $U = e^{i \Delta_k^{i,j} t}$ is $\widetilde{O}(\alpha^{i,j} t) = \widetilde{O}(n^2 / \gamma^{i,j})$ where $\gamma^{i,j}$ is the spectral gap of $\Delta_k^{i,j}$.
+
+**Stage 3 — amplitude-estimation readout.** This is the Hayakawa twist. Instead of running QPE many times and counting the fraction of "phase = 0" outcomes, Hayakawa wraps the "phase ≈ 0" projector inside a **quantum amplitude estimation** circuit (Brassard–Høyer–Mosca–Tapp 2002). Amplitude estimation produces an $\varepsilon$-additive estimate of the amplitude $\sqrt{\widetilde{\beta}_k^{i,j}}$ in $\widetilde{O}(1/\varepsilon)$ queries, not $\widetilde{O}(1/\varepsilon^2)$ as naive counting requires. Squaring recovers $\widetilde{\beta}_k^{i,j}$ to additive precision $O(\varepsilon)$.
+
+Put together: the Hayakawa cost for estimating a single persistent Betti number $\widetilde{\beta}_k^{i,j}$ to additive precision $\varepsilon$ with confidence $1 - \delta$ is
+$$
+T_{\mathrm{Hayakawa}} \;=\; \widetilde{O}\!\left( \frac{n^2}{\varepsilon \cdot (\gamma^{i,j})^{3/2}} \cdot \frac{1}{\sqrt{p_k^{(i)}}} \cdot \log(1/\delta) \right).
+$$
+Compared to the LGZ shot-counting form for the same problem, which scales as $1/\varepsilon^2$, this is a quadratic improvement in the accuracy dependence — the Heisenberg-limited speed-up over the standard quantum limit.
+
+## The informal theorem
+
+**Theorem (Hayakawa 2022, informal).** For a simplicial filtration $K_0 \subseteq \cdots \subseteq K_N$ on $n$ vertices accessed via a sparse membership oracle $O_K$, there is a quantum algorithm that, for any dimension $k \ge 0$ and any pair $0 \le i \le j \le N$, estimates $\widetilde{\beta}_k^{i,j} = \beta_k^{i,j} / n_k^{(i)}$ to additive precision $\varepsilon$ with probability $1 - \delta$, using
+$$
+\widetilde{O}\!\bigl( n^2 \varepsilon^{-1} (\gamma^{i,j})^{-3/2} (p_k^{(i)})^{-1/2} \bigr)
+$$
+oracle calls and quantum gates.
+
+The paper also gives a batched version that computes *all* $\binom{N+1}{2}$ persistent Betti numbers with a modest additional overhead, by sharing state preparation and simulation subroutines across pairs $(i, j)$.
+
+## Where the gain is real — and where it is not
+
+Three places the Hayakawa improvement is practically meaningful:
+
+1. **Dense clique filtrations.** On dense Vietoris–Rips filtrations where $p_k^{(i)} = \Omega(1)$ for every $i$ in the range of interest, the state-preparation cost is constant and the $\varepsilon^{-1}$ scaling is a real improvement over LGZ's $\varepsilon^{-2}$.
+2. **Fine-precision regime.** Amplitude estimation's quadratic improvement in $\varepsilon$ is useful at $\varepsilon \ll 1$. At $\varepsilon = 10^{-1}$ (resolving $\widetilde{\beta}_k^{i,j}$ to one decimal digit), the factor-of-10 improvement is nice but not transformative. At $\varepsilon = 10^{-3}$ (needed to distinguish $\beta_k$-values when $n_k$ is $\sim 10^3$), the improvement is a factor of 1000 — potentially the difference between feasible and infeasible.
+3. **Batch persistence-diagram computation.** The batched version shares preparation work, which matters when extracting a full persistence diagram with many bar lengths.
+
+Three places the gain is less meaningful than the headline suggests:
+
+1. **Normalisation hasn't moved.** We are still estimating $\beta_k^{i,j} / n_k^{(i)}$. For small persistent Betti numbers in large complexes, additive-$\varepsilon$ accuracy on this ratio is uninformative about $\beta_k^{i,j}$. The LGZ critique from [Lecture 3](03-lgz-2016.qmd) applies in full.
+2. **Clique-density precondition hasn't moved.** $1/\sqrt{p_k^{(i)}}$ is still in the cost. Sparse filtrations — the regime most Vietoris–Rips filtrations actually sit in at *interesting* scales — still pay this exponential cost in the oracle budget. Berry et al. 2024 ([Lecture 6](06-resource-estimates.qmd)) pin down what this means for real datasets.
+3. **Filtration-length dependence is not analysed.** The theorem is stated per-$(i,j)$. To extract a full persistence diagram you need to bound all $\binom{N+1}{2}$ pairs' complexities, and the analysis quietly assumes all $\gamma^{i,j}$ are bounded below. On real filtrations $\gamma^{i,j}$ can go to zero as $j - i$ grows — persistent cycles that are *about to die* have small gaps — and the theorem does not model this.
+
+## How this fits with classical persistent-homology algorithms
+
+The classical state-of-the-art for persistent homology is Bauer's *Ripser* (*J. Appl. Comput. Topol.* 2021) and its successors, which use clearing and cohomology to compute the entire persistence diagram in time scaling as *the number of non-zero entries of the boundary matrix*, not the matrix dimension. On a Vietoris–Rips filtration with $n = 10^3$ points and interesting scales, Ripser routinely computes $H_0$ and $H_1$ in seconds on a laptop. Where it hurts:
+
+- $H_k$ for $k \ge 2$ on dense complexes — the clique count explodes.
+- Dimension-$k$ Vietoris–Rips with $n$ in the thousands and $k \ge 3$ — some structured biological datasets sit here.
+
+The Hayakawa algorithm plausibly competes *there*. It does not plausibly compete on the $H_0, H_1$ regime where Ripser already wins on a laptop. And on the sparse-complex regime, classical sparse Lanczos directly on $\Delta_k^{i,j}$ is also polynomial in the number of non-zeros, which may or may not beat the quantum algorithm depending on the spectral gap and clique density. See Schmidhuber–Lloyd 2022 in [Lecture 5](05-advantage-debate.qmd) for the sharp version of this critique.
+
+## Pseudocode
+
+```python
+# Treating this as: pedagogical pseudocode mirroring Hayakawa 2022.
+# Each named subroutine is a primitive from the sparse-Hamiltonian-simulation
+# and amplitude-estimation literatures.
+
+def estimate_persistent_betti(
+    n: int,                    # vertex count
+    k: int,                    # homology dimension
+    i: int, j: int,            # filtration indices with i <= j
+    membership_oracle_Ki,      # O_{K_i}
+    membership_oracle_Kj,      # O_{K_j}
+    boundary_block_encoding,   # block-encoding of the Laplacian Delta_k^{i,j}
+    epsilon: float,            # additive precision on beta_k^{i,j} / n_k^{(i)}
+    delta: float,              # failure probability
+) -> float:
+    # Stage 1 — prepare rho_{K_i, k} on the n-qubit simplex register
+    # LGZ Dicke-state preparation + amplitude amplification gated on O_{K_i}
+    rho = prepare_simplex_mixture(n, k, membership_oracle_Ki)
+
+    # Stage 2 — build U = exp(i Delta_k^{i,j} t) via qubitised block-encoding
+    U = sparse_hamiltonian_sim_persistent_laplacian(
+        boundary_block_encoding, membership_oracle_Ki, membership_oracle_Kj,
+        k, t,
+    )
+
+    # Stage 3 — amplitude estimation on the "phase = 0" indicator of QPE_U applied to rho
+    # Queries: O(1 / epsilon) — the Hayakawa quadratic improvement over LGZ's 1/epsilon^2
+    amplitude = amplitude_estimate_phase_zero(rho, U, epsilon, delta)
+    return amplitude ** 2    # estimate of beta_k^{i,j} / n_k^{(i)}
+```
+
+Notice this is structurally the same as the LGZ pseudocode of [Lecture 2](02-quantum-tda-pipeline.qmd), with two differences: the simulated Hamiltonian is $\Delta_k^{i,j}$ (persistent) rather than $\Delta_k$ (snapshot), and Stage 3 uses amplitude estimation rather than naive QPE counting.
+
+## What Hayakawa contributes
+
+In a sentence: **Hayakawa moved the quantum TDA pipeline from "snapshot Betti" to "persistent Betti" and traded the LGZ $1/\varepsilon^2$ shot cost for a $1/\varepsilon$ Heisenberg-limited amplitude-estimation cost.** The first contribution is scientifically necessary — persistent homology is what applied TDA actually consumes. The second is a quantitative improvement in a regime where the preconditions hold.
+
+What Hayakawa did *not* do: (i) remove the clique-density precondition, (ii) remove the normalisation that makes additive-$\varepsilon$ accuracy on $\widetilde{\beta}_k^{i,j}$ a weak statement for small persistent Betti, (iii) demonstrate an advantage over classical sparse Lanczos on the persistent Laplacian. We will pick up each of these in the next three lectures.
+
+## References
+
+- **Hayakawa, Ryu.** "Quantum algorithm for persistent Betti numbers and topological data analysis." *Quantum* 6 (2022), 873. arXiv:2111.00433. [canonical] The paper whose algorithm this lecture reconstructs.
+- **Wang, Rui, Duc D. Nguyen, and Guo-Wei Wei.** "Persistent spectral graph." *International Journal for Numerical Methods in Biomedical Engineering* 36 (2020), e3376. arXiv:1912.04135. [canonical] The persistent combinatorial Laplacian.
+- **Lim, Lek-Heng.** "Hodge Laplacians on graphs." *SIAM Review* 62 (2020), 685–715. arXiv:1507.05379. [canonical] The combinatorial-Hodge framing the persistent Laplacian builds on.
+- **Brassard, Gilles, Peter Høyer, Michele Mosca, and Alain Tapp.** "Quantum amplitude amplification and estimation." *Contemp. Math.* 305 (2002), 53–74. arXiv:quant-ph/0005055. [canonical] The amplitude-estimation primitive that gives the $1/\varepsilon$ scaling.
+- **Bauer, Ulrich.** "Ripser: efficient computation of Vietoris–Rips persistence barcodes." *Journal of Applied and Computational Topology* 5 (2021), 391–423. [canonical] The classical baseline Hayakawa must beat on real persistence-diagram computation.
+- **Lloyd, Seth, Silvano Garnerone, and Paolo Zanardi.** "Quantum algorithms for topological and geometric analysis of data." *Nature Communications* 7 (2016), 10138. arXiv:1408.3106. [canonical] The LGZ algorithm this lecture compares against.
+
+## Next
+
+[Lecture 5 · The quantum-advantage debate](05-advantage-debate.qmd) — the Gyurik–Cade–Dunjko BQP-based conditional advantage and the Schmidhuber–Lloyd classical-Lanczos dequantisation, read against each other as a dialogue rather than a settled result.

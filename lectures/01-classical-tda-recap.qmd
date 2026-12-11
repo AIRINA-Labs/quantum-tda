@@ -1,23 +1,136 @@
 ---
 title: "1 · Classical TDA recap"
-subtitle: "Just enough to compare against the quantum algorithms"
+subtitle: "Chain complexes, Hodge, and the combinatorial wall quantum TDA tries to climb"
+description: "A compact recap of the classical TDA pipeline — simplicial complexes, boundary operators, the combinatorial Laplacian, Hodge decomposition, and persistent homology — framed to set up the comparison with the quantum algorithms in the remainder of the course."
 author: "AIRINA Labs"
 date: last-modified
 ---
 
-This lecture is deliberately a compact pointer to the full [AIRINA Labs TDA course](https://airina-labs.github.io/tda/). If you have read Chazal & Michel's survey, you can skip to Lecture 2.
+## What you'll get from this lecture
 
-## The four objects you need
+By the end of this page you'll be able to:
 
-1. **Simplicial complex** — combinatorial structure built from the data at a scale $\varepsilon$.
-2. **Filtration** — nested sequence $K_0 \subseteq K_1 \subseteq \cdots$ as $\varepsilon$ grows.
-3. **Boundary operator $\partial_k$** — linear map $C_k \to C_{k-1}$ with $\partial \circ \partial = 0$.
-4. **Persistent Betti numbers** — $\beta_k^{i,j} = \mathrm{rank}\bigl(\mathrm{im}(H_k(K_i) \to H_k(K_j))\bigr)$.
+- Write down a simplicial complex, its oriented boundary operators $d_k$, and the associated chain complex $C_\bullet(K;\mathbb{R})$.
+- State and use the Hodge identity $\dim \ker \Delta_k = \beta_k$ that is the linear-algebraic object every quantum-TDA algorithm actually targets.
+- Describe the Vietoris–Rips filtration and the persistent Betti numbers $\beta_k^{i,j}$ that come out of it.
+- Name the *combinatorial wall* — $|VR(X, \varepsilon)| \in O(n^{k+1})$ at the relevant scale — that motivates the entire quantum-TDA programme and is also the reason "quantum advantage" is a conditional, not an unconditional, statement.
 
-## The classical cost
+This is a *recap*, not a course on TDA. If you want the long version, work through the [AIRINA Labs TDA course](../../tda/) first, or read Carlsson's *Topology and data* (BAMS 46, 2009) and Edelsbrunner & Harer's *Computational Topology* (AMS, 2010).
 
-Standard boundary-matrix reduction runs in $O(n^3)$ for $n$ simplices worst case, near-linear in practice on sparse filtrations typical of applied TDA. **The scaling wall is the number of simplices, not the number of points.** For $n$ points in general position in $\mathbb{R}^d$ at useful $\varepsilon$, $|VR(X, \varepsilon)| \in O(n^d)$ — the **clique count** explodes combinatorially.
+## Simplicial complexes
 
-This is the wall quantum TDA tries to climb.
+A (finite abstract) **simplicial complex** $K$ on a vertex set $V$ is a collection of non-empty subsets of $V$ that is closed under taking non-empty subsets. A subset $\sigma \subseteq V$ with $|\sigma| = k+1$ is a **$k$-simplex**; the set of $k$-simplices is denoted $K_k$ and we write $n_k = |K_k|$.
 
-→ [Lecture 2 · The quantum-TDA pipeline](02-quantum-tda-pipeline.qmd)
+Two running examples we will keep hitting:
+
+- The **triangle with a filled interior** on $V = \{a,b,c\}$: $K_0 = \{a,b,c\}$, $K_1 = \{ab,bc,ac\}$, $K_2 = \{abc\}$. This is the complex used in [Lab 1](../labs/01-lgz-toy-implementation.qmd); $n_0 = 3, n_1 = 3, n_2 = 1$.
+- The **Vietoris–Rips complex** $\mathrm{VR}(X, \varepsilon)$ of a finite metric space $(X, d)$ at scale $\varepsilon$: a subset $\sigma \subseteq X$ is a simplex iff $\mathrm{diam}(\sigma) \le \varepsilon$. For $n$ points in general position in $\mathbb{R}^d$ at a useful scale, $|\mathrm{VR}(X, \varepsilon)|$ can grow as $\binom{n}{k+1} \in O(n^{k+1})$ in the $k$-simplex count. This is *the* combinatorial wall.
+
+Fix a total ordering on $V$. Each $k$-simplex then has a canonical oriented form $[v_0, v_1, \ldots, v_k]$ with $v_0 < v_1 < \cdots < v_k$. The **$k$-th chain group** over $\mathbb{R}$ is the real vector space formally spanned by oriented $k$-simplices:
+$$
+C_k(K; \mathbb{R}) = \mathrm{span}_\mathbb{R}\{[\sigma] : \sigma \in K_k\} \cong \mathbb{R}^{n_k}.
+$$
+
+## Boundary operators and the chain complex
+
+The **$k$-th boundary operator** $d_k : C_k \to C_{k-1}$ is the linear map defined on basis elements by
+$$
+d_k [v_0, v_1, \ldots, v_k] = \sum_{i=0}^{k} (-1)^i [v_0, \ldots, \widehat{v_i}, \ldots, v_k],
+$$
+where $\widehat{v_i}$ denotes omission of the $i$-th vertex. A one-line computation gives the fundamental identity
+$$
+d_{k-1} \circ d_k = 0 \qquad \text{for all } k \ge 1.
+$$
+In matrix terms, once we fix the ordered basis of oriented simplices in each dimension, $d_k \in \mathbb{R}^{n_{k-1} \times n_k}$ is a sparse integer matrix with entries in $\{-1, 0, +1\}$. The pair $(C_\bullet, d_\bullet)$ is the **simplicial chain complex**
+$$
+\cdots \longrightarrow C_{k+1} \xrightarrow{d_{k+1}} C_k \xrightarrow{d_k} C_{k-1} \longrightarrow \cdots
+$$
+and $d_{k-1} d_k = 0$ says $\mathrm{im}\, d_{k+1} \subseteq \ker d_k$.
+
+**Homology.** The **$k$-th simplicial homology group** of $K$ with real coefficients is the quotient vector space
+$$
+H_k(K; \mathbb{R}) \;=\; \ker d_k \,/\, \mathrm{im}\, d_{k+1}.
+$$
+Its dimension is the **$k$-th Betti number** $\beta_k(K) = \dim H_k(K; \mathbb{R})$. The classical mantra: $\beta_0$ counts connected components, $\beta_1$ counts independent 1-cycles (loops), $\beta_2$ counts independent 2-cycles (voids). A one-dimensional circle has $(\beta_0, \beta_1) = (1, 1)$; a 2-sphere has $(\beta_0, \beta_1, \beta_2) = (1, 0, 1)$; a filled triangle has $(\beta_0, \beta_1) = (1, 0)$.
+
+The boundary matrices $d_k$ are what every classical TDA library — GUDHI, Ripser, giotto-tda — stores and reduces. The standard algorithm is **column reduction** of the full boundary matrix $\partial = [d_1 \mid d_2 \mid \cdots]$ by left-to-right elimination, reading off births and deaths of homology classes. Worst-case cost is $O(n^3)$ in the total simplex count $n = \sum_k n_k$; on sparse filtrations typical in applied TDA it is near-linear in practice with careful implementation (Bauer's *Ripser* paper, *J. Appl. Comput. Topol.* 2021, is the canonical reference).
+
+## The combinatorial Laplacian and Hodge
+
+The object that quantum TDA actually manipulates is not $H_k$ directly but the **combinatorial Laplacian** (also known as the Eckmann or Hodge Laplacian on a simplicial complex), introduced by Eckmann in 1944:
+$$
+\Delta_k \;=\; d_k^* d_k \;+\; d_{k+1} d_{k+1}^* \;\in\; \mathbb{R}^{n_k \times n_k}.
+$$
+Here $d_k^* = d_k^\top$ is the adjoint under the standard inner product that declares the oriented-simplex basis orthonormal. The operator $\Delta_k$ is symmetric and positive semidefinite: for any $c \in C_k$,
+$$
+\langle \Delta_k c, c \rangle = \|d_k c\|^2 + \|d_{k+1}^* c\|^2 \ge 0.
+$$
+Two special cases are worth naming: $\Delta_0 = d_1 d_1^*$ is the **graph Laplacian** of the 1-skeleton, and the "up" and "down" pieces $\Delta_k^{\mathrm{up}} = d_{k+1} d_{k+1}^*$ and $\Delta_k^{\mathrm{dn}} = d_k^* d_k$ capture the two sides of the chain complex at $C_k$.
+
+**Hodge decomposition.** The identity $d_k d_{k+1} = 0$ implies the orthogonal decomposition
+$$
+C_k(K; \mathbb{R}) \;=\; \mathrm{im}\, d_{k+1} \;\oplus\; \ker \Delta_k \;\oplus\; \mathrm{im}\, d_k^*,
+$$
+and the middle summand is canonically isomorphic to the homology:
+$$
+\boxed{\;\ker \Delta_k \;\cong\; H_k(K; \mathbb{R}), \qquad \dim \ker \Delta_k \;=\; \beta_k(K).\;}
+$$
+This is the **discrete Hodge theorem**. Every quantum-TDA algorithm in this course is doing one thing at heart: estimate the dimension of the kernel of $\Delta_k$ (or of a persistent variant) by projecting onto its kernel inside quantum phase estimation.
+
+Two consequences used throughout the sequel:
+
+1. $\beta_k$ equals the multiplicity of the eigenvalue $0$ of $\Delta_k$. If we have black-box access to $\Delta_k$'s spectrum, we can read off $\beta_k$ by counting zero eigenvalues.
+2. The **normalised Betti number** $\beta_k / n_k$ equals $\Pr(\lambda = 0)$ when we sample an eigenvalue uniformly from the spectrum of $\Delta_k$. Quantum phase estimation on a maximally mixed state over the $k$-simplex register estimates exactly this quantity — not $\beta_k$ itself. We will spend a lot of time in [Lecture 2](02-quantum-tda-pipeline.qmd) and [Lecture 5](05-advantage-debate.qmd) on why the normalisation is load-bearing.
+
+## Vietoris–Rips filtration and persistent homology
+
+Applied TDA rarely cares about a single $K$. It cares about how topology changes as a scale parameter varies.
+
+Fix a finite metric space $(X, d)$ and a non-decreasing sequence of scales $\varepsilon_0 \le \varepsilon_1 \le \cdots \le \varepsilon_N$. The **Vietoris–Rips filtration** is the nested family
+$$
+K_0 \subseteq K_1 \subseteq \cdots \subseteq K_N, \qquad K_i = \mathrm{VR}(X, \varepsilon_i).
+$$
+Each inclusion $K_i \hookrightarrow K_j$ induces a map on homology $H_k(K_i) \to H_k(K_j)$. The **$(i,j)$-persistent Betti number** is the rank of this map:
+$$
+\beta_k^{i,j} \;=\; \dim\bigl( \mathrm{im}\bigl( H_k(K_i) \to H_k(K_j) \bigr) \bigr).
+$$
+The structure theorem for persistence modules over a field (Zomorodian–Carlsson, *Discrete & Comput. Geom.* 2005; Crawley-Boevey, *J. Algebra Appl.* 2015) decomposes the full family into **intervals** $[\text{birth}, \text{death})$, one per topological feature. Plotting intervals gives a **barcode**; plotting $(\text{birth}, \text{death})$ pairs gives a **persistence diagram**. Features with long bars are "robust" topology; short bars are noise. This is the actual output applied TDA consumes.
+
+Hayakawa's 2022 algorithm ([Lecture 4](04-hayakawa-2022.qmd)) is aimed at $\beta_k^{i,j}$, not at a single $\beta_k$, and this distinction matters for what the quantum speed-up buys you.
+
+## The combinatorial wall
+
+Everything above is finite-dimensional linear algebra. Why is TDA ever expensive?
+
+Because the matrices $d_k$ and $\Delta_k$ are enormous. For $n$ points in $\mathbb{R}^d$ in general position, at a scale $\varepsilon$ where interesting topology exists, the Vietoris–Rips complex can carry
+$$
+n_k = |K_k| = O\bigl(\tbinom{n}{k+1}\bigr) = O(n^{k+1}) \qquad\text{simplices in dimension } k.
+$$
+For $n = 10^3$ and $k = 5$ (not an extreme regime), this is $\sim 10^{13}$ simplices — the matrix $\Delta_5$ is a $10^{13} \times 10^{13}$ sparse symmetric matrix we would have to store, let alone diagonalise. Even sparse-matrix Lanczos on a problem of this size is a non-trivial high-performance-computing exercise (see Bauer's *Ripser* for the techniques).
+
+Classical TDA has three responses: (i) implement the boundary-reduction algorithm carefully so it is near-linear in practice on real data (Ripser); (ii) work in low homological dimension $k \in \{0, 1, 2\}$ where $n_k$ is more manageable; (iii) subsample.
+
+**Quantum TDA is a fourth response.** It proposes: represent the simplex register in $\lceil \log_2 \binom{n}{k+1} \rceil$ qubits; simulate $\Delta_k$ as a sparse Hermitian operator on that register; use quantum phase estimation to read off kernel dimension via the Hodge identity $\beta_k = \dim \ker \Delta_k$. If the sparsity and condition-number assumptions hold, the quantum cost is polynomial in $\log n_k$, i.e. polynomial in $n$ and $k$, where the classical cost scales polynomially in $n_k$ itself.
+
+That is *the* conditional speed-up claim. The remainder of this course is the careful accounting of when the conditions hold, when they do not, and what the honest resource counts look like.
+
+## Honest caveats
+
+Three to carry forward.
+
+1. **Normalised vs unnormalised Betti.** All quantum-TDA algorithms we will meet estimate $\beta_k / n_k$ to additive precision $\varepsilon$, not $\beta_k$ directly. If the complex is dense and the Betti number is a constant fraction of $n_k$, this is strong; if $\beta_k$ is $O(1)$ while $n_k$ is combinatorial, estimating $\beta_k / n_k$ to additive precision is a weak statement about $\beta_k$. We return to this in [Lecture 2](02-quantum-tda-pipeline.qmd) and [Lecture 5](05-advantage-debate.qmd).
+2. **Classical sparse Lanczos is competitive.** Lanczos on a sparse symmetric matrix extracts the smallest eigenvalues (and hence the kernel dimension) in time scaling with the number of non-zeros and the spectral gap, not the matrix dimension. On many of the regimes that look promising for quantum, classical Lanczos is in fact good enough. See [Lecture 5](05-advantage-debate.qmd) and the Schmidhuber–Lloyd 2022 analysis.
+3. **A complex is not data.** Vietoris–Rips at scale $\varepsilon$ is a *model* of the data. Changing $\varepsilon$ gives a different complex and different Betti numbers; the practitioner cares about persistence, i.e. the behaviour over a *range* of $\varepsilon$. That is why Hayakawa's extension to persistent Betti matters, and also why single-snapshot Betti speed-ups are not, on their own, a complete answer.
+
+## References
+
+- **Carlsson, Gunnar.** "Topology and data." *Bull. Amer. Math. Soc.* 46 (2009), 255–308. [canonical] The pedagogical entry point to TDA for mathematicians.
+- **Edelsbrunner, Herbert and John Harer.** *Computational Topology: An Introduction.* American Mathematical Society, 2010. [canonical] The reference textbook; chapters IV–VIII cover simplicial homology, persistence, and the stability theorem.
+- **Eckmann, Beno.** "Harmonische Funktionen und Randwertaufgaben in einem Komplex." *Commentarii Mathematici Helvetici* 17 (1944), 240–255. [canonical] The original combinatorial Laplacian and discrete Hodge.
+- **Zomorodian, Afra and Gunnar Carlsson.** "Computing persistent homology." *Discrete & Computational Geometry* 33 (2005), 249–274. [canonical] The structure theorem over a field and the first efficient persistence algorithm.
+- **Bauer, Ulrich.** "Ripser: efficient computation of Vietoris–Rips persistence barcodes." *Journal of Applied and Computational Topology* 5 (2021), 391–423. [canonical] The state-of-the-art classical implementation; essential reading if you want to know what "classical TDA" means in practice.
+- **Chazal, Frédéric and Bertrand Michel.** "An introduction to topological data analysis: fundamental and practical aspects for data scientists." *Frontiers in Artificial Intelligence* 4 (2021), 667963. [canonical] A short modern survey; good complement to Carlsson 2009.
+
+## Next
+
+[Lecture 2 · The quantum-TDA pipeline](02-quantum-tda-pipeline.qmd) — the three-stage quantum pipeline (state prep, Hamiltonian simulation of $e^{i\Delta_k t}$, phase estimation) that implements the kernel-dimension reading on a quantum register, and the precise sense in which it estimates $\beta_k / n_k$.

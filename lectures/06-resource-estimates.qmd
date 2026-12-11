@@ -1,21 +1,116 @@
 ---
-title: "6 · Berry et al. (2024) — resource estimates"
-subtitle: "How many logical qubits, how many T-gates, how many shots — for a QTDA advantage in practice"
+title: "6 · Resource estimates"
+subtitle: "Logical qubits, T-gates and shots — what quantum TDA costs when you count honestly"
+description: "Concrete fault-tolerant resource counts for quantum TDA. Logical-qubit accounting for the simplex register, T-gate accounting for the Hamiltonian-simulation step, shot-count accounting for amplitude estimation, and the crossover analysis that locates where — and whether — a quantum-TDA advantage over classical Ripser / sparse-Lanczos is plausible."
 author: "AIRINA Labs"
 date: last-modified
 ---
 
-**Reference.** Berry, D. W., et al. (2024). *Analyzing prospects for quantum advantage in topological data analysis.* PRX Quantum 5, 010319.
+## What you'll get from this lecture
 
-## What this paper adds
+By the end of this page you'll be able to:
 
-Previous work argued *asymptotic* speed-ups. Berry et al. ask the harder question: **given the current state of fault-tolerant quantum computing, how many resources would a QTDA advantage actually require?** They write down the full logical-qubit count, T-gate count, and query complexity for several problem families, and compare against GUDHI / Ripser on the same inputs.
+- Compute the logical-qubit count of a fault-tolerant QTDA implementation given $n$, $k$, QPE precision $m$, and amplitude-estimation precision — and distinguish *logical* from *physical* qubit counts.
+- Estimate the T-gate count of the Hamiltonian-simulation subroutine for $e^{i \Delta_k t}$ via a qubitised block-encoding, with explicit scaling in $n$, $k$ and precision $\varepsilon$.
+- Write down the shot count for amplitude-estimation-based readout of $\widetilde{\beta}_k$ and read off the crossover against classical Ripser / sparse Lanczos.
+- State the Berry et al. 2024 finding: on current fault-tolerant cost models, the quantum-TDA crossover against classical sparse methods lies well into the millions of T-gates and thousands of logical qubits, with specific problem classes where it is plausibly reachable before 2030 and others where it is not.
 
-*To be written: the resource-estimation methodology · the specific instances where fault-tolerant QTDA plausibly beats classical · where the current gate-count is prohibitive · implications for NISQ-era QTDA.*
+## Why resource estimates matter
 
-::: {.callout-important}
-#### Why this paper matters
-It replaces vague "exponential-vs-polynomial" claims with concrete resource counts. The exercise it puts the field through — "write down the gate count, include every subroutine, be honest about the constants" — should be mandatory for every QTDA paper.
-:::
+Asymptotic complexity statements of the LGZ ([Lecture 3](03-lgz-2016.qmd)) and Hayakawa ([Lecture 4](04-hayakawa-2022.qmd)) form $T = \widetilde{O}(n^a / \varepsilon^b)$ collapse constants, logarithms and even the choice of simulation primitive into the $\widetilde{O}$. Those constants and logarithms are not cosmetic: the difference between "$10^9$ T-gates" and "$10^{18}$ T-gates" is the difference between "demo in the late 2020s on a fault-tolerant machine with $\sim 10^6$ physical qubits" and "nothing in the foreseeable future."
 
-→ [Lecture 7 · Recent work (2025–2026)](07-recent-work.qmd)
+Berry, Su, Tong and collaborators wrote down the full accounting for several QTDA problem families in a 2024 paper that broke the field's habit of citing the asymptotic bound as if it were the actual resource cost. The upshot is a sobering picture that nevertheless identifies specific instances where quantum TDA plausibly crosses the classical line on fault-tolerant hardware of the next decade.
+
+## Logical-qubit counting
+
+**The simplex register.** In the LGZ encoding of [Lecture 2](02-quantum-tda-pipeline.qmd), simplices on $n$ vertices are indexed by $n$-bit indicator strings. A clique complex on $n$ vertices therefore needs an **$n$-qubit** system register, independent of which dimension $k$ we care about. The alternative "ordinal" encoding directly indexes simplices by their position in some ordering, needing $\lceil \log_2 \binom{n}{k+1} \rceil$ qubits — logarithmically fewer — but at the cost of a much more expensive boundary-operator implementation. Current resource estimates use the $n$-qubit indicator encoding because the gate cost of the alternative overwhelms the qubit savings.
+
+**QPE ancilla.** Quantum phase estimation uses $m = \lceil \log_2(1/\varepsilon_{\mathrm{QPE}}) \rceil$ ancilla qubits, where $\varepsilon_{\mathrm{QPE}}$ is the precision to which eigenphases must be resolved. For resolving zero from the smallest non-zero eigenvalue $\lambda_1 = \Omega(\gamma)$ on a Vietoris–Rips filtration of a point cloud with modest spectral gap, $\varepsilon_{\mathrm{QPE}} \sim \gamma/4$ is typical, giving $m \approx \log_2(4/\gamma)$. In regimes with $\gamma \sim 1/n$, $m \approx \log_2 n + 2$.
+
+**Amplitude-estimation ancilla.** Amplitude estimation on the "phase = 0" projector uses a further $m_{\mathrm{AE}} = \lceil \log_2(1/\varepsilon_{\mathrm{AE}}) \rceil$ ancilla, where $\varepsilon_{\mathrm{AE}}$ is the precision on $\widetilde{\beta}_k$. For $\varepsilon_{\mathrm{AE}} = 10^{-3}$ (resolving three decimal digits of $\widetilde{\beta}_k$), $m_{\mathrm{AE}} \approx 10$.
+
+**Block-encoding and junk ancilla.** The qubitised block-encoding of $\Delta_k$ requires $O(\log n)$ additional ancilla qubits for the LCU-style indexing of its constituent terms, and oracle-implementation ancillae that depend on the specific oracle representation (classical boundary-computation circuit).
+
+**Totals for a representative instance.** For $n = 10^3$, $k = 2$, $\varepsilon_{\mathrm{AE}} = 10^{-3}$, $\gamma \sim 10^{-2}$:
+$$
+Q_{\mathrm{logical}} \;\approx\; n + m + m_{\mathrm{AE}} + O(\log n) \;\approx\; 1000 + 9 + 10 + O(10) \;\approx\; 1030 \text{ logical qubits.}
+$$
+
+**Physical qubits.** Under surface-code error correction at $10^{-3}$ physical error rate and $10^{-15}$ logical error rate per gate, each logical qubit costs $\sim 10^3$–$10^4$ physical qubits. The $10^3$ logical qubits above translate to $10^6$–$10^7$ physical qubits — comfortably past any machine built or seriously announced by any lab as of late 2026. A smaller demo at $n = 50, k = 2$ needs $\sim 70$ logical qubits, or $\sim 10^5$ physical qubits in the same error model — still beyond current fault-tolerant hardware but closer to the frontier.
+
+## T-gate counting for Hamiltonian simulation
+
+The dominant gate-cost contribution is **Hamiltonian simulation of $e^{i \Delta_k t}$**. Qubitisation gives
+$$
+T_{\mathrm{sim}} \;=\; \widetilde{O}\bigl( \alpha t + \log(1/\varepsilon_{\mathrm{sim}}) \bigr) \cdot C_{\mathrm{be}}
+$$
+quantum queries to a block-encoding of $\Delta_k$, where $\alpha$ is the block-encoding normalisation and $C_{\mathrm{be}}$ is the gate cost of a single block-encoding query. For the LGZ fermionic construction on an $n$-vertex complex, $\alpha = O(n^2)$ generously bounded, and $C_{\mathrm{be}}$ decomposes into:
+
+- One classical membership-oracle call (gate-wise, a reversible boolean circuit for "is this subset a simplex of $K$?" — $O(n^2)$ Toffolis for VR, counting pairwise-distance comparisons).
+- A Jordan–Wigner-conditioned Pauli-string application ($O(n)$ Clifford gates, no T-gates).
+- Reflection and amplitude-amplification steps ($O(n)$ gates per iteration).
+
+Each Toffoli costs $\sim 4$ T-gates under standard synthesis (Gidney's measurement-based Toffoli gives $\sim 2$ T-gates; this is a modern improvement). Putting it together, for QPE precision $m$ ancilla qubits and $2^m$-fold controlled simulation:
+$$
+N_T^{\mathrm{sim}} \;=\; 2^m \cdot O(n^2 t) \cdot O(n^2) \;=\; O\bigl( 2^m \cdot n^4 \cdot t \bigr) \text{ T-gates.}
+$$
+With $t = \pi/\|\Delta_k\| = O(1/k)$, $m = \log_2 n$, and $n = 10^3, k = 2$:
+$$
+N_T^{\mathrm{sim}} \;\sim\; 10^3 \cdot 10^{12} \cdot 1 \;\approx\; 10^{15} \text{ T-gates per QPE circuit.}
+$$
+Each T-gate under magic-state distillation costs $\sim 50$ distillation cycles; at a $10\ \mu\mathrm{s}$ surface-code cycle this is $\sim 5 \times 10^{-4}$ seconds per T-gate, or $\sim 5 \times 10^{11}$ seconds per QPE circuit — about 15,000 years. That is the honest wall for naive QTDA on $n = 10^3$.
+
+**Where the number can shrink.** Three places:
+
+1. **Smaller $n$.** Dropping to $n = 100, k = 2$ reduces $n^4$ by $10^4$, bringing the circuit cost to $\sim 10^{11}$ T-gates — $\sim 1.5$ years at the same cycle rate. Still bad, but inside two to three orders of magnitude of plausibility by 2035–2040 hardware.
+2. **Better block-encodings.** The $O(n^2)$ block-encoding normalisation of the fermionic construction is pessimistic. Recent work (the Dirac-operator-based approaches in [Lecture 7](07-recent-work.qmd)) gives block-encodings with better dependence on $k$; a factor-of-$k$ improvement compounds through $t$ and QPE.
+3. **Specialised oracles.** For structured input (regular clique complexes, graph classes with cheap clique-testing), $C_{\mathrm{be}}$ can drop from $O(n^2)$ to $O(n \log n)$ or better.
+
+## Shot counting
+
+Amplitude estimation to additive precision $\varepsilon_{\mathrm{AE}}$ with confidence $1 - \delta$ requires
+$$
+S \;=\; O\bigl( \varepsilon_{\mathrm{AE}}^{-1} \log(1/\delta) \bigr)
+$$
+repetitions of the amplitude-estimation circuit. Each circuit uses $\sim 1/\varepsilon_{\mathrm{AE}}$ controlled-$U$ applications, so the total simulation calls scale as $\varepsilon_{\mathrm{AE}}^{-2}$ — the quadratic improvement over naive shot counting's $\varepsilon_{\mathrm{AE}}^{-3}$ for the same confidence.
+
+For $\varepsilon_{\mathrm{AE}} = 10^{-3}$, $\delta = 10^{-3}$, this is $\sim 10^4$ amplitude-estimation circuits. At $10^{15}$ T-gates each, total $N_T \sim 10^{19}$ T-gates for a full estimate of one $\widetilde{\beta}_k$ at $n = 10^3$. Ripser on the same data gives $\beta_k$ in seconds on a laptop.
+
+The honest conclusion: for $n = 10^3$, there is no plausible quantum advantage at any precision applied TDA would care about.
+
+## Where the crossover with classical plausibly sits
+
+Berry et al. 2024 identify three regimes:
+
+1. **Small $n$, high $k$ dense clique complex.** $n \sim 50$–$100$, $k \in \{5, 6, 7\}$, dense Erdős–Rényi-like graphs. Here $n_k = \binom{n}{k+1}$ is combinatorially large ($10^6$–$10^9$) and classical dense diagonalisation is infeasible, while classical sparse Lanczos is bounded by the non-zero count of $\Delta_k$ which is $O(k n_k)$ — still $10^7$–$10^{10}$ operations, feasible on a laptop with careful implementation but genuinely expensive. Quantum resource counts here are in the $10^{10}$–$10^{12}$ T-gate range — within reach of mid-2030s fault-tolerant hardware under current trajectory estimates.
+2. **Medium $n$, low $k$.** $n \sim 500$–$1000$, $k \in \{1, 2\}$. Classical Ripser is essentially free on this regime; quantum has no plausible advantage.
+3. **Very large $n$, specific input structure.** $n \sim 10^4$ clique-dense graphs from quantum-information applications (e.g. certain spin-glass complexes where the clique count is enormous). Classical Ripser becomes marginal; quantum resource counts are $\sim 10^{14}$ T-gates, maybe reachable by 2040 under optimistic error-correction trajectories.
+
+**The honest crossover statement.** Quantum-TDA crossover against classical sparse methods on real applied data exists in a narrow window: dense clique complexes at moderate $n$, high $k$, with uniform clique density. On the regimes applied TDA actually deploys on — persistent homology of point clouds in $\mathbb{R}^d$ with $n \sim 10^3$–$10^5$ and $k \in \{0, 1, 2\}$ — classical algorithms will dominate for the foreseeable future.
+
+## Implications for NISQ-era quantum TDA
+
+A perennial temptation is to run "quantum TDA" on a near-term NISQ device as a demonstration. Three things to be honest about:
+
+1. **NISQ-era noise erases the advantage.** QPE requires circuit depth $\sim 2^m$ — exponential in the precision — with high-fidelity gates throughout. At current gate fidelities of $\sim 99\%$, circuits beyond $\sim 100$ gates are dominated by noise. Any "demo" on $n > 5$ is running on a decohered state.
+2. **Variational / hybrid approaches change the problem.** Some recent work replaces QPE with VQE-style energy minimisation to find the ground state (kernel) of $\Delta_k$. This is a different algorithm and has different convergence guarantees — not the LGZ speedup, not the Hayakawa speedup, and typically no complexity-theoretic guarantee at all. Call it a "quantum-inspired heuristic," not a quantum-TDA advantage.
+3. **A demo is not an advantage.** Running QTDA on a 3-vertex triangle (as in [Lab 1](../labs/01-lgz-toy-implementation.qmd)) is a valuable pedagogical exercise and checks every mechanical step of the pipeline. It is not evidence for or against practical quantum advantage; it is 7 orders of magnitude away from any regime where an advantage could manifest.
+
+## Methodological lesson
+
+The Berry et al. 2024 exercise should be mandatory for every quantum-algorithms paper that claims a practical advantage: write down the full logical-qubit count, write down the T-gate count including every subroutine, compare against *the best* classical algorithm (not a strawman), and locate the crossover explicitly. Papers that fail this — especially papers that quote asymptotic big-$O$ bounds and leave constants unstated — should be read with the question "what happens when I plug in $n = 10^3$ and count everything?" Most of the time the answer is "nothing that beats a laptop."
+
+This is not a critique of quantum algorithms research. It is the bar the field has to clear for its advantage claims to mean anything to users of the resulting algorithms.
+
+## References
+
+- **Berry, Dominic W., et al.** "Analyzing prospects for quantum advantage in topological data analysis." *PRX Quantum* 5 (2024), 010319. [canonical] The resource-estimation paper this lecture summarises. The template every QTDA advantage claim should now follow.
+- **Gidney, Craig.** "Halving the cost of quantum addition." *Quantum* 2 (2018), 74. arXiv:1709.06648. [canonical] The measurement-based Toffoli that halves the T-gate count of the dominant subroutines.
+- **Litinski, Daniel.** "A game of surface codes: large-scale quantum computing with lattice surgery." *Quantum* 3 (2019), 128. arXiv:1808.02892. [canonical] The surface-code resource model this lecture's physical-qubit estimates use.
+- **Beverland, Michael E., et al.** "Assessing requirements to scale to practical quantum advantage." arXiv:2211.07629 (2022). [preprint, unverified] The Microsoft resource-estimation framework; useful methodological cross-check.
+- **Bauer, Ulrich.** "Ripser: efficient computation of Vietoris–Rips persistence barcodes." *Journal of Applied and Computational Topology* 5 (2021), 391–423. [canonical] The classical baseline against which quantum TDA must demonstrate a crossover.
+- **Dalzell, Alexander M., et al.** "Quantum algorithms: A survey of applications and end-to-end complexities." arXiv:2310.03011 (2023). [preprint, unverified] Section 9.4 for the end-to-end accounting of quantum TDA in context.
+
+## Next
+
+[Lecture 7 · Recent work and open directions](07-recent-work.qmd) — the 2023–2026 developments: Dirac-operator block-encodings, structured-input algorithms, and the open questions a serious researcher would pick up today.

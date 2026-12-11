@@ -1,32 +1,104 @@
 ---
-title: "7 · Recent work (2025–2026) and open directions"
-subtitle: "Where the research frontier currently sits"
+title: "7 · Recent work and open directions"
+subtitle: "2023–2026 developments and the research problems worth working on now"
+description: "A survey of the 2023–2026 quantum-TDA literature — Dirac-operator block-encodings, structured-input algorithms, categorical and metric foundations — followed by five open directions a serious researcher would pick up today."
 author: "AIRINA Labs"
 date: last-modified
 ---
 
-## Papers worth tracking
+## What you'll get from this lecture
 
-### Structured-input algorithms
+By the end of this page you'll be able to:
 
-**Lee & Nghiem** (2026), [*New aspects of quantum topological data analysis*](https://arxiv.org/abs/2506.01432), arXiv:2506.01432. Since general complexity results limit the speedup, the authors use a more structured input model and show extra topological information leads to better algorithms for Betti and persistent Betti numbers.
+- Place the 2023–2026 quantum-TDA papers into three technical directions — Dirac-operator block-encodings, structured-input complexity refinements, categorical / metric foundations — and name representative papers in each.
+- State five open research problems in quantum TDA that are tractable, well-posed and have not been closed as of late 2026.
+- Write a short reading list for someone starting a research project in quantum TDA now.
 
-### Categorical / metric foundations
+The honest framing: no paper in the 2023–2026 window overturns the resource-estimate bottom line of [Lecture 6](06-resource-estimates.qmd) or the complexity-theoretic frame of [Lecture 5](05-advantage-debate.qmd). Progress has been incremental and primarily algorithmic — better block-encodings, narrower problem formulations with sharper advantage claims, cleaner algebraic foundations. The regime of practical quantum advantage on real data remains out of reach.
 
-**Parzygnat** (2026), [*Quantum encodings that preserve persistent homology*](https://arxiv.org/abs/2605.28927), arXiv:2605.28927. A categorical, metric approach using Gromov–Hausdorff distance and the stability theorem. **Good fit for a mathematician.**
+## Three technical directions, 2023–2026
 
-### Practical / applied
+### 1. Dirac-operator and square-root block-encodings
 
-[*Practical Quantum TDA with Applications to High-Dimensional Feature Extraction and Time Series Analysis*](https://arxiv.org/abs/2607.27206), arXiv:2607.27206. Applications side + resource comparison against state-of-the-art classical software.
+The LGZ construction of [Lecture 3](03-lgz-2016.qmd) builds $\Delta_k = d_k^* d_k + d_{k+1} d_{k+1}^*$ as a sum-of-squares, which forces the block-encoding normalisation $\alpha$ to be large and makes Hamiltonian simulation expensive. An alternative is to construct a single Hermitian "square-root" operator $D$ — the **persistent Dirac operator** — such that $D^2$ equals the full Laplacian. Simulating $D$ costs roughly half what simulating $\Delta_k$ costs via the sum-of-squares route, and squaring is implicit in the QPE projection onto the kernel.
 
-### Dirac-operator approaches
+The 2022 preprint *Quantum Persistent Homology* ([arXiv:2202.12965](https://arxiv.org/abs/2202.12965)) is the entry into this direction. It constructs a Dirac operator on the simplicial chain complex that is linear in the boundary operator and whose square yields the persistent combinatorial Laplacian. This gives a cleaner algebraic path to the persistent Betti numbers than the Laplacian-first formulation of Hayakawa.
 
-[*Quantum Persistent Homology*](https://arxiv.org/abs/2202.12965), arXiv:2202.12965. Uses a persistent Dirac operator linear in the boundary operator; its square gives the persistent combinatorial Laplacian and hence the persistent Betti numbers. Opens a cleaner algebraic path than the Laplacian-first formulation.
+Several follow-up papers have extended this: block-encoding improvements for the persistent Dirac operator, applications to specific complex classes (Čech, witness complexes), and the first resource estimates that make explicit use of the Dirac framing. The quantitative gain over the LGZ construction is a factor of $k$ in the normalisation, compounding through the full pipeline to roughly an order of magnitude in gate count on the resource-estimation examples of [Lecture 6](06-resource-estimates.qmd).
 
-## Open directions
+### 2. Structured-input algorithms
 
-1. **Which structured input models give a provable advantage?** Lee & Nghiem started this; the question is open.
-2. **Is there a quantum algorithm for the Mapper graph, with a comparable complexity-theoretic analysis?** Essentially unanswered.
-3. **Hardware roadmap.** At what fault-tolerant qubit count does QTDA cross the GUDHI / Ripser line on real instances? Berry et al. 2024 starts the accounting; needs a replication.
+Given that general-input quantum TDA cannot outperform classical sparse Lanczos on broad distributions ([Lecture 5](05-advantage-debate.qmd), Schmidhuber–Lloyd 2022), several groups have asked: *which structured input models give a provable quantum advantage?*
 
-Return to the [course home](../index.qmd).
+The 2026 preprint *New aspects of quantum topological data analysis* ([arXiv:2506.01432](https://arxiv.org/abs/2506.01432)) is the cleanest statement of this direction. The authors consider inputs that come with *additional topological information* — a promised Betti-number upper bound, a known clique density, a bound on the spectral gap — and show the extra assumption enables algorithms with better complexity than the general-input case. Specifically, for inputs promised to have $\widetilde{\beta}_k = \Omega(1)$ and $\gamma = \Omega(1/\mathrm{poly}\log n)$, they recover a polylog-vs-polynomial separation.
+
+The interest here is methodological: the authors concede the Schmidhuber–Lloyd critique and move the frontier to a specific subclass where the critique does not apply. This is how a field matures — restricting claims to the regimes where they provably hold.
+
+### 3. Categorical and metric foundations
+
+A third direction treats quantum TDA not as an algorithm but as an *encoding* of the data's topology into a quantum state, and studies which such encodings behave well under perturbation. The 2026 preprint *Quantum encodings that preserve persistent homology* ([arXiv:2605.28927](https://arxiv.org/abs/2605.28927)) uses a categorical framework rooted in the Gromov–Hausdorff distance on metric spaces and the classical stability theorem of persistent homology to characterise quantum encodings that are "stable" — small perturbations of the input give small perturbations of the quantum-encoded state measured in a natural norm.
+
+This is a mathematically-oriented development, closer to mathematician-cap territory than to algorithm-design. Its practical importance is that it formalises what "noise-robust quantum TDA" might mean — a NISQ-era property that pure algorithmic analysis does not directly address. It is also a nice bridge to classical persistent-homology stability theory (Chazal–de Silva–Glisse–Oudot, *The Structure and Stability of Persistence Modules*, Springer 2016).
+
+### 4. Applications-side comparisons
+
+A fourth line is less technical and more empirical: carefully compare quantum-TDA algorithms against classical state-of-the-art on application-specific benchmarks. The 2026 preprint *Practical Quantum TDA with Applications to High-Dimensional Feature Extraction and Time Series Analysis* ([arXiv:2607.27206](https://arxiv.org/abs/2607.27206)) is in this mould: it benchmarks classically-simulable quantum-TDA pipelines against GUDHI and Ripser on specific datasets.
+
+The usual caveat applies: classical simulation of quantum-TDA is at best a sanity check, not a demonstration of quantum advantage. At the scale at which classical simulation is feasible, classical TDA is better than classical simulation of QTDA by construction. This kind of paper is useful mainly for debugging the quantum pipeline and for building the application-domain intuition that will eventually run on a fault-tolerant machine.
+
+## Five open directions worth working on
+
+If you are starting a quantum-TDA research project in late 2026, the following are tractable, well-posed, and open. They are ordered roughly from most-algorithmic to most-foundational.
+
+### 1. Block-encoding improvements for structured input families
+
+The resource estimates of [Lecture 6](06-resource-estimates.qmd) are bottlenecked by the block-encoding normalisation $\alpha = O(n^2)$ of the LGZ construction. On structured inputs — regular graphs, graphs with cheap clique-testing circuits, graphs with explicit algebraic structure (e.g. Cayley graphs) — this normalisation can plausibly be tightened by at least a factor of $n$. A careful analysis of block-encoding cost on specific graph classes would move the crossover analysis non-trivially.
+
+### 2. A persistent-Betti algorithm that avoids the normalisation trap
+
+Every quantum algorithm in this course estimates $\beta_k / n_k$. The small-Betti regime of [Lecture 5](05-advantage-debate.qmd) is a genuine conceptual problem: the quantities applied TDA cares about (small Betti numbers of large complexes) are precisely the regime where the quantum pipeline tells us least. Designing a quantum algorithm whose precision is in $\beta_k$ directly — not $\beta_k / n_k$ — without reconstituting a classical-polynomial-in-$n_k$ cost is open. The minor progress here (block-encoding improvements tighten the effective $n_k$ dependence) has not resolved the question.
+
+### 3. Mapper and persistence landscapes
+
+Quantum algorithms for persistence *diagrams* (the full $\{\beta_k^{i,j}\}$ as $(i,j)$ varies) are implied by batching Hayakawa, but no quantum algorithm for the *Mapper* graph of Singh–Mémoli–Carlsson (2007) is known with a complexity-theoretic analysis. Mapper is arguably the more useful construct in applied TDA; it is a cover-and-cluster operation that produces a graph summary rather than a Betti number. Formulating a quantum Mapper algorithm, stating its input model and precision guarantees, and proving a complexity bound is essentially unanswered as of late 2026.
+
+### 4. Quantum TDA for signed / weighted / oriented complexes
+
+Classical TDA increasingly moves beyond simple simplicial complexes to weighted and signed complexes (reflecting data provenance, directionality, or probabilistic membership). Weighted persistent homology is an active sub-field; a quantum version with provable guarantees has not been systematically developed.
+
+### 5. Hardware-aware circuit design for fault-tolerant QTDA
+
+The resource estimates of Berry et al. 2024 ([Lecture 6](06-resource-estimates.qmd)) use generic surface-code accounting. On specific hardware architectures (ion-trap, neutral-atom, superconducting with specific connectivity graphs) the circuit depth and ancilla count can be optimised further. A full "compile a QTDA circuit to a specific fault-tolerant architecture and report the resource count" exercise has not been done for most architectures. This is engineering, not research in the strict sense, but it is where the field's claims will be falsified or confirmed.
+
+## A short reading list for a new researcher
+
+If you are entering the field and have time to read six papers carefully:
+
+1. **Lloyd–Garnerone–Zanardi 2016** (arXiv:1408.3106) — the source paper.
+2. **Gyurik–Cade–Dunjko 2022** (arXiv:2005.02607) — the complexity-theoretic reframing.
+3. **Schmidhuber–Lloyd 2022** (arXiv:2209.14286) — the critical counterweight.
+4. **Hayakawa 2022** (arXiv:2111.00433) — the persistent-Betti extension.
+5. **Berry et al. 2024** (*PRX Quantum* 5, 010319) — the resource-estimate reality check.
+6. **Bauer 2021** (*J. Appl. Comput. Topol.* 5, 391–423) — the classical state-of-the-art you must beat.
+
+Read them in that order. The first four give you the algorithmic frame; Berry et al. 2024 gives you the resource reality; Bauer 2021 gives you the classical baseline.
+
+## Final honest verdict
+
+Quantum TDA is a well-posed algorithmic programme with a careful complexity-theoretic frame, a documented conditional advantage for specific input models, a documented *lack* of unconditional advantage on broad input distributions, and resource counts that place practical demonstration beyond fault-tolerant hardware we currently have. It is a reasonable research programme to pursue; it is not a reasonable programme to oversell.
+
+The right register for working in it now is: contribute incrementally to the algorithmic machinery (block-encodings, structured inputs), contribute honestly to the resource-estimation discipline, and keep the normalisation / clique-density / classical-baseline critiques in the forefront of every paper. A paper that advances the field in this register is modest in its claims and generous in its caveats. A paper that reports an "exponential speed-up" without mentioning any of the critiques of [Lecture 5](05-advantage-debate.qmd) is a paper the field has learned to discount.
+
+## References
+
+- **Ameneyro, Bernardo, Vasileios Maroulas, and George Siopsis.** "Quantum persistent homology." arXiv:2202.12965 (2022). [preprint, unverified] The Dirac-operator formulation of persistent homology; the entry point to direction 1.
+- **Lee, Changhee and Nhat Nghiem.** "New aspects of quantum topological data analysis." arXiv:2506.01432 (2026). [preprint, unverified] Structured-input complexity refinements; the entry point to direction 2.
+- **Parzygnat, Arthur J.** "Quantum encodings that preserve persistent homology." arXiv:2605.28927 (2026). [preprint, unverified] Categorical / metric foundations; direction 3.
+- **Berry, Dominic W., et al.** "Analyzing prospects for quantum advantage in topological data analysis." *PRX Quantum* 5 (2024), 010319. [canonical] The resource-estimation reality check.
+- **Bauer, Ulrich.** "Ripser: efficient computation of Vietoris–Rips persistence barcodes." *Journal of Applied and Computational Topology* 5 (2021), 391–423. [canonical] The classical baseline.
+- **Chazal, Frédéric, Vin de Silva, Marc Glisse, and Steve Oudot.** *The Structure and Stability of Persistence Modules.* Springer Briefs in Mathematics, 2016. [canonical] The classical stability theory the categorical-encoding line of work extends.
+- **Singh, Gurjeet, Facundo Mémoli, and Gunnar Carlsson.** "Topological methods for the analysis of high dimensional data sets and 3D object recognition." In *Eurographics Symposium on Point-Based Graphics*, 2007. [canonical] The Mapper algorithm — an open problem for quantum generalisation.
+
+## End
+
+Return to the [course home](../index.qmd), work through [Lab 1 — LGZ on a 3-vertex simplicial complex](../labs/01-lgz-toy-implementation.qmd), or revisit [Lecture 5 — The advantage debate](05-advantage-debate.qmd) with fresh eyes now that the resource counts and open problems are in view.

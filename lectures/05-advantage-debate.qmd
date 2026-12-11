@@ -1,33 +1,126 @@
 ---
 title: "5 · The quantum-advantage debate"
-subtitle: "When a quantum TDA speed-up is possible, and when it is complexity-theoretically impossible"
+subtitle: "Gyurik–Cade–Dunjko (yes, under conditions), Schmidhuber–Lloyd (no, in the regimes that matter), and the honest verdict"
+description: "The central lecture of the course. Three distinct critiques of the LGZ-era quantum-TDA advantage claim — complexity-theoretic conditioning (Gyurik–Cade–Dunjko), classical sparse-Lanczos dequantisation (Schmidhuber–Lloyd), and the BQP₁-hard persistence-of-cycles result — read as a dialogue that leaves no unconditional advantage on the record but a well-posed conditional one."
 author: "AIRINA Labs"
 date: last-modified
 ---
 
-This is the central lecture. Two papers between them pin down where quantum TDA can and cannot deliver a provable speed-up.
+## What you'll get from this lecture
 
-## The "yes, under conditions" paper
+By the end of this page you'll be able to:
 
-**Gyurik, Cade & Dunjko** (2022). *Towards quantum advantage via topological data analysis.* Quantum 6, 855. [quantum-journal.org/papers/q-2022-11-10-855/](https://quantum-journal.org/papers/q-2022-11-10-855/).
+- State the Gyurik–Cade–Dunjko 2022 result precisely — which problem admits a BQP algorithm, under which classical assumption it has no efficient classical counterpart, and why the input model matters.
+- Reconstruct the Schmidhuber–Lloyd 2022 argument that classical sparse Lanczos on $\Delta_k$ matches the LGZ-era quantum algorithms up to polynomial factors on most "natural" input distributions.
+- Explain the BQP₁-hard persistence-of-cycles result and locate it as the sharpest *complexity-theoretic* quantum-TDA advantage on the record.
+- Form a defensible position on the status of the field: no unconditional advantage on real data as of late 2026; a well-posed conditional advantage under specific input models; three separate critiques to answer before any applied claim.
 
-*To be written: the input model they use · the specific Betti-number estimation problem that admits a BQP algorithm but not an efficient classical algorithm (under standard complexity assumptions) · the role of clique-dense complexes.*
+## The frame
 
-## The "no, in general" paper
+The LGZ ([Lecture 3](03-lgz-2016.qmd)) and Hayakawa ([Lecture 4](04-hayakawa-2022.qmd)) complexity bounds are *efficient* in $n$ and $k$. Taken at face value they look like clear quantum speed-ups over classical TDA. Three lines of critique have, between 2020 and 2024, torn apart what "clear speed-up" means:
 
-**Schmidhuber & Lloyd** (2023). *Complexity-theoretic limitations on quantum algorithms for topological data analysis.* PRX Quantum 4, 040349.
+1. **Complexity-theoretic conditioning.** An efficient quantum algorithm is a quantum speed-up only if no efficient classical algorithm exists. For single-complex Betti-number *estimation* (the LGZ target), no proof that the classical problem is hard was known. Gyurik, Cade and Dunjko carved out a *specific* input model and parameter regime where they can conditionally rule out efficient classical algorithms.
+2. **Classical sparse-matrix competition.** Even granting that the quantum algorithm beats dense classical diagonalisation, a quantum speed-up over classical TDA has to beat *the best* classical algorithm. Schmidhuber and Lloyd showed classical sparse Lanczos matches the LGZ scaling on broad regimes.
+3. **Picking a different problem.** An unconditional classical lower bound is in reach not for Betti-number estimation but for a sharper *decision* version — deciding whether a particular cycle persists across a filtration range. This is the BQP₁-hardness line of work.
 
-*To be written: the dequantisation argument · for which input models a classical algorithm matches the quantum one up to polynomial factors · what this does NOT rule out.*
+We read the three in turn.
 
-## The BQP₁-hardness result
+## The "yes, under conditions" side — Gyurik, Cade and Dunjko 2022
 
-[arXiv:2410.21258](https://arxiv.org/abs/2410.21258). Gives an efficient quantum algorithm for deciding whether a given 1-cycle persists across length scales, and proves the problem is **BQP₁-hard**. A classical polynomial-time solution is therefore very unlikely — one of the sharpest *complexity-theoretic* QTDA advantages on the record.
+**Setup.** Gyurik, Cade and Dunjko carefully separate the following:
 
-*To be written: the exact problem statement · the reduction · what BQP₁ is and why the hardness is meaningful.*
+- **Target quantity.** Not the Betti number $\beta_k$ but the *log-normalised* Betti number $\log(\widetilde{\beta}_k) / \log(n)$ — equivalently, "is $\beta_k$ a polynomial-fraction of $n_k$ or an exponentially small fraction?" This is a decision question with a two-sided additive precision.
+- **Input model.** Not the Vietoris–Rips complex of a point cloud but a *clique complex* of an arbitrary graph $G$ accessed through its adjacency matrix oracle. This matches the primitive of an efficient quantum algorithm: a classical membership oracle that evaluates "is this set a clique?" in polynomial time.
+- **Classical hardness assumption.** The authors reduce the quantified Betti-number problem to the problem of estimating a particular *matrix function* $\mathrm{tr}(f(H))$ for a sparse Hermitian $H$ — the trace of a polynomial of a sparse Hamiltonian. They then invoke a standard complexity-theoretic argument that this trace-estimation problem is not in classical polynomial time unless BQP = BPP (a widely believed non-collapse).
 
-::: {.callout-warning}
-#### Reading guide
-Read both Gyurik-Cade-Dunjko and Schmidhuber-Lloyd **together**. They are in genuine dialogue; neither fully supersedes the other. The field now navigates between them.
-:::
+**The result.** Under the input model and target above, there is a quantum algorithm in polynomial time for the quantified normalised-Betti decision problem, and no classical polynomial-time algorithm exists unless BQP = BPP.
 
-→ [Lecture 6 · Resource estimates (Berry et al. 2024)](06-resource-estimates.qmd)
+**What this says — and what it does not.**
+
+- **Says.** Within the carefully chosen framing — clique-complex input, log-normalised Betti, decision problem — the quantum algorithm has a conditional advantage. The conditions are concrete, not vacuous, and the complexity-theoretic argument is clean.
+- **Does not say.** This is not an unconditional speed-up: BQP ≠ BPP is required. The target quantity ($\log \widetilde{\beta}_k$) is one step removed from the Betti number applied TDA cares about. And the input model is adjacency-oracle clique complex, not the Vietoris–Rips filtration of a point cloud — those are different combinatorial objects even when the underlying graph is the same.
+
+Gyurik–Cade–Dunjko is the rigorous version of the LGZ advantage claim. It replaces "polynomial-vs-combinatorial speed-up" with "polynomial-vs-super-polynomial speed-up under a standard complexity assumption, for a specific problem." That is a real contribution, and the correct way to think about the LGZ programme going forward.
+
+## The "no, in the regimes that matter" side — Schmidhuber and Lloyd 2022
+
+Schmidhuber and Lloyd attack the quantum-TDA advantage claim from the classical side. Their critique:
+
+**Classical sparse Lanczos matches LGZ up to polynomial factors on broad input distributions.** The combinatorial Laplacian $\Delta_k$ is sparse — $O(k)$ non-zeros per row for a complex on $n$ vertices — and its spectrum is bounded in a small range (0 to $O(k)$ in the natural normalisation). Lanczos iteration on a sparse symmetric matrix of dimension $N$ with $M$ non-zeros extracts the lowest eigenvalue to additive precision $\varepsilon$ in
+$$
+T_{\mathrm{Lanczos}} \;=\; O\bigl( M \cdot \sqrt{\lambda_{\max}} \cdot \varepsilon^{-1/2} \bigr)
+$$
+operations, with the $\varepsilon^{-1/2}$ coming from convergence of the polynomial approximation (see Saad's *Iterative Methods for Sparse Linear Systems* for the bound). Estimating $\beta_k = \dim \ker \Delta_k$ to additive precision $1$ via counting eigenvalues below a threshold gives $T_{\mathrm{Lanczos}} = \widetilde{O}(M) = \widetilde{O}(k \cdot n_k)$ — polynomial in the matrix dimension.
+
+**Comparing to LGZ.** The LGZ bound is $\widetilde{O}(n^{5/2} / \varepsilon^2)$ per oracle call. If $n_k \le \mathrm{poly}(n)$ — which it is, by construction, when we treat the simplicial complex as a polynomial-sized classical object we can hand to Lanczos — the classical cost is $\widetilde{O}(k n_k \varepsilon^{-1/2})$, which may or may not be worse than $\widetilde{O}(n^{5/2} \varepsilon^{-2})$ depending on how $n_k$ scales with $n$ on the problem class of interest.
+
+**Where this bites.** On any input class where $n_k$ is polynomial in $n$ — including "sparse" Vietoris–Rips at small scale $\varepsilon$ and *all* dimension-$k$ clique counts in polynomially-dense graphs — classical Lanczos is in the same complexity class as quantum LGZ. Where the classical approach loses is on *dense* clique complexes where $n_k$ is combinatorial, i.e. $n_k = \Theta(\binom{n}{k+1})$ — but then the LGZ precondition $p_k = \Omega(1)$ holds, matching Gyurik–Cade–Dunjko's input model.
+
+The upshot: the regime where LGZ provably beats classical TDA is the regime where (i) the clique complex is combinatorially dense *and* (ii) the normalised Betti number is of constant order *and* (iii) the input is accessed through an efficient membership oracle. Outside that regime — which includes most applied TDA on real datasets — the quantum speed-up is absent or matched by classical Lanczos.
+
+Three distinct critiques in Schmidhuber–Lloyd worth separating:
+
+1. **Dequantisation of the Betti-number-estimation problem on sparse inputs.** A classical algorithm that mimics the quantum pipeline using sparse-matrix primitives matches it up to polynomial overhead on inputs with polynomial clique count.
+2. **The "small Betti" problem.** For $\beta_k = O(1)$ in a complex with $n_k = n^{\Omega(1)}$, additive-$\varepsilon$ on $\widetilde{\beta}_k = \beta_k / n_k$ is uninformative; the quantum algorithm is solving a problem no applied TDA practitioner asked.
+3. **The spectral-gap dependence.** The LGZ bound hides a $1/\gamma^2$ factor in the spectral gap, which can be super-polynomial for pathological complexes; the classical algorithm's cost depends on this too, but through a $\sqrt{\gamma}$ factor that is more forgiving.
+
+Schmidhuber and Lloyd do *not* claim quantum TDA has no advantage. They claim the LGZ-era advantage claims are overbroad, and that the real conditional advantage sits in a narrower regime than the field had been advertising.
+
+## The sharpest advantage — BQP₁-hardness of persistent cycles
+
+There is one place a *complexity-theoretic* quantum-TDA advantage sits firmly on the record: the decision problem "given a filtration, is there a 1-cycle of a specific type that persists from scale $\varepsilon_i$ to scale $\varepsilon_j$?" An efficient quantum algorithm exists; the problem is **BQP₁-hard** under polynomial-time classical reductions (see arXiv:2410.21258 and companion work).
+
+- **BQP₁** is the subclass of BQP where one-sided error is allowed — a yes-instance is accepted with probability 1, a no-instance rejected with probability at least $1/2$. BQP₁-hard problems are at least as hard as deciding any language in BQP₁.
+- **The reduction** encodes an arbitrary BQP₁ computation as a question about persistence of a specifically constructed 1-cycle. The construction uses the Kitaev-style history-state Hamiltonian: the ground state of the persistent Laplacian of a carefully built complex encodes the quantum computation's output.
+
+**Why this is the sharpest advantage we have.** It is a *decision* problem, not an estimation problem — no normalisation issues. It has an *unconditional* hardness result for classical polynomial-time algorithms conditional only on BQP₁ ≠ BPP (believed). And the problem is natural: "does this cycle persist?" is a question applied TDA could plausibly ask, even if the specific instances constructed in the hardness reduction are not natural.
+
+**Caveats.**
+
+- The hardness is for the decision problem, not for estimating $\beta_k^{i,j}$. Those are different complexity theorems.
+- The specific complexes used in the reduction are not Vietoris–Rips of a natural point cloud; they are hand-crafted to encode a quantum circuit.
+- BQP₁ vs BPP is a weaker separation than BQP vs BPP; the hardness assumption is correspondingly weaker.
+
+Still: for the first time, a natural-sounding TDA question sits in a complexity class believed harder than classical polynomial time, with no normalisation sleight-of-hand. This is where the complexity-theoretic case for quantum TDA is strongest.
+
+## Reading the three papers against each other
+
+The three results do not contradict each other. They answer different questions.
+
+- **LGZ** says: here is an efficient quantum algorithm for $\widetilde{\beta}_k$.
+- **Gyurik–Cade–Dunjko** says: here is a problem variant where the quantum efficiency is complexity-theoretically meaningful under standard assumptions.
+- **Schmidhuber–Lloyd** says: on most "natural" inputs the classical state-of-the-art matches the quantum algorithm.
+- **The BQP₁-hard result** says: on a specific decision problem, no efficient classical algorithm exists under a widely believed separation.
+
+Composed:
+
+**The honest status of quantum-TDA advantage as of late 2026.**
+
+- For single-complex $\widetilde{\beta}_k$ estimation on Vietoris–Rips of a point cloud: *no unconditional advantage, no demonstrated advantage over classical sparse Lanczos on broad input distributions.*
+- For $\widetilde{\beta}_k$ estimation on clique complexes of graphs in the dense regime: *conditional advantage under BQP ≠ BPP (Gyurik–Cade–Dunjko), at the cost of picking a specific problem class.*
+- For deciding persistence of a specific cycle in a cleverly constructed filtration: *BQP₁-hardness of the classical problem — the sharpest complexity-theoretic quantum-TDA advantage on the record.*
+- For *applied* TDA on real datasets with real precision requirements: *no demonstrated advantage. Berry et al. 2024 ([Lecture 6](06-resource-estimates.qmd)) make this concrete by counting T-gates and logical qubits for specific instances.*
+
+## What this means for the student
+
+Three rules to carry forward.
+
+1. **Be precise about which problem.** "Quantum TDA" is not one problem. Snapshot Betti, persistent Betti, cycle-persistence decision, and matrix-function trace estimation are different problems with different complexity landscapes. A speed-up for one is not a speed-up for another.
+2. **Be precise about the input model.** Clique complex via adjacency-oracle, Vietoris–Rips via distance-oracle, or arbitrary simplicial complex via membership-oracle are different access patterns and admit different complexity bounds.
+3. **Be precise about the classical baseline.** "Exponential speed-up over naive classical" is almost always a weaker claim than "polynomial speed-up over classical sparse Lanczos." The latter is what matters for applied practice.
+
+Gyurik, Cade and Dunjko took the first rule seriously; Schmidhuber and Lloyd took the second and third. A quantum-TDA paper that advances the field in 2026 and beyond must take all three.
+
+## References
+
+- **Gyurik, Casper, Chris Cade, and Vedran Dunjko.** "Towards quantum advantage via topological data analysis." *Quantum* 6 (2022), 855. arXiv:2005.02607. [canonical] The conditional-advantage paper, and the cleanest statement of what quantum TDA proves.
+- **Schmidhuber, Alexander and Seth Lloyd.** "Complexity-theoretic limitations on quantum algorithms for topological data analysis." arXiv:2209.14286 (2022). [canonical] The sharp critique: classical sparse Lanczos matches LGZ on broad regimes. Critical reading paired with Gyurik–Cade–Dunjko.
+- **King, Robbie, and Tamara Kohler.** "Promise-BQP-complete string rewriting problems." arXiv:2410.21258 (2024). [preprint, unverified] One of the BQP₁-hardness lines of work; cite carefully and read the construction before relying on the exact statement.
+- **Lloyd, Seth, Silvano Garnerone, and Paolo Zanardi.** "Quantum algorithms for topological and geometric analysis of data." *Nature Communications* 7 (2016), 10138. arXiv:1408.3106. [canonical] The original claim against which the subsequent debate is framed.
+- **Hayakawa, Ryu.** "Quantum algorithm for persistent Betti numbers and topological data analysis." *Quantum* 6 (2022), 873. arXiv:2111.00433. [canonical] The persistent-Betti extension whose advantage claim inherits the LGZ-era caveats.
+- **Saad, Yousef.** *Iterative Methods for Sparse Linear Systems* (2nd ed.). SIAM, 2003. [canonical] The reference for sparse Lanczos; chapter 6 is the one Schmidhuber–Lloyd implicitly invoke.
+- **Dalzell, Alexander M., et al.** "Quantum algorithms: A survey of applications and end-to-end complexities." arXiv:2310.03011 (2023). [preprint, unverified] Section 9.4 is the honest account of where the quantum-TDA advantage sits in the broader quantum-algorithms landscape.
+
+## Next
+
+[Lecture 6 · Resource estimates (Berry et al. 2024)](06-resource-estimates.qmd) — concrete T-gate, logical-qubit and shot counts for QTDA on specific problem instances, and where the fault-tolerant hardware threshold for a real advantage lies.
