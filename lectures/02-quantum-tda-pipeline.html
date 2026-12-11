@@ -7,7 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="AIRINA Labs">
-<meta name="dcterms.date" content="2026-12-10">
+<meta name="dcterms.date" content="2026-12-11">
+<meta name="description" content="The three-stage quantum pipeline that implements the Hodge identity \beta_k = \dim \ker \Delta_k on a quantum register — state preparation of the uniform mixture over k-simplices, Hamiltonian simulation of e^{i \Delta_k t}, and QPE readout — with an honest account of what each stage contributes and what it costs.">
 
 <title>2 · The quantum-TDA pipeline – Quantum TDA — AIRINA Labs</title>
 <style>
@@ -87,9 +88,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c36e5510a9883e0173856dce3fa20177.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8257bcfefb53ce571a305e9cff3adb0f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c36e5510a9883e0173856dce3fa20177.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-cf4ee3f2a56ed626dcda9eaeb9372f4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-db57d11e7a795af70f882a508b90b36a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-cf4ee3f2a56ed626dcda9eaeb9372f4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -371,7 +372,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../lectures/03-lgz-2016.html">
- <span class="dropdown-text">3 · Lloyd, Garnerone &amp; Zanardi (2016)</span></a>
+ <span class="dropdown-text">3 · Lloyd, Garnerone and Zanardi (2016)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../lectures/04-hayakawa-2022.html">
@@ -383,11 +384,11 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../lectures/06-resource-estimates.html">
- <span class="dropdown-text">6 · Berry et al.&nbsp;(2024) — resource estimates</span></a>
+ <span class="dropdown-text">6 · Resource estimates</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../lectures/07-recent-work.html">
- <span class="dropdown-text">7 · Recent work (2025–2026) and open directions</span></a>
+ <span class="dropdown-text">7 · Recent work and open directions</span></a>
   </li>  
     </ul>
   </li>
@@ -486,7 +487,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/03-lgz-2016.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 · Lloyd, Garnerone &amp; Zanardi (2016)</span></a>
+ <span class="menu-text">3 · Lloyd, Garnerone and Zanardi (2016)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,13 +505,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/06-resource-estimates.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">6 · Berry et al.&nbsp;(2024) — resource estimates</span></a>
+ <span class="menu-text">6 · Resource estimates</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/07-recent-work.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">7 · Recent work (2025–2026) and open directions</span></a>
+ <span class="menu-text">7 · Recent work and open directions</span></a>
   </div>
 </li>
       </ul>
@@ -552,8 +553,24 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-youll-get-from-this-lecture" id="toc-what-youll-get-from-this-lecture" class="nav-link active" data-scroll-target="#what-youll-get-from-this-lecture">What you’ll get from this lecture</a></li>
+  <li><a href="#the-hilbert-space" id="toc-the-hilbert-space" class="nav-link" data-scroll-target="#the-hilbert-space">The Hilbert space</a></li>
+  <li><a href="#the-laplacian-as-a-hermitian-operator" id="toc-the-laplacian-as-a-hermitian-operator" class="nav-link" data-scroll-target="#the-laplacian-as-a-hermitian-operator">The Laplacian as a Hermitian operator</a></li>
+  <li><a href="#stage-1-simplex-register-state-preparation" id="toc-stage-1-simplex-register-state-preparation" class="nav-link" data-scroll-target="#stage-1-simplex-register-state-preparation">Stage 1 — Simplex-register state preparation</a></li>
+  <li><a href="#stage-2-hamiltonian-simulation-of-ei-widetildedelta_k-t" id="toc-stage-2-hamiltonian-simulation-of-ei-widetildedelta_k-t" class="nav-link" data-scroll-target="#stage-2-hamiltonian-simulation-of-ei-widetildedelta_k-t">Stage 2 — Hamiltonian simulation of <span class="math inline">e^{i \widetilde{\Delta}_k t}</span></a></li>
+  <li><a href="#stage-3-quantum-phase-estimation" id="toc-stage-3-quantum-phase-estimation" class="nav-link" data-scroll-target="#stage-3-quantum-phase-estimation">Stage 3 — Quantum phase estimation</a></li>
+  <li><a href="#what-the-pipeline-estimates-and-what-it-does-not" id="toc-what-the-pipeline-estimates-and-what-it-does-not" class="nav-link" data-scroll-target="#what-the-pipeline-estimates-and-what-it-does-not">What the pipeline estimates — and what it does not</a></li>
+  <li><a href="#pseudocode-of-the-end-to-end-pipeline" id="toc-pseudocode-of-the-end-to-end-pipeline" class="nav-link" data-scroll-target="#pseudocode-of-the-end-to-end-pipeline">Pseudocode of the end-to-end pipeline</a></li>
+  <li><a href="#four-places-the-pipeline-can-quietly-fail" id="toc-four-places-the-pipeline-can-quietly-fail" class="nav-link" data-scroll-target="#four-places-the-pipeline-can-quietly-fail">Four places the pipeline can quietly fail</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/AIRINA-Labs/quantum-tda/edit/main/lectures/02-quantum-tda-pipeline.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/quantum-tda/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -562,9 +579,14 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-classical-tda-recap.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/02-quantum-tda-pipeline.html">2 · The quantum-TDA pipeline</a></li></ol></nav>
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">2 · The quantum-TDA pipeline</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
-<p class="subtitle lead">From a dataset to a quantum circuit that spits out a Betti-number estimate</p>
+<p class="subtitle lead">Simplex register, Hamiltonian simulation of <span class="math inline">\Delta_k</span>, and the phase-estimation readout</p>
 </div>
 
+<div>
+  <div class="description">
+    The three-stage quantum pipeline that implements the Hodge identity <span class="math inline">\beta_k = \dim \ker \Delta_k</span> on a quantum register — state preparation of the uniform mixture over <span class="math inline">k</span>-simplices, Hamiltonian simulation of <span class="math inline">e^{i \Delta_k t}</span>, and QPE readout — with an honest account of what each stage contributes and what it costs.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -579,7 +601,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 10, 2026</p>
+      <p class="date">December 11, 2026</p>
     </div>
   </div>
   
@@ -591,31 +613,143 @@ window.Quarto = {
 </header>
 
 
-<p>Following Dunjko’s (Leiden University) exposition. The quantum-TDA pipeline mirrors the classical one, with three quantum substitutions:</p>
+<section id="what-youll-get-from-this-lecture" class="level2">
+<h2 class="anchored" data-anchor-id="what-youll-get-from-this-lecture">What you’ll get from this lecture</h2>
+<p>By the end of this page you’ll be able to:</p>
+<ul>
+<li>Write down the simplex-indexed Hilbert space <span class="math inline">\mathcal{H}_K</span> and the operator identity <span class="math inline">\Delta_k = d_k^* d_k + d_{k+1} d_{k+1}^*</span> as a sparse Hermitian operator on it.</li>
+<li>Describe the three stages of the quantum-TDA pipeline — simplex-register state preparation, Hamiltonian simulation of <span class="math inline">e^{i \Delta_k t}</span>, phase estimation — and name the resource cost of each.</li>
+<li>Explain precisely why the pipeline estimates the <em>normalised</em> Betti number <span class="math inline">\beta_k / n_k</span>, not <span class="math inline">\beta_k</span> itself.</li>
+<li>Name the four points where the pipeline can quietly fail or inflate a claim: fat-tailed spectrum, non-trivial state preparation, Trotter error, and amplitude-estimation shot cost.</li>
+</ul>
+</section>
+<section id="the-hilbert-space" class="level2">
+<h2 class="anchored" data-anchor-id="the-hilbert-space">The Hilbert space</h2>
+<p>Fix a simplicial complex <span class="math inline">K</span> on <span class="math inline">n</span> vertices, a dimension <span class="math inline">k</span>, and let <span class="math inline">n_k = |K_k|</span>. Classical TDA stores <span class="math inline">C_k(K; \mathbb{R}) \cong \mathbb{R}^{n_k}</span> as a dense or sparse vector of length <span class="math inline">n_k</span>. Quantum TDA indexes basis states by <em>all</em> candidate <span class="math inline">(k+1)</span>-subsets of the vertex set: <span class="math display">
+\mathcal{H} \;=\; \bigotimes_{v=1}^{n} \mathbb{C}^2, \qquad \dim \mathcal{H} = 2^n.
+</span> A simplex <span class="math inline">\sigma \subseteq V</span> is encoded as a computational basis state <span class="math inline">|\sigma\rangle = |x_1 x_2 \cdots x_n\rangle</span> with <span class="math inline">x_v = 1</span> iff <span class="math inline">v \in \sigma</span>. The <span class="math inline">k</span>-simplex subspace <span class="math display">
+\mathcal{H}_k \;=\; \mathrm{span}\bigl\{ |\sigma\rangle : |\sigma| = k+1 \bigr\}
+</span> has dimension <span class="math inline">\binom{n}{k+1}</span>. The classically relevant subspace is the further restriction <span class="math display">
+\mathcal{H}_{K,k} \;=\; \mathrm{span}\bigl\{ |\sigma\rangle : \sigma \in K_k \bigr\}, \qquad \dim \mathcal{H}_{K,k} = n_k.
+</span> The gap between <span class="math inline">\binom{n}{k+1}</span> and <span class="math inline">n_k</span> is the whole game. For a dense Vietoris–Rips complex at the relevant scale, <span class="math inline">n_k</span> is <em>close</em> to <span class="math inline">\binom{n}{k+1}</span>, so the full <span class="math inline">2^n</span>-dimensional ambient space is merely a wasteful enclosing frame. For a <em>sparse</em> complex, <span class="math inline">n_k \ll \binom{n}{k+1}</span>, and we need a membership oracle <span class="math inline">O_K : |\sigma\rangle |0\rangle \mapsto |\sigma\rangle |[\sigma \in K]\rangle</span> to tell us whether a given <span class="math inline">|\sigma\rangle</span> is actually a simplex of <span class="math inline">K</span>.</p>
+<p>The <strong>qubit count</strong> of the simplex register is <span class="math inline">n</span>, not <span class="math inline">\log_2 n_k</span>. The economy of <span class="math inline">\log_2 \binom{n}{k+1}</span> qubits one sometimes sees in advertised resource estimates assumes a different encoding — a direct indexing of simplices by their position in some ordering — which generally makes the boundary operator harder to implement. Throughout this course we will use the <span class="math inline">n</span>-qubit <em>indicator-string</em> encoding of Lloyd, Garnerone and Zanardi, which is the encoding the Lab 1 implementation uses.</p>
+</section>
+<section id="the-laplacian-as-a-hermitian-operator" class="level2">
+<h2 class="anchored" data-anchor-id="the-laplacian-as-a-hermitian-operator">The Laplacian as a Hermitian operator</h2>
+<p>The classical combinatorial Laplacian <span class="math display">
+\Delta_k \;=\; d_k^* d_k \;+\; d_{k+1} d_{k+1}^*
+</span> restricted to <span class="math inline">\mathcal{H}_{K,k}</span> is a sparse symmetric <span class="math inline">n_k \times n_k</span> matrix with at most <span class="math inline">O(k \cdot n)</span> non-zeros per row (each row has one entry per face of a <span class="math inline">k</span>-simplex or per coface of degree <span class="math inline">k+1</span>). In the quantum pipeline we extend <span class="math inline">\Delta_k</span> to a Hermitian operator on all of <span class="math inline">\mathcal{H}_k</span> by setting it to zero on non-simplex basis states, or more carefully by a <em>projection-conjugated</em> operator <span class="math display">
+\widetilde{\Delta}_k \;=\; P_K \, \Delta_k \, P_K, \qquad P_K = \sum_{\sigma \in K_k} |\sigma\rangle\langle \sigma|.
+</span> Lloyd–Garnerone–Zanardi’s clever construction (detailed in <a href="../lectures/03-lgz-2016.html">Lecture 3</a>) is to realise <span class="math inline">d_k</span> as a particular combination of <em>fermionic creation/annihilation operators</em> that act naturally on the <span class="math inline">n</span>-qubit indicator encoding, and to use the projector <span class="math inline">P_K</span> built from the membership oracle. The upshot is that <span class="math inline">\widetilde{\Delta}_k</span> is a <span class="math inline">(d, \alpha)</span>-sparse Hermitian operator with <span class="math inline">d = O(k)</span> non-zeros per row and <span class="math inline">\|\widetilde{\Delta}_k\|_{\max} \le k+2</span>, so standard sparse-Hamiltonian-simulation primitives apply.</p>
+<p>The crucial identity, from the discrete Hodge theorem of <a href="../lectures/01-classical-tda-recap.html">Lecture 1</a>: <span class="math display">
+\mathrm{rank}\bigl(P_{\ker \widetilde{\Delta}_k}\bigr) \;=\; \beta_k(K).
+</span> The quantum algorithm’s job is to estimate this rank, and in particular its normalised version <span class="math inline">\beta_k / n_k</span>, without ever instantiating the <span class="math inline">n_k \times n_k</span> matrix.</p>
+</section>
+<section id="stage-1-simplex-register-state-preparation" class="level2">
+<h2 class="anchored" data-anchor-id="stage-1-simplex-register-state-preparation">Stage 1 — Simplex-register state preparation</h2>
+<p>We want the quantum state <span class="math display">
+\rho_K \;=\; \frac{1}{n_k} \sum_{\sigma \in K_k} |\sigma\rangle \langle \sigma|
+\;=\; \frac{1}{n_k} P_K,
+</span> i.e.&nbsp;the maximally mixed state on <span class="math inline">\mathcal{H}_{K,k}</span>. Why this state? Because for any Hermitian <span class="math inline">\widetilde{\Delta}_k</span> with kernel projector <span class="math inline">\Pi_0</span>, <span class="math display">
+\mathrm{tr}(\Pi_0 \rho_K) \;=\; \frac{1}{n_k} \mathrm{tr}(\Pi_0 P_K) \;=\; \frac{\beta_k}{n_k}.
+</span> Phase estimation (<a href="#stage-3-quantum-phase-estimation">Stage 3</a>) reads off exactly this trace.</p>
+<p>How to prepare <span class="math inline">\rho_K</span>. LGZ propose a Grover-like procedure: prepare the uniform superposition over all <span class="math inline">\binom{n}{k+1}</span> subsets of size <span class="math inline">k+1</span>, <span class="math display">
+|\psi_0\rangle \;=\; \binom{n}{k+1}^{-1/2} \sum_{|\sigma| = k+1} |\sigma\rangle,
+</span> then post-select on membership using the oracle <span class="math inline">O_K</span>. If we write <span class="math inline">p_K = n_k / \binom{n}{k+1}</span> (the <em>clique density</em> in dimension <span class="math inline">k</span>), straightforward amplitude amplification prepares a purification of <span class="math inline">\rho_K</span> in <span class="math display">
+O\bigl(1/\sqrt{p_K}\bigr)
+</span> calls to <span class="math inline">O_K</span>. For dense clique complexes, <span class="math inline">p_K = \Theta(1)</span> and this is cheap; for <em>sparse</em> complexes, <span class="math inline">p_K</span> can be exponentially small and this step alone kills any apparent advantage. This is the first point at which “clique density” enters as a precondition for the quantum algorithm to be competitive.</p>
+</section>
+<section id="stage-2-hamiltonian-simulation-of-ei-widetildedelta_k-t" class="level2">
+<h2 class="anchored" data-anchor-id="stage-2-hamiltonian-simulation-of-ei-widetildedelta_k-t">Stage 2 — Hamiltonian simulation of <span class="math inline">e^{i \widetilde{\Delta}_k t}</span></h2>
+<p>The Hodge identity is about the spectrum of <span class="math inline">\widetilde{\Delta}_k</span>. Quantum phase estimation needs to apply controlled-<span class="math inline">e^{i \widetilde{\Delta}_k t}</span> many times to the system register. We therefore need a quantum circuit that implements <span class="math inline">e^{i \widetilde{\Delta}_k t}</span> to precision <span class="math inline">\varepsilon</span> in the operator norm.</p>
+<p>Because <span class="math inline">\widetilde{\Delta}_k</span> is <span class="math inline">O(k)</span>-sparse and has bounded max entry, any modern sparse-Hamiltonian-simulation primitive applies:</p>
+<ul>
+<li><strong>Product-formula / Trotter methods.</strong> <span class="math inline">\widetilde{\Delta}_k</span> is a sum of simple terms; a <span class="math inline">p</span>-th-order product formula approximates <span class="math inline">e^{i \widetilde{\Delta}_k t}</span> to precision <span class="math inline">\varepsilon</span> in <span class="math inline">\widetilde{O}(t \cdot \mathrm{poly}(\log 1/\varepsilon))</span> gate count (Childs et al., <em>PNAS</em> 2018; Berry et al., <em>arXiv:1912.08854</em>).</li>
+<li><strong>Linear combination of unitaries and qubitisation.</strong> The LCU framework of Berry, Childs, Kothari and others gives essentially optimal sparse-Hamiltonian simulation in <span class="math inline">\widetilde{O}(t \|\widetilde{\Delta}_k\|_1 + \log 1/\varepsilon)</span> queries to a block-encoding of <span class="math inline">\widetilde{\Delta}_k</span> (Low &amp; Chuang, <em>Quantum</em> 2019 for qubitisation).</li>
+<li><strong>Block-encodings via the boundary operator.</strong> More recent work (the Dirac-operator-based approaches surveyed in <a href="../lectures/07-recent-work.html">Lecture 7</a>) builds a single block-encoding of a “square root” operator whose square is <span class="math inline">\widetilde{\Delta}_k</span>, avoiding the sum-of-squares structure.</li>
+</ul>
+<p>The <em>specific</em> choice of Hamiltonian-simulation primitive is where recent algorithmic progress has concentrated. Resource estimates (<a href="../lectures/06-resource-estimates.html">Lecture 6</a>) pin down which primitive is practically best given the current fault-tolerant cost model.</p>
+<p>In <a href="../labs/01-lgz-toy-implementation.html">Lab 1</a> we sidestep all of this by computing <span class="math inline">e^{i \widetilde{\Delta}_1 t}</span> <em>classically</em> with <code>scipy.linalg.expm</code> and calling it a <code>UnitaryGate</code>. That is a legitimate way to verify the rest of the pipeline on a toy instance, but it is not sparse Hamiltonian simulation — on a real instance that path scales as <span class="math inline">O(n_k^3)</span> and defeats the purpose.</p>
+</section>
+<section id="stage-3-quantum-phase-estimation" class="level2">
+<h2 class="anchored" data-anchor-id="stage-3-quantum-phase-estimation">Stage 3 — Quantum phase estimation</h2>
+<p>Quantum phase estimation (Kitaev 1995; Nielsen &amp; Chuang §5.2) implements the following transformation to precision <span class="math inline">\delta</span> with <span class="math inline">m \approx \log_2(1/\delta)</span> ancilla qubits and <span class="math inline">O(1/\delta)</span> calls to controlled-<span class="math inline">U</span> for <span class="math inline">U = e^{i \widetilde{\Delta}_k t}</span>: <span class="math display">
+|\psi_j\rangle |0\rangle^{\otimes m} \;\longmapsto\; |\psi_j\rangle |\widetilde{\phi_j}\rangle, \qquad \widetilde{\phi_j} \approx \phi_j = \frac{\lambda_j t}{2\pi}.
+</span> Here <span class="math inline">|\psi_j\rangle</span> is an eigenvector of <span class="math inline">\widetilde{\Delta}_k</span> with eigenvalue <span class="math inline">\lambda_j</span>. With <span class="math inline">t</span> chosen so that every eigenphase sits strictly in <span class="math inline">[0, 1)</span>, the ancilla register ends up holding the binary expansion of <span class="math inline">\phi_j</span>. Measuring the ancilla in the computational basis returns <span class="math inline">\phi_j</span>; applying QPE to the mixed state <span class="math inline">\rho_K</span> prepared in Stage 1 returns <span class="math inline">\phi_j</span> with probability <span class="math display">
+\Pr(\text{read phase } \phi_j) \;=\; \mathrm{tr}(\Pi_j \rho_K) \;=\; \frac{m_j}{n_k},
+</span> where <span class="math inline">m_j</span> is the multiplicity of <span class="math inline">\lambda_j</span>. In particular, <span class="math display">
+\Pr(\text{read phase } 0) \;=\; \frac{\beta_k}{n_k} \;=\; \widetilde{\beta}_k,
+</span> the <strong>normalised Betti number</strong>. Repeating QPE <span class="math inline">S</span> times and counting the fraction of outcomes that round to zero estimates <span class="math inline">\widetilde{\beta}_k</span> to additive precision <span class="math inline">O(1/\sqrt{S})</span>. Replacing the counting step by <strong>quantum amplitude estimation</strong> (Brassard–Høyer–Mosca–Tapp 2002) improves the shot count from <span class="math inline">O(1/\varepsilon^2)</span> to <span class="math inline">O(1/\varepsilon)</span> — a quadratic Heisenberg-limited improvement that becomes the main lever in Hayakawa’s algorithm (<a href="../lectures/04-hayakawa-2022.html">Lecture 4</a>).</p>
+</section>
+<section id="what-the-pipeline-estimates-and-what-it-does-not" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-pipeline-estimates-and-what-it-does-not">What the pipeline estimates — and what it does not</h2>
+<p>Reading the pipeline end to end, the quantum algorithm outputs an estimate of <span class="math display">
+\widetilde{\beta}_k \;=\; \frac{\beta_k(K)}{n_k}
+</span> to additive precision <span class="math inline">\varepsilon</span> with probability at least <span class="math inline">1 - \delta</span>. There are three honest readings of this.</p>
 <ol type="1">
-<li><strong>Simplicial complex → Hilbert space.</strong> Simplices of <span class="math inline">K</span> become basis states <span class="math inline">|\sigma\rangle</span> of a Hilbert space <span class="math inline">\mathcal{H}_K</span>. Chain groups become subspaces.</li>
-<li><strong>Boundary operator → Hermitian operator.</strong> <span class="math inline">\partial_k</span> becomes a sparse Hermitian operator we can simulate.</li>
-<li><strong>Betti numbers → eigenvalue estimation.</strong> <span class="math inline">\beta_k = \dim \ker \Delta_k</span> where <span class="math inline">\Delta_k = \partial_k^\dagger \partial_k + \partial_{k+1} \partial_{k+1}^\dagger</span> is the combinatorial Laplacian. Quantum phase estimation reads off the dimension of the kernel.</li>
+<li><strong>If <span class="math inline">\widetilde{\beta}_k</span> is <span class="math inline">\Theta(1)</span></strong> — i.e.&nbsp;a constant fraction of all <span class="math inline">k</span>-simplices live in cycles — then additive-<span class="math inline">\varepsilon</span> accuracy on <span class="math inline">\widetilde{\beta}_k</span> is also multiplicative-<span class="math inline">O(\varepsilon)</span> accuracy on <span class="math inline">\beta_k</span>. This is the regime the Gyurik–Cade–Dunjko 2022 advantage claim lives in (<a href="../lectures/05-advantage-debate.html">Lecture 5</a>).</li>
+<li><strong>If <span class="math inline">\widetilde{\beta}_k</span> is <span class="math inline">o(1)</span></strong> — a small Betti number in a combinatorial complex — then <span class="math inline">\widetilde{\beta}_k \approx 0</span>, and estimating it to additive precision <span class="math inline">\varepsilon</span> gives us <em>no information about <span class="math inline">\beta_k</span></em> beyond <span class="math inline">\beta_k \le \varepsilon n_k</span>. We have estimated a small number to be small. This is the central caveat of the Berry et al.&nbsp;2024 resource analysis (<a href="../lectures/06-resource-estimates.html">Lecture 6</a>).</li>
+<li><strong>If we want <span class="math inline">\beta_k</span> to additive precision <span class="math inline">1</span></strong> — i.e.&nbsp;we want the integer <span class="math inline">\beta_k</span> — we need <span class="math inline">\varepsilon = 1/n_k</span>, blowing up the shot cost by <span class="math inline">n_k^2</span> (or <span class="math inline">n_k</span> with amplitude estimation). For combinatorially large <span class="math inline">n_k</span> this reconstitutes a polynomial-in-<span class="math inline">n_k</span> cost; the “exponential speed-up” in <span class="math inline">n</span> and <span class="math inline">k</span> evaporates. This is Schmidhuber &amp; Lloyd 2022’s critique in a one-line form.</li>
 </ol>
-<p><em>To be written: formal statement of the pipeline · ingredients (Grover, Hamiltonian simulation, phase estimation) · what “normalised” Betti numbers means and why the normalisation matters for honest advantage claims.</em></p>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>The “normalised” caveat
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Quantum TDA algorithms typically estimate <span class="math inline">\beta_k / N_k</span>, where <span class="math inline">N_k</span> is the number of <span class="math inline">k</span>-simplices in the complex. If <span class="math inline">N_k</span> grows combinatorially, a quantum “polynomial speed-up in <span class="math inline">k</span> and dimension” is still buying you an <em>estimate</em> of a very small number, not the raw Betti number itself. Section 9.4 of Dalzell et al.&nbsp;2023 lays this out honestly.</p>
-</div>
-</div>
-<p>→ <a href="../lectures/03-lgz-2016.html">Lecture 3 · Lloyd-Garnerone-Zanardi (2016)</a></p>
+<p><strong>The quantum TDA pipeline is efficient at the problem it solves — estimating <span class="math inline">\widetilde{\beta}_k</span> — but that problem is a very specific normalised quantity, and whether estimating it to additive precision is scientifically useful is a per-application question, not a general property of quantum TDA.</strong> We will return to this framing in every subsequent lecture.</p>
+</section>
+<section id="pseudocode-of-the-end-to-end-pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="pseudocode-of-the-end-to-end-pipeline">Pseudocode of the end-to-end pipeline</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Treating this as: pedagogical pseudocode. Rigor at the level of</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># "every subroutine is a named primitive in the sparse-Hamiltonian-simulation literature."</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> estimate_normalised_betti(</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    n: <span class="bu">int</span>,            <span class="co"># number of vertices</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    k: <span class="bu">int</span>,            <span class="co"># homology dimension</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    membership_oracle, <span class="co"># O_K : |sigma&gt; |0&gt; -&gt; |sigma&gt; |[sigma in K]&gt;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    boundary_oracle,   <span class="co"># block-encoding of d_k and d_{k+1}</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    epsilon: <span class="bu">float</span>,    <span class="co"># additive precision on beta_k / n_k</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    delta: <span class="bu">float</span>,      <span class="co"># failure probability</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Stage 1 — prepare rho_K on the n-qubit simplex register</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Grover amplitude-amplification over size-(k+1) subsets gated on membership_oracle</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Cost: O(1 / sqrt(p_K)) oracle calls, where p_K = n_k / C(n, k+1)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    rho_K <span class="op">=</span> prepare_simplex_mixture(n, k, membership_oracle)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Stage 2 — build a controlled-U for U = exp(i * Delta_k * t)</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Qubitise the block-encoding of Delta_k, choose t so all eigenphases are in [0, 1)</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    U <span class="op">=</span> sparse_hamiltonian_sim_of_laplacian(boundary_oracle, k, t)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Stage 3 — QPE on rho_K using controlled-U; accumulate the probability of phase ~ 0</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Amplitude estimation on the "phase = 0" indicator improves shot cost from eps^-2 to eps^-1</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    beta_tilde <span class="op">=</span> amplitude_estimate_phase_zero(rho_K, U, epsilon, delta)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> beta_tilde  <span class="co"># estimate of beta_k / n_k</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The three subroutines — the membership oracle, the boundary-operator block-encoding, and the simplex-mixture preparation — are the three primitives whose costs the LGZ paper and every successor analyses separately. See <a href="../labs/01-lgz-toy-implementation.html">Lab 1</a> for a concrete Qiskit instantiation of Stages 2 and 3 on a 3-vertex toy complex that sidesteps Stage 1 by averaging over the three basis states.</p>
+</section>
+<section id="four-places-the-pipeline-can-quietly-fail" class="level2">
+<h2 class="anchored" data-anchor-id="four-places-the-pipeline-can-quietly-fail">Four places the pipeline can quietly fail</h2>
+<ol type="1">
+<li><strong>Fat-tailed spectrum of <span class="math inline">\widetilde{\Delta}_k</span>.</strong> If <span class="math inline">\|\widetilde{\Delta}_k\|</span> is super-polynomial in <span class="math inline">n</span>, the time <span class="math inline">t</span> needed to resolve the kernel from the next eigenvalue blows up. On typical Vietoris–Rips complexes this is bounded — <span class="math inline">\|\Delta_k\| \le 2(k+2)</span> in the standard normalisation — but it is worth checking rather than assuming.</li>
+<li><strong>Non-trivial state preparation.</strong> The mixed-state preparation step costs <span class="math inline">O(1/\sqrt{p_K})</span>. If <span class="math inline">p_K</span> decays exponentially — e.g.&nbsp;for sparse graphs whose clique complex is low-density — the “efficient quantum algorithm” is efficient only because the hard work was pushed into the oracle.</li>
+<li><strong>Trotter / block-encoding error compounds.</strong> If each controlled-<span class="math inline">U</span> costs <span class="math inline">\varepsilon_U</span> in operator norm and QPE uses <span class="math inline">m</span> copies, the cumulative error scales as <span class="math inline">m \varepsilon_U</span>. A naive Trotter order with insufficient steps gives a visually plausible but incorrect kernel-dimension readout. Berry et al.&nbsp;2024 (<a href="../lectures/06-resource-estimates.html">Lecture 6</a>) pin this down.</li>
+<li><strong>Amplitude-estimation shot cost at small <span class="math inline">\widetilde{\beta}_k</span>.</strong> If <span class="math inline">\widetilde{\beta}_k \ll \varepsilon</span>, no amount of accuracy on <span class="math inline">\widetilde{\beta}_k</span> gives information on <span class="math inline">\beta_k</span>. The algorithm is not wrong; it is answering a different question than the applied TDA practitioner thought it was.</li>
+</ol>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><strong>Lloyd, Seth, Silvano Garnerone, and Paolo Zanardi.</strong> “Quantum algorithms for topological and geometric analysis of data.” <em>Nature Communications</em> 7 (2016), 10138. arXiv:1408.3106. [canonical] The source paper for the entire pipeline described in this lecture.</li>
+<li><strong>Nielsen, Michael A. and Isaac L. Chuang.</strong> <em>Quantum Computation and Quantum Information.</em> 10th anniversary ed., Cambridge University Press, 2010. [canonical] §5.2 for quantum phase estimation, §4 for Hamiltonian simulation primitives.</li>
+<li><strong>Berry, Dominic W., Andrew M. Childs, Richard Cleve, Robin Kothari, and Rolando D. Somma.</strong> “Simulating Hamiltonian dynamics with a truncated Taylor series.” <em>Phys. Rev.&nbsp;Lett.</em> 114 (2015), 090502. arXiv:1412.4687. [canonical] The LCU-based sparse Hamiltonian simulation that superseded naive Trotter for this pipeline.</li>
+<li><strong>Low, Guang Hao and Isaac L. Chuang.</strong> “Hamiltonian simulation by qubitization.” <em>Quantum</em> 3 (2019), 163. arXiv:1610.06546. [canonical] Qubitisation, the currently-preferred Hamiltonian-simulation primitive for QTDA.</li>
+<li><strong>Brassard, Gilles, Peter Høyer, Michele Mosca, and Alain Tapp.</strong> “Quantum amplitude amplification and estimation.” <em>Contemp. Math.</em> 305 (2002), 53–74. arXiv:quant-ph/0005055. [canonical] Amplitude estimation — the quadratic Heisenberg-limited improvement on shot count that Hayakawa 2022 exploits.</li>
+<li><strong>Gyurik, Casper, Chris Cade, and Vedran Dunjko.</strong> “Towards quantum advantage via topological data analysis.” <em>Quantum</em> 6 (2022), 855. arXiv:2005.02607. [canonical] The careful statement of which problem the pipeline solves efficiently and under what conditions.</li>
+</ul>
+</section>
+<section id="next" class="level2">
+<h2 class="anchored" data-anchor-id="next">Next</h2>
+<p><a href="../lectures/03-lgz-2016.html">Lecture 3 · Lloyd, Garnerone and Zanardi (2016)</a> — the first concrete instantiation of the pipeline, with the explicit fermionic construction of the boundary operator and the end-to-end complexity statement.</p>
 
 
 <!-- -->
 
+</section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1200,32 +1334,182 @@ window.Quarto = {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../lectures/03-lgz-2016.html" class="pagination-link" aria-label="3 · Lloyd, Garnerone &amp; Zanardi (2016)">
-        <span class="nav-page-text">3 · Lloyd, Garnerone &amp; Zanardi (2016)</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../lectures/03-lgz-2016.html" class="pagination-link" aria-label="3 · Lloyd, Garnerone and Zanardi (2016)">
+        <span class="nav-page-text">3 · Lloyd, Garnerone and Zanardi (2016)</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "2 · The quantum-TDA pipeline"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "From a dataset to a quantum circuit that spits out a Betti-number estimate"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "AIRINA Labs"</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>Following Dunjko's (Leiden University) exposition. The quantum-TDA pipeline mirrors the classical one, with three quantum substitutions:</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Simplicial complex → Hilbert space.** Simplices of $K$ become basis states $|\sigma\rangle$ of a Hilbert space $\mathcal{H}_K$. Chain groups become subspaces.</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Boundary operator → Hermitian operator.** $\partial_k$ becomes a sparse Hermitian operator we can simulate.</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Betti numbers → eigenvalue estimation.** $\beta_k = \dim \ker \Delta_k$ where $\Delta_k = \partial_k^\dagger \partial_k + \partial_{k+1} \partial_{k+1}^\dagger$ is the combinatorial Laplacian. Quantum phase estimation reads off the dimension of the kernel.</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>*To be written: formal statement of the pipeline · ingredients (Grover, Hamiltonian simulation, phase estimation) · what "normalised" Betti numbers means and why the normalisation matters for honest advantage claims.*</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">#### The "normalised" caveat</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>Quantum TDA algorithms typically estimate $\beta_k / N_k$, where $N_k$ is the number of $k$-simplices in the complex. If $N_k$ grows combinatorially, a quantum "polynomial speed-up in $k$ and dimension" is still buying you an *estimate* of a very small number, not the raw Betti number itself. Section 9.4 of Dalzell et al. 2023 lays this out honestly.</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>→ <span class="co">[</span><span class="ot">Lecture 3 · Lloyd-Garnerone-Zanardi (2016)</span><span class="co">](03-lgz-2016.qmd)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "2 · The quantum-TDA pipeline"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Simplex register, Hamiltonian simulation of $\\Delta_k$, and the phase-estimation readout"</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "The three-stage quantum pipeline that implements the Hodge identity $\\beta_k = \\dim \\ker \\Delta_k$ on a quantum register — state preparation of the uniform mixture over $k$-simplices, Hamiltonian simulation of $e^{i \\Delta_k t}$, and QPE readout — with an honest account of what each stage contributes and what it costs."</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "AIRINA Labs"</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## What you'll get from this lecture</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>By the end of this page you'll be able to:</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Write down the simplex-indexed Hilbert space $\mathcal{H}_K$ and the operator identity $\Delta_k = d_k^* d_k + d_{k+1} d_{k+1}^*$ as a sparse Hermitian operator on it.</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Describe the three stages of the quantum-TDA pipeline — simplex-register state preparation, Hamiltonian simulation of $e^{i \Delta_k t}$, phase estimation — and name the resource cost of each.</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Explain precisely why the pipeline estimates the *normalised* Betti number $\beta_k / n_k$, not $\beta_k$ itself.</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Name the four points where the pipeline can quietly fail or inflate a claim: fat-tailed spectrum, non-trivial state preparation, Trotter error, and amplitude-estimation shot cost.</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Hilbert space</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>Fix a simplicial complex $K$ on $n$ vertices, a dimension $k$, and let $n_k = |K_k|$. Classical TDA stores $C_k(K; \mathbb{R}) \cong \mathbb{R}^{n_k}$ as a dense or sparse vector of length $n_k$. Quantum TDA indexes basis states by *all* candidate $(k+1)$-subsets of the vertex set:</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>\mathcal{H} \;=\; \bigotimes_{v=1}^{n} \mathbb{C}^2, \qquad \dim \mathcal{H} = 2^n.</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>A simplex $\sigma \subseteq V$ is encoded as a computational basis state $|\sigma\rangle = |x_1 x_2 \cdots x_n\rangle$ with $x_v = 1$ iff $v \in \sigma$. The $k$-simplex subspace</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>\mathcal{H}_k \;=\; \mathrm{span}\bigl<span class="sc">\{</span> |\sigma\rangle : |\sigma| = k+1 \bigr<span class="sc">\}</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>has dimension $\binom{n}{k+1}$. The classically relevant subspace is the further restriction</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>\mathcal{H}_{K,k} \;=\; \mathrm{span}\bigl\{ |\sigma\rangle : \sigma \in K_k \bigr\}, \qquad \dim \mathcal{H}_{K,k} = n_k.</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>The gap between $\binom{n}{k+1}$ and $n_k$ is the whole game. For a dense Vietoris–Rips complex at the relevant scale, $n_k$ is *close* to $\binom{n}{k+1}$, so the full $2^n$-dimensional ambient space is merely a wasteful enclosing frame. For a *sparse* complex, $n_k \ll \binom{n}{k+1}$, and we need a membership oracle $O_K : |\sigma\rangle |0\rangle \mapsto |\sigma\rangle |<span class="co">[</span><span class="ot">\sigma \in K</span><span class="co">]</span>\rangle$ to tell us whether a given $|\sigma\rangle$ is actually a simplex of $K$.</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>The **qubit count** of the simplex register is $n$, not $\log_2 n_k$. The economy of $\log_2 \binom{n}{k+1}$ qubits one sometimes sees in advertised resource estimates assumes a different encoding — a direct indexing of simplices by their position in some ordering — which generally makes the boundary operator harder to implement. Throughout this course we will use the $n$-qubit *indicator-string* encoding of Lloyd, Garnerone and Zanardi, which is the encoding the Lab 1 implementation uses.</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Laplacian as a Hermitian operator</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>The classical combinatorial Laplacian</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>\Delta_k \;=\; d_k^* d_k \;+\; d_{k+1} d_{k+1}^*</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>restricted to $\mathcal{H}_{K,k}$ is a sparse symmetric $n_k \times n_k$ matrix with at most $O(k \cdot n)$ non-zeros per row (each row has one entry per face of a $k$-simplex or per coface of degree $k+1$). In the quantum pipeline we extend $\Delta_k$ to a Hermitian operator on all of $\mathcal{H}_k$ by setting it to zero on non-simplex basis states, or more carefully by a *projection-conjugated* operator</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>\widetilde{\Delta}_k \;=\; P_K \, \Delta_k \, P_K, \qquad P_K = \sum_{\sigma \in K_k} |\sigma\rangle\langle \sigma|.</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>Lloyd–Garnerone–Zanardi's clever construction (detailed in <span class="co">[</span><span class="ot">Lecture 3</span><span class="co">](03-lgz-2016.qmd)</span>) is to realise $d_k$ as a particular combination of *fermionic creation/annihilation operators* that act naturally on the $n$-qubit indicator encoding, and to use the projector $P_K$ built from the membership oracle. The upshot is that $\widetilde{\Delta}_k$ is a $(d, \alpha)$-sparse Hermitian operator with $d = O(k)$ non-zeros per row and $\|\widetilde{\Delta}_k\|_{\max} \le k+2$, so standard sparse-Hamiltonian-simulation primitives apply.</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>The crucial identity, from the discrete Hodge theorem of <span class="co">[</span><span class="ot">Lecture 1</span><span class="co">](01-classical-tda-recap.qmd)</span>:</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>\mathrm{rank}\bigl(P_{\ker \widetilde{\Delta}_k}\bigr) \;=\; \beta_k(K).</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>The quantum algorithm's job is to estimate this rank, and in particular its normalised version $\beta_k / n_k$, without ever instantiating the $n_k \times n_k$ matrix.</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="fu">## Stage 1 — Simplex-register state preparation</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>We want the quantum state</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>\rho_K \;=\; \frac{1}{n_k} \sum_{\sigma \in K_k} |\sigma\rangle \langle \sigma|</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>\;=\; \frac{1}{n_k} P_K,</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>i.e. the maximally mixed state on $\mathcal{H}_{K,k}$. Why this state? Because for any Hermitian $\widetilde{\Delta}_k$ with kernel projector $\Pi_0$,</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>\mathrm{tr}(\Pi_0 \rho_K) \;=\; \frac{1}{n_k} \mathrm{tr}(\Pi_0 P_K) \;=\; \frac{\beta_k}{n_k}.</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>Phase estimation (<span class="co">[</span><span class="ot">Stage 3</span><span class="co">](#stage-3-quantum-phase-estimation)</span>) reads off exactly this trace.</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>How to prepare $\rho_K$. LGZ propose a Grover-like procedure: prepare the uniform superposition over all $\binom{n}{k+1}$ subsets of size $k+1$,</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>\psi_0\rangle \;=\; \binom{n}{k+1}^{-1/2} \sum_{<span class="pp">|</span>\sigma<span class="pp">|</span> = k+1} <span class="pp">|</span>\sigma\rangle,</span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>then post-select on membership using the oracle $O_K$. If we write $p_K = n_k / \binom{n}{k+1}$ (the *clique density* in dimension $k$), straightforward amplitude amplification prepares a purification of $\rho_K$ in</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>O\bigl(1/\sqrt{p_K}\bigr)</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>calls to $O_K$. For dense clique complexes, $p_K = \Theta(1)$ and this is cheap; for *sparse* complexes, $p_K$ can be exponentially small and this step alone kills any apparent advantage. This is the first point at which "clique density" enters as a precondition for the quantum algorithm to be competitive.</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="fu">## Stage 2 — Hamiltonian simulation of $e^{i \widetilde{\Delta}_k t}$</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>The Hodge identity is about the spectrum of $\widetilde{\Delta}_k$. Quantum phase estimation needs to apply controlled-$e^{i \widetilde{\Delta}_k t}$ many times to the system register. We therefore need a quantum circuit that implements $e^{i \widetilde{\Delta}_k t}$ to precision $\varepsilon$ in the operator norm.</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>Because $\widetilde{\Delta}_k$ is $O(k)$-sparse and has bounded max entry, any modern sparse-Hamiltonian-simulation primitive applies:</span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Product-formula / Trotter methods.** $\widetilde{\Delta}_k$ is a sum of simple terms; a $p$-th-order product formula approximates $e^{i \widetilde{\Delta}_k t}$ to precision $\varepsilon$ in $\widetilde{O}(t \cdot \mathrm{poly}(\log 1/\varepsilon))$ gate count (Childs et al., *PNAS* 2018; Berry et al., *arXiv:1912.08854*).</span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Linear combination of unitaries and qubitisation.** The LCU framework of Berry, Childs, Kothari and others gives essentially optimal sparse-Hamiltonian simulation in $\widetilde{O}(t <span class="sc">\|</span>\widetilde{\Delta}_k<span class="sc">\|</span>_1 + \log 1/\varepsilon)$ queries to a block-encoding of $\widetilde{\Delta}_k$ (Low &amp; Chuang, *Quantum* 2019 for qubitisation).</span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Block-encodings via the boundary operator.** More recent work (the Dirac-operator-based approaches surveyed in <span class="co">[</span><span class="ot">Lecture 7</span><span class="co">](07-recent-work.qmd)</span>) builds a single block-encoding of a "square root" operator whose square is $\widetilde{\Delta}_k$, avoiding the sum-of-squares structure.</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>The *specific* choice of Hamiltonian-simulation primitive is where recent algorithmic progress has concentrated. Resource estimates (<span class="co">[</span><span class="ot">Lecture 6</span><span class="co">](06-resource-estimates.qmd)</span>) pin down which primitive is practically best given the current fault-tolerant cost model.</span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>In <span class="co">[</span><span class="ot">Lab 1</span><span class="co">](../labs/01-lgz-toy-implementation.qmd)</span> we sidestep all of this by computing $e^{i \widetilde{\Delta}_1 t}$ *classically* with <span class="in">`scipy.linalg.expm`</span> and calling it a <span class="in">`UnitaryGate`</span>. That is a legitimate way to verify the rest of the pipeline on a toy instance, but it is not sparse Hamiltonian simulation — on a real instance that path scales as $O(n_k^3)$ and defeats the purpose.</span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="fu">## Stage 3 — Quantum phase estimation</span></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>Quantum phase estimation (Kitaev 1995; Nielsen &amp; Chuang §5.2) implements the following transformation to precision $\delta$ with $m \approx \log_2(1/\delta)$ ancilla qubits and $O(1/\delta)$ calls to controlled-$U$ for $U = e^{i \widetilde{\Delta}_k t}$:</span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>\psi_j\rangle <span class="pp">|</span>0\rangle^{\otimes m} \;\longmapsto\; <span class="pp">|</span>\psi_j\rangle <span class="pp">|</span>\widetilde{\phi_j}\rangle, \qquad \widetilde{\phi_j} \approx \phi_j = \frac{\lambda_j t}{2\pi}.</span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>Here $|\psi_j\rangle$ is an eigenvector of $\widetilde{\Delta}_k$ with eigenvalue $\lambda_j$. With $t$ chosen so that every eigenphase sits strictly in $[0, 1)$, the ancilla register ends up holding the binary expansion of $\phi_j$. Measuring the ancilla in the computational basis returns $\phi_j$; applying QPE to the mixed state $\rho_K$ prepared in Stage 1 returns $\phi_j$ with probability</span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>\Pr(\text{read phase } \phi_j) \;=\; \mathrm{tr}(\Pi_j \rho_K) \;=\; \frac{m_j}{n_k},</span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>where $m_j$ is the multiplicity of $\lambda_j$. In particular,</span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>\Pr(\text{read phase } 0) \;=\; \frac{\beta_k}{n_k} \;=\; \widetilde{\beta}_k,</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>the **normalised Betti number**. Repeating QPE $S$ times and counting the fraction of outcomes that round to zero estimates $\widetilde{\beta}_k$ to additive precision $O(1/\sqrt{S})$. Replacing the counting step by **quantum amplitude estimation** (Brassard–Høyer–Mosca–Tapp 2002) improves the shot count from $O(1/\varepsilon^2)$ to $O(1/\varepsilon)$ — a quadratic Heisenberg-limited improvement that becomes the main lever in Hayakawa's algorithm (<span class="co">[</span><span class="ot">Lecture 4</span><span class="co">](04-hayakawa-2022.qmd)</span>).</span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="fu">## What the pipeline estimates — and what it does not</span></span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>Reading the pipeline end to end, the quantum algorithm outputs an estimate of</span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>\widetilde{\beta}_k \;=\; \frac{\beta_k(K)}{n_k}</span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>to additive precision $\varepsilon$ with probability at least $1 - \delta$. There are three honest readings of this.</span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**If $\widetilde{\beta}_k$ is $\Theta(1)$** — i.e. a constant fraction of all $k$-simplices live in cycles — then additive-$\varepsilon$ accuracy on $\widetilde{\beta}_k$ is also multiplicative-$O(\varepsilon)$ accuracy on $\beta_k$. This is the regime the Gyurik–Cade–Dunjko 2022 advantage claim lives in (<span class="co">[</span><span class="ot">Lecture 5</span><span class="co">](05-advantage-debate.qmd)</span>).</span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**If $\widetilde{\beta}_k$ is $o(1)$** — a small Betti number in a combinatorial complex — then $\widetilde{\beta}_k \approx 0$, and estimating it to additive precision $\varepsilon$ gives us *no information about $\beta_k$* beyond $\beta_k \le \varepsilon n_k$. We have estimated a small number to be small. This is the central caveat of the Berry et al. 2024 resource analysis (<span class="co">[</span><span class="ot">Lecture 6</span><span class="co">](06-resource-estimates.qmd)</span>).</span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**If we want $\beta_k$ to additive precision $1$** — i.e. we want the integer $\beta_k$ — we need $\varepsilon = 1/n_k$, blowing up the shot cost by $n_k^2$ (or $n_k$ with amplitude estimation). For combinatorially large $n_k$ this reconstitutes a polynomial-in-$n_k$ cost; the "exponential speed-up" in $n$ and $k$ evaporates. This is Schmidhuber &amp; Lloyd 2022's critique in a one-line form.</span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>**The quantum TDA pipeline is efficient at the problem it solves — estimating $\widetilde{\beta}_k$ — but that problem is a very specific normalised quantity, and whether estimating it to additive precision is scientifically useful is a per-application question, not a general property of quantum TDA.** We will return to this framing in every subsequent lecture.</span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pseudocode of the end-to-end pipeline</span></span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a><span class="co"># Treating this as: pedagogical pseudocode. Rigor at the level of</span></span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a><span class="co"># "every subroutine is a named primitive in the sparse-Hamiltonian-simulation literature."</span></span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> estimate_normalised_betti(</span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a>    n: <span class="bu">int</span>,            <span class="co"># number of vertices</span></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>    k: <span class="bu">int</span>,            <span class="co"># homology dimension</span></span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a>    membership_oracle, <span class="co"># O_K : |sigma&gt; |0&gt; -&gt; |sigma&gt; |[sigma in K]&gt;</span></span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a>    boundary_oracle,   <span class="co"># block-encoding of d_k and d_{k+1}</span></span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a>    epsilon: <span class="bu">float</span>,    <span class="co"># additive precision on beta_k / n_k</span></span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>    delta: <span class="bu">float</span>,      <span class="co"># failure probability</span></span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Stage 1 — prepare rho_K on the n-qubit simplex register</span></span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Grover amplitude-amplification over size-(k+1) subsets gated on membership_oracle</span></span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Cost: O(1 / sqrt(p_K)) oracle calls, where p_K = n_k / C(n, k+1)</span></span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a>    rho_K <span class="op">=</span> prepare_simplex_mixture(n, k, membership_oracle)</span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Stage 2 — build a controlled-U for U = exp(i * Delta_k * t)</span></span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Qubitise the block-encoding of Delta_k, choose t so all eigenphases are in [0, 1)</span></span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a>    U <span class="op">=</span> sparse_hamiltonian_sim_of_laplacian(boundary_oracle, k, t)</span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Stage 3 — QPE on rho_K using controlled-U; accumulate the probability of phase ~ 0</span></span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Amplitude estimation on the "phase = 0" indicator improves shot cost from eps^-2 to eps^-1</span></span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a>    beta_tilde <span class="op">=</span> amplitude_estimate_phase_zero(rho_K, U, epsilon, delta)</span>
+<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> beta_tilde  <span class="co"># estimate of beta_k / n_k</span></span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a>The three subroutines — the membership oracle, the boundary-operator block-encoding, and the simplex-mixture preparation — are the three primitives whose costs the LGZ paper and every successor analyses separately. See <span class="co">[</span><span class="ot">Lab 1</span><span class="co">](../labs/01-lgz-toy-implementation.qmd)</span> for a concrete Qiskit instantiation of Stages 2 and 3 on a 3-vertex toy complex that sidesteps Stage 1 by averaging over the three basis states.</span>
+<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a><span class="fu">## Four places the pipeline can quietly fail</span></span>
+<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Fat-tailed spectrum of $\widetilde{\Delta}_k$.** If $<span class="sc">\|</span>\widetilde{\Delta}_k<span class="sc">\|</span>$ is super-polynomial in $n$, the time $t$ needed to resolve the kernel from the next eigenvalue blows up. On typical Vietoris–Rips complexes this is bounded — $<span class="sc">\|</span>\Delta_k<span class="sc">\|</span> \le 2(k+2)$ in the standard normalisation — but it is worth checking rather than assuming.</span>
+<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Non-trivial state preparation.** The mixed-state preparation step costs $O(1/\sqrt{p_K})$. If $p_K$ decays exponentially — e.g. for sparse graphs whose clique complex is low-density — the "efficient quantum algorithm" is efficient only because the hard work was pushed into the oracle.</span>
+<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Trotter / block-encoding error compounds.** If each controlled-$U$ costs $\varepsilon_U$ in operator norm and QPE uses $m$ copies, the cumulative error scales as $m \varepsilon_U$. A naive Trotter order with insufficient steps gives a visually plausible but incorrect kernel-dimension readout. Berry et al. 2024 (<span class="co">[</span><span class="ot">Lecture 6</span><span class="co">](06-resource-estimates.qmd)</span>) pin this down.</span>
+<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Amplitude-estimation shot cost at small $\widetilde{\beta}_k$.** If $\widetilde{\beta}_k \ll \varepsilon$, no amount of accuracy on $\widetilde{\beta}_k$ gives information on $\beta_k$. The algorithm is not wrong; it is answering a different question than the applied TDA practitioner thought it was.</span>
+<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a><span class="fu">## References</span></span>
+<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Lloyd, Seth, Silvano Garnerone, and Paolo Zanardi.** "Quantum algorithms for topological and geometric analysis of data." *Nature Communications* 7 (2016), 10138. arXiv:1408.3106. <span class="co">[</span><span class="ot">canonical</span><span class="co">]</span> The source paper for the entire pipeline described in this lecture.</span>
+<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Nielsen, Michael A. and Isaac L. Chuang.** *Quantum Computation and Quantum Information.* 10th anniversary ed., Cambridge University Press, 2010. <span class="co">[</span><span class="ot">canonical</span><span class="co">]</span> §5.2 for quantum phase estimation, §4 for Hamiltonian simulation primitives.</span>
+<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Berry, Dominic W., Andrew M. Childs, Richard Cleve, Robin Kothari, and Rolando D. Somma.** "Simulating Hamiltonian dynamics with a truncated Taylor series." *Phys. Rev. Lett.* 114 (2015), 090502. arXiv:1412.4687. <span class="co">[</span><span class="ot">canonical</span><span class="co">]</span> The LCU-based sparse Hamiltonian simulation that superseded naive Trotter for this pipeline.</span>
+<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Low, Guang Hao and Isaac L. Chuang.** "Hamiltonian simulation by qubitization." *Quantum* 3 (2019), 163. arXiv:1610.06546. <span class="co">[</span><span class="ot">canonical</span><span class="co">]</span> Qubitisation, the currently-preferred Hamiltonian-simulation primitive for QTDA.</span>
+<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Brassard, Gilles, Peter Høyer, Michele Mosca, and Alain Tapp.** "Quantum amplitude amplification and estimation." *Contemp. Math.* 305 (2002), 53–74. arXiv:quant-ph/0005055. <span class="co">[</span><span class="ot">canonical</span><span class="co">]</span> Amplitude estimation — the quadratic Heisenberg-limited improvement on shot count that Hayakawa 2022 exploits.</span>
+<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Gyurik, Casper, Chris Cade, and Vedran Dunjko.** "Towards quantum advantage via topological data analysis." *Quantum* 6 (2022), 855. arXiv:2005.02607. <span class="co">[</span><span class="ot">canonical</span><span class="co">]</span> The careful statement of which problem the pipeline solves efficiently and under what conditions.</span>
+<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next</span></span>
+<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Lecture 3 · Lloyd, Garnerone and Zanardi (2016)</span><span class="co">](03-lgz-2016.qmd)</span> — the first concrete instantiation of the pipeline, with the explicit fermionic construction of the boundary operator and the end-to-end complexity statement.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
@@ -1235,7 +1519,7 @@ window.Quarto = {
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions"><ul><li><a href="https://github.com/AIRINA-Labs/quantum-tda/edit/main/lectures/02-quantum-tda-pipeline.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/quantum-tda/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/AIRINA-Labs/quantum-tda/edit/main/lectures/02-quantum-tda-pipeline.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/quantum-tda/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">

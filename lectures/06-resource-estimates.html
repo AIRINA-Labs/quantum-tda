@@ -7,9 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="AIRINA Labs">
-<meta name="dcterms.date" content="2026-12-10">
+<meta name="dcterms.date" content="2026-12-11">
+<meta name="description" content="Concrete fault-tolerant resource counts for quantum TDA. Logical-qubit accounting for the simplex register, T-gate accounting for the Hamiltonian-simulation step, shot-count accounting for amplitude estimation, and the crossover analysis that locates where — and whether — a quantum-TDA advantage over classical Ripser / sparse-Lanczos is plausible.">
 
-<title>6 · Berry et al.&nbsp;(2024) — resource estimates – Quantum TDA — AIRINA Labs</title>
+<title>6 · Resource estimates – Quantum TDA — AIRINA Labs</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -87,9 +88,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c36e5510a9883e0173856dce3fa20177.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8257bcfefb53ce571a305e9cff3adb0f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c36e5510a9883e0173856dce3fa20177.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-cf4ee3f2a56ed626dcda9eaeb9372f4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-db57d11e7a795af70f882a508b90b36a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-cf4ee3f2a56ed626dcda9eaeb9372f4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -119,6 +120,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
@@ -328,7 +372,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="../lectures/03-lgz-2016.html">
- <span class="dropdown-text">3 · Lloyd, Garnerone &amp; Zanardi (2016)</span></a>
+ <span class="dropdown-text">3 · Lloyd, Garnerone and Zanardi (2016)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../lectures/04-hayakawa-2022.html">
@@ -340,11 +384,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="../lectures/06-resource-estimates.html">
- <span class="dropdown-text">6 · Berry et al.&nbsp;(2024) — resource estimates</span></a>
+ <span class="dropdown-text">6 · Resource estimates</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../lectures/07-recent-work.html">
- <span class="dropdown-text">7 · Recent work (2025–2026) and open directions</span></a>
+ <span class="dropdown-text">7 · Recent work and open directions</span></a>
   </li>  
     </ul>
   </li>
@@ -404,7 +448,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-classical-tda-recap.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/06-resource-estimates.html">6 · Berry et al.&nbsp;(2024) — resource estimates</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-classical-tda-recap.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/06-resource-estimates.html">6 · Resource estimates</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -443,7 +487,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/03-lgz-2016.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 · Lloyd, Garnerone &amp; Zanardi (2016)</span></a>
+ <span class="menu-text">3 · Lloyd, Garnerone and Zanardi (2016)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -461,13 +505,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/06-resource-estimates.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">6 · Berry et al.&nbsp;(2024) — resource estimates</span></a>
+ <span class="menu-text">6 · Resource estimates</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/07-recent-work.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">7 · Recent work (2025–2026) and open directions</span></a>
+ <span class="menu-text">7 · Recent work and open directions</span></a>
   </div>
 </li>
       </ul>
@@ -514,7 +558,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#what-this-paper-adds" id="toc-what-this-paper-adds" class="nav-link active" data-scroll-target="#what-this-paper-adds">What this paper adds</a></li>
+  <li><a href="#what-youll-get-from-this-lecture" id="toc-what-youll-get-from-this-lecture" class="nav-link active" data-scroll-target="#what-youll-get-from-this-lecture">What you’ll get from this lecture</a></li>
+  <li><a href="#why-resource-estimates-matter" id="toc-why-resource-estimates-matter" class="nav-link" data-scroll-target="#why-resource-estimates-matter">Why resource estimates matter</a></li>
+  <li><a href="#logical-qubit-counting" id="toc-logical-qubit-counting" class="nav-link" data-scroll-target="#logical-qubit-counting">Logical-qubit counting</a></li>
+  <li><a href="#t-gate-counting-for-hamiltonian-simulation" id="toc-t-gate-counting-for-hamiltonian-simulation" class="nav-link" data-scroll-target="#t-gate-counting-for-hamiltonian-simulation">T-gate counting for Hamiltonian simulation</a></li>
+  <li><a href="#shot-counting" id="toc-shot-counting" class="nav-link" data-scroll-target="#shot-counting">Shot counting</a></li>
+  <li><a href="#where-the-crossover-with-classical-plausibly-sits" id="toc-where-the-crossover-with-classical-plausibly-sits" class="nav-link" data-scroll-target="#where-the-crossover-with-classical-plausibly-sits">Where the crossover with classical plausibly sits</a></li>
+  <li><a href="#implications-for-nisq-era-quantum-tda" id="toc-implications-for-nisq-era-quantum-tda" class="nav-link" data-scroll-target="#implications-for-nisq-era-quantum-tda">Implications for NISQ-era quantum TDA</a></li>
+  <li><a href="#methodological-lesson" id="toc-methodological-lesson" class="nav-link" data-scroll-target="#methodological-lesson">Methodological lesson</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/AIRINA-Labs/quantum-tda/edit/main/lectures/06-resource-estimates.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/quantum-tda/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -522,12 +575,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-classical-tda-recap.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/06-resource-estimates.html">6 · Berry et al.&nbsp;(2024) — resource estimates</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-classical-tda-recap.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/06-resource-estimates.html">6 · Resource estimates</a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">6 · Berry et al.&nbsp;(2024) — resource estimates</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
-<p class="subtitle lead">How many logical qubits, how many T-gates, how many shots — for a QTDA advantage in practice</p>
+<div class="quarto-title-block"><div><h1 class="title">6 · Resource estimates</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">Logical qubits, T-gates and shots — what quantum TDA costs when you count honestly</p>
 </div>
 
+<div>
+  <div class="description">
+    Concrete fault-tolerant resource counts for quantum TDA. Logical-qubit accounting for the simplex register, T-gate accounting for the Hamiltonian-simulation step, shot-count accounting for amplitude estimation, and the crossover analysis that locates where — and whether — a quantum-TDA advantage over classical Ripser / sparse-Lanczos is plausible.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -542,7 +600,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 10, 2026</p>
+      <p class="date">December 11, 2026</p>
     </div>
   </div>
   
@@ -554,25 +612,100 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><strong>Reference.</strong> Berry, D. W., et al.&nbsp;(2024). <em>Analyzing prospects for quantum advantage in topological data analysis.</em> PRX Quantum 5, 010319.</p>
-<section id="what-this-paper-adds" class="level2">
-<h2 class="anchored" data-anchor-id="what-this-paper-adds">What this paper adds</h2>
-<p>Previous work argued <em>asymptotic</em> speed-ups. Berry et al.&nbsp;ask the harder question: <strong>given the current state of fault-tolerant quantum computing, how many resources would a QTDA advantage actually require?</strong> They write down the full logical-qubit count, T-gate count, and query complexity for several problem families, and compare against GUDHI / Ripser on the same inputs.</p>
-<p><em>To be written: the resource-estimation methodology · the specific instances where fault-tolerant QTDA plausibly beats classical · where the current gate-count is prohibitive · implications for NISQ-era QTDA.</em></p>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Why this paper matters
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>It replaces vague “exponential-vs-polynomial” claims with concrete resource counts. The exercise it puts the field through — “write down the gate count, include every subroutine, be honest about the constants” — should be mandatory for every QTDA paper.</p>
-</div>
-</div>
-<p>→ <a href="../lectures/07-recent-work.html">Lecture 7 · Recent work (2025–2026)</a></p>
+<section id="what-youll-get-from-this-lecture" class="level2">
+<h2 class="anchored" data-anchor-id="what-youll-get-from-this-lecture">What you’ll get from this lecture</h2>
+<p>By the end of this page you’ll be able to:</p>
+<ul>
+<li>Compute the logical-qubit count of a fault-tolerant QTDA implementation given <span class="math inline">n</span>, <span class="math inline">k</span>, QPE precision <span class="math inline">m</span>, and amplitude-estimation precision — and distinguish <em>logical</em> from <em>physical</em> qubit counts.</li>
+<li>Estimate the T-gate count of the Hamiltonian-simulation subroutine for <span class="math inline">e^{i \Delta_k t}</span> via a qubitised block-encoding, with explicit scaling in <span class="math inline">n</span>, <span class="math inline">k</span> and precision <span class="math inline">\varepsilon</span>.</li>
+<li>Write down the shot count for amplitude-estimation-based readout of <span class="math inline">\widetilde{\beta}_k</span> and read off the crossover against classical Ripser / sparse Lanczos.</li>
+<li>State the Berry et al.&nbsp;2024 finding: on current fault-tolerant cost models, the quantum-TDA crossover against classical sparse methods lies well into the millions of T-gates and thousands of logical qubits, with specific problem classes where it is plausibly reachable before 2030 and others where it is not.</li>
+</ul>
+</section>
+<section id="why-resource-estimates-matter" class="level2">
+<h2 class="anchored" data-anchor-id="why-resource-estimates-matter">Why resource estimates matter</h2>
+<p>Asymptotic complexity statements of the LGZ (<a href="../lectures/03-lgz-2016.html">Lecture 3</a>) and Hayakawa (<a href="../lectures/04-hayakawa-2022.html">Lecture 4</a>) form <span class="math inline">T = \widetilde{O}(n^a / \varepsilon^b)</span> collapse constants, logarithms and even the choice of simulation primitive into the <span class="math inline">\widetilde{O}</span>. Those constants and logarithms are not cosmetic: the difference between “<span class="math inline">10^9</span> T-gates” and “<span class="math inline">10^{18}</span> T-gates” is the difference between “demo in the late 2020s on a fault-tolerant machine with <span class="math inline">\sim 10^6</span> physical qubits” and “nothing in the foreseeable future.”</p>
+<p>Berry, Su, Tong and collaborators wrote down the full accounting for several QTDA problem families in a 2024 paper that broke the field’s habit of citing the asymptotic bound as if it were the actual resource cost. The upshot is a sobering picture that nevertheless identifies specific instances where quantum TDA plausibly crosses the classical line on fault-tolerant hardware of the next decade.</p>
+</section>
+<section id="logical-qubit-counting" class="level2">
+<h2 class="anchored" data-anchor-id="logical-qubit-counting">Logical-qubit counting</h2>
+<p><strong>The simplex register.</strong> In the LGZ encoding of <a href="../lectures/02-quantum-tda-pipeline.html">Lecture 2</a>, simplices on <span class="math inline">n</span> vertices are indexed by <span class="math inline">n</span>-bit indicator strings. A clique complex on <span class="math inline">n</span> vertices therefore needs an <strong><span class="math inline">n</span>-qubit</strong> system register, independent of which dimension <span class="math inline">k</span> we care about. The alternative “ordinal” encoding directly indexes simplices by their position in some ordering, needing <span class="math inline">\lceil \log_2 \binom{n}{k+1} \rceil</span> qubits — logarithmically fewer — but at the cost of a much more expensive boundary-operator implementation. Current resource estimates use the <span class="math inline">n</span>-qubit indicator encoding because the gate cost of the alternative overwhelms the qubit savings.</p>
+<p><strong>QPE ancilla.</strong> Quantum phase estimation uses <span class="math inline">m = \lceil \log_2(1/\varepsilon_{\mathrm{QPE}}) \rceil</span> ancilla qubits, where <span class="math inline">\varepsilon_{\mathrm{QPE}}</span> is the precision to which eigenphases must be resolved. For resolving zero from the smallest non-zero eigenvalue <span class="math inline">\lambda_1 = \Omega(\gamma)</span> on a Vietoris–Rips filtration of a point cloud with modest spectral gap, <span class="math inline">\varepsilon_{\mathrm{QPE}} \sim \gamma/4</span> is typical, giving <span class="math inline">m \approx \log_2(4/\gamma)</span>. In regimes with <span class="math inline">\gamma \sim 1/n</span>, <span class="math inline">m \approx \log_2 n + 2</span>.</p>
+<p><strong>Amplitude-estimation ancilla.</strong> Amplitude estimation on the “phase = 0” projector uses a further <span class="math inline">m_{\mathrm{AE}} = \lceil \log_2(1/\varepsilon_{\mathrm{AE}}) \rceil</span> ancilla, where <span class="math inline">\varepsilon_{\mathrm{AE}}</span> is the precision on <span class="math inline">\widetilde{\beta}_k</span>. For <span class="math inline">\varepsilon_{\mathrm{AE}} = 10^{-3}</span> (resolving three decimal digits of <span class="math inline">\widetilde{\beta}_k</span>), <span class="math inline">m_{\mathrm{AE}} \approx 10</span>.</p>
+<p><strong>Block-encoding and junk ancilla.</strong> The qubitised block-encoding of <span class="math inline">\Delta_k</span> requires <span class="math inline">O(\log n)</span> additional ancilla qubits for the LCU-style indexing of its constituent terms, and oracle-implementation ancillae that depend on the specific oracle representation (classical boundary-computation circuit).</p>
+<p><strong>Totals for a representative instance.</strong> For <span class="math inline">n = 10^3</span>, <span class="math inline">k = 2</span>, <span class="math inline">\varepsilon_{\mathrm{AE}} = 10^{-3}</span>, <span class="math inline">\gamma \sim 10^{-2}</span>: <span class="math display">
+Q_{\mathrm{logical}} \;\approx\; n + m + m_{\mathrm{AE}} + O(\log n) \;\approx\; 1000 + 9 + 10 + O(10) \;\approx\; 1030 \text{ logical qubits.}
+</span></p>
+<p><strong>Physical qubits.</strong> Under surface-code error correction at <span class="math inline">10^{-3}</span> physical error rate and <span class="math inline">10^{-15}</span> logical error rate per gate, each logical qubit costs <span class="math inline">\sim 10^3</span>–<span class="math inline">10^4</span> physical qubits. The <span class="math inline">10^3</span> logical qubits above translate to <span class="math inline">10^6</span>–<span class="math inline">10^7</span> physical qubits — comfortably past any machine built or seriously announced by any lab as of late 2026. A smaller demo at <span class="math inline">n = 50, k = 2</span> needs <span class="math inline">\sim 70</span> logical qubits, or <span class="math inline">\sim 10^5</span> physical qubits in the same error model — still beyond current fault-tolerant hardware but closer to the frontier.</p>
+</section>
+<section id="t-gate-counting-for-hamiltonian-simulation" class="level2">
+<h2 class="anchored" data-anchor-id="t-gate-counting-for-hamiltonian-simulation">T-gate counting for Hamiltonian simulation</h2>
+<p>The dominant gate-cost contribution is <strong>Hamiltonian simulation of <span class="math inline">e^{i \Delta_k t}</span></strong>. Qubitisation gives <span class="math display">
+T_{\mathrm{sim}} \;=\; \widetilde{O}\bigl( \alpha t + \log(1/\varepsilon_{\mathrm{sim}}) \bigr) \cdot C_{\mathrm{be}}
+</span> quantum queries to a block-encoding of <span class="math inline">\Delta_k</span>, where <span class="math inline">\alpha</span> is the block-encoding normalisation and <span class="math inline">C_{\mathrm{be}}</span> is the gate cost of a single block-encoding query. For the LGZ fermionic construction on an <span class="math inline">n</span>-vertex complex, <span class="math inline">\alpha = O(n^2)</span> generously bounded, and <span class="math inline">C_{\mathrm{be}}</span> decomposes into:</p>
+<ul>
+<li>One classical membership-oracle call (gate-wise, a reversible boolean circuit for “is this subset a simplex of <span class="math inline">K</span>?” — <span class="math inline">O(n^2)</span> Toffolis for VR, counting pairwise-distance comparisons).</li>
+<li>A Jordan–Wigner-conditioned Pauli-string application (<span class="math inline">O(n)</span> Clifford gates, no T-gates).</li>
+<li>Reflection and amplitude-amplification steps (<span class="math inline">O(n)</span> gates per iteration).</li>
+</ul>
+<p>Each Toffoli costs <span class="math inline">\sim 4</span> T-gates under standard synthesis (Gidney’s measurement-based Toffoli gives <span class="math inline">\sim 2</span> T-gates; this is a modern improvement). Putting it together, for QPE precision <span class="math inline">m</span> ancilla qubits and <span class="math inline">2^m</span>-fold controlled simulation: <span class="math display">
+N_T^{\mathrm{sim}} \;=\; 2^m \cdot O(n^2 t) \cdot O(n^2) \;=\; O\bigl( 2^m \cdot n^4 \cdot t \bigr) \text{ T-gates.}
+</span> With <span class="math inline">t = \pi/\|\Delta_k\| = O(1/k)</span>, <span class="math inline">m = \log_2 n</span>, and <span class="math inline">n = 10^3, k = 2</span>: <span class="math display">
+N_T^{\mathrm{sim}} \;\sim\; 10^3 \cdot 10^{12} \cdot 1 \;\approx\; 10^{15} \text{ T-gates per QPE circuit.}
+</span> Each T-gate under magic-state distillation costs <span class="math inline">\sim 50</span> distillation cycles; at a <span class="math inline">10\ \mu\mathrm{s}</span> surface-code cycle this is <span class="math inline">\sim 5 \times 10^{-4}</span> seconds per T-gate, or <span class="math inline">\sim 5 \times 10^{11}</span> seconds per QPE circuit — about 15,000 years. That is the honest wall for naive QTDA on <span class="math inline">n = 10^3</span>.</p>
+<p><strong>Where the number can shrink.</strong> Three places:</p>
+<ol type="1">
+<li><strong>Smaller <span class="math inline">n</span>.</strong> Dropping to <span class="math inline">n = 100, k = 2</span> reduces <span class="math inline">n^4</span> by <span class="math inline">10^4</span>, bringing the circuit cost to <span class="math inline">\sim 10^{11}</span> T-gates — <span class="math inline">\sim 1.5</span> years at the same cycle rate. Still bad, but inside two to three orders of magnitude of plausibility by 2035–2040 hardware.</li>
+<li><strong>Better block-encodings.</strong> The <span class="math inline">O(n^2)</span> block-encoding normalisation of the fermionic construction is pessimistic. Recent work (the Dirac-operator-based approaches in <a href="../lectures/07-recent-work.html">Lecture 7</a>) gives block-encodings with better dependence on <span class="math inline">k</span>; a factor-of-<span class="math inline">k</span> improvement compounds through <span class="math inline">t</span> and QPE.</li>
+<li><strong>Specialised oracles.</strong> For structured input (regular clique complexes, graph classes with cheap clique-testing), <span class="math inline">C_{\mathrm{be}}</span> can drop from <span class="math inline">O(n^2)</span> to <span class="math inline">O(n \log n)</span> or better.</li>
+</ol>
+</section>
+<section id="shot-counting" class="level2">
+<h2 class="anchored" data-anchor-id="shot-counting">Shot counting</h2>
+<p>Amplitude estimation to additive precision <span class="math inline">\varepsilon_{\mathrm{AE}}</span> with confidence <span class="math inline">1 - \delta</span> requires <span class="math display">
+S \;=\; O\bigl( \varepsilon_{\mathrm{AE}}^{-1} \log(1/\delta) \bigr)
+</span> repetitions of the amplitude-estimation circuit. Each circuit uses <span class="math inline">\sim 1/\varepsilon_{\mathrm{AE}}</span> controlled-<span class="math inline">U</span> applications, so the total simulation calls scale as <span class="math inline">\varepsilon_{\mathrm{AE}}^{-2}</span> — the quadratic improvement over naive shot counting’s <span class="math inline">\varepsilon_{\mathrm{AE}}^{-3}</span> for the same confidence.</p>
+<p>For <span class="math inline">\varepsilon_{\mathrm{AE}} = 10^{-3}</span>, <span class="math inline">\delta = 10^{-3}</span>, this is <span class="math inline">\sim 10^4</span> amplitude-estimation circuits. At <span class="math inline">10^{15}</span> T-gates each, total <span class="math inline">N_T \sim 10^{19}</span> T-gates for a full estimate of one <span class="math inline">\widetilde{\beta}_k</span> at <span class="math inline">n = 10^3</span>. Ripser on the same data gives <span class="math inline">\beta_k</span> in seconds on a laptop.</p>
+<p>The honest conclusion: for <span class="math inline">n = 10^3</span>, there is no plausible quantum advantage at any precision applied TDA would care about.</p>
+</section>
+<section id="where-the-crossover-with-classical-plausibly-sits" class="level2">
+<h2 class="anchored" data-anchor-id="where-the-crossover-with-classical-plausibly-sits">Where the crossover with classical plausibly sits</h2>
+<p>Berry et al.&nbsp;2024 identify three regimes:</p>
+<ol type="1">
+<li><strong>Small <span class="math inline">n</span>, high <span class="math inline">k</span> dense clique complex.</strong> <span class="math inline">n \sim 50</span>–<span class="math inline">100</span>, <span class="math inline">k \in \{5, 6, 7\}</span>, dense Erdős–Rényi-like graphs. Here <span class="math inline">n_k = \binom{n}{k+1}</span> is combinatorially large (<span class="math inline">10^6</span>–<span class="math inline">10^9</span>) and classical dense diagonalisation is infeasible, while classical sparse Lanczos is bounded by the non-zero count of <span class="math inline">\Delta_k</span> which is <span class="math inline">O(k n_k)</span> — still <span class="math inline">10^7</span>–<span class="math inline">10^{10}</span> operations, feasible on a laptop with careful implementation but genuinely expensive. Quantum resource counts here are in the <span class="math inline">10^{10}</span>–<span class="math inline">10^{12}</span> T-gate range — within reach of mid-2030s fault-tolerant hardware under current trajectory estimates.</li>
+<li><strong>Medium <span class="math inline">n</span>, low <span class="math inline">k</span>.</strong> <span class="math inline">n \sim 500</span>–<span class="math inline">1000</span>, <span class="math inline">k \in \{1, 2\}</span>. Classical Ripser is essentially free on this regime; quantum has no plausible advantage.</li>
+<li><strong>Very large <span class="math inline">n</span>, specific input structure.</strong> <span class="math inline">n \sim 10^4</span> clique-dense graphs from quantum-information applications (e.g.&nbsp;certain spin-glass complexes where the clique count is enormous). Classical Ripser becomes marginal; quantum resource counts are <span class="math inline">\sim 10^{14}</span> T-gates, maybe reachable by 2040 under optimistic error-correction trajectories.</li>
+</ol>
+<p><strong>The honest crossover statement.</strong> Quantum-TDA crossover against classical sparse methods on real applied data exists in a narrow window: dense clique complexes at moderate <span class="math inline">n</span>, high <span class="math inline">k</span>, with uniform clique density. On the regimes applied TDA actually deploys on — persistent homology of point clouds in <span class="math inline">\mathbb{R}^d</span> with <span class="math inline">n \sim 10^3</span>–<span class="math inline">10^5</span> and <span class="math inline">k \in \{0, 1, 2\}</span> — classical algorithms will dominate for the foreseeable future.</p>
+</section>
+<section id="implications-for-nisq-era-quantum-tda" class="level2">
+<h2 class="anchored" data-anchor-id="implications-for-nisq-era-quantum-tda">Implications for NISQ-era quantum TDA</h2>
+<p>A perennial temptation is to run “quantum TDA” on a near-term NISQ device as a demonstration. Three things to be honest about:</p>
+<ol type="1">
+<li><strong>NISQ-era noise erases the advantage.</strong> QPE requires circuit depth <span class="math inline">\sim 2^m</span> — exponential in the precision — with high-fidelity gates throughout. At current gate fidelities of <span class="math inline">\sim 99\%</span>, circuits beyond <span class="math inline">\sim 100</span> gates are dominated by noise. Any “demo” on <span class="math inline">n &gt; 5</span> is running on a decohered state.</li>
+<li><strong>Variational / hybrid approaches change the problem.</strong> Some recent work replaces QPE with VQE-style energy minimisation to find the ground state (kernel) of <span class="math inline">\Delta_k</span>. This is a different algorithm and has different convergence guarantees — not the LGZ speedup, not the Hayakawa speedup, and typically no complexity-theoretic guarantee at all. Call it a “quantum-inspired heuristic,” not a quantum-TDA advantage.</li>
+<li><strong>A demo is not an advantage.</strong> Running QTDA on a 3-vertex triangle (as in <a href="../labs/01-lgz-toy-implementation.html">Lab 1</a>) is a valuable pedagogical exercise and checks every mechanical step of the pipeline. It is not evidence for or against practical quantum advantage; it is 7 orders of magnitude away from any regime where an advantage could manifest.</li>
+</ol>
+</section>
+<section id="methodological-lesson" class="level2">
+<h2 class="anchored" data-anchor-id="methodological-lesson">Methodological lesson</h2>
+<p>The Berry et al.&nbsp;2024 exercise should be mandatory for every quantum-algorithms paper that claims a practical advantage: write down the full logical-qubit count, write down the T-gate count including every subroutine, compare against <em>the best</em> classical algorithm (not a strawman), and locate the crossover explicitly. Papers that fail this — especially papers that quote asymptotic big-<span class="math inline">O</span> bounds and leave constants unstated — should be read with the question “what happens when I plug in <span class="math inline">n = 10^3</span> and count everything?” Most of the time the answer is “nothing that beats a laptop.”</p>
+<p>This is not a critique of quantum algorithms research. It is the bar the field has to clear for its advantage claims to mean anything to users of the resulting algorithms.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><strong>Berry, Dominic W., et al.</strong> “Analyzing prospects for quantum advantage in topological data analysis.” <em>PRX Quantum</em> 5 (2024), 010319. [canonical] The resource-estimation paper this lecture summarises. The template every QTDA advantage claim should now follow.</li>
+<li><strong>Gidney, Craig.</strong> “Halving the cost of quantum addition.” <em>Quantum</em> 2 (2018), 74. arXiv:1709.06648. [canonical] The measurement-based Toffoli that halves the T-gate count of the dominant subroutines.</li>
+<li><strong>Litinski, Daniel.</strong> “A game of surface codes: large-scale quantum computing with lattice surgery.” <em>Quantum</em> 3 (2019), 128. arXiv:1808.02892. [canonical] The surface-code resource model this lecture’s physical-qubit estimates use.</li>
+<li><strong>Beverland, Michael E., et al.</strong> “Assessing requirements to scale to practical quantum advantage.” arXiv:2211.07629 (2022). [preprint, unverified] The Microsoft resource-estimation framework; useful methodological cross-check.</li>
+<li><strong>Bauer, Ulrich.</strong> “Ripser: efficient computation of Vietoris–Rips persistence barcodes.” <em>Journal of Applied and Computational Topology</em> 5 (2021), 391–423. [canonical] The classical baseline against which quantum TDA must demonstrate a crossover.</li>
+<li><strong>Dalzell, Alexander M., et al.</strong> “Quantum algorithms: A survey of applications and end-to-end complexities.” arXiv:2310.03011 (2023). [preprint, unverified] Section 9.4 for the end-to-end accounting of quantum TDA in context.</li>
+</ul>
+</section>
+<section id="next" class="level2">
+<h2 class="anchored" data-anchor-id="next">Next</h2>
+<p><a href="../lectures/07-recent-work.html">Lecture 7 · Recent work and open directions</a> — the 2023–2026 developments: Dirac-operator block-encodings, structured-input algorithms, and the open questions a serious researcher would pick up today.</p>
 
 
 <!-- -->
@@ -1162,32 +1295,127 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../lectures/07-recent-work.html" class="pagination-link" aria-label="7 · Recent work (2025–2026) and open directions">
-        <span class="nav-page-text">7 · Recent work (2025–2026) and open directions</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../lectures/07-recent-work.html" class="pagination-link" aria-label="7 · Recent work and open directions">
+        <span class="nav-page-text">7 · Recent work and open directions</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "6 · Berry et al. (2024) — resource estimates"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "How many logical qubits, how many T-gates, how many shots — for a QTDA advantage in practice"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "AIRINA Labs"</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>**Reference.** Berry, D. W., et al. (2024). *Analyzing prospects for quantum advantage in topological data analysis.* PRX Quantum 5, 010319.</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this paper adds</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>Previous work argued *asymptotic* speed-ups. Berry et al. ask the harder question: **given the current state of fault-tolerant quantum computing, how many resources would a QTDA advantage actually require?** They write down the full logical-qubit count, T-gate count, and query complexity for several problem families, and compare against GUDHI / Ripser on the same inputs.</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>*To be written: the resource-estimation methodology · the specific instances where fault-tolerant QTDA plausibly beats classical · where the current gate-count is prohibitive · implications for NISQ-era QTDA.*</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Why this paper matters</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>It replaces vague "exponential-vs-polynomial" claims with concrete resource counts. The exercise it puts the field through — "write down the gate count, include every subroutine, be honest about the constants" — should be mandatory for every QTDA paper.</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>→ <span class="co">[</span><span class="ot">Lecture 7 · Recent work (2025–2026)</span><span class="co">](07-recent-work.qmd)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "6 · Resource estimates"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Logical qubits, T-gates and shots — what quantum TDA costs when you count honestly"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "Concrete fault-tolerant resource counts for quantum TDA. Logical-qubit accounting for the simplex register, T-gate accounting for the Hamiltonian-simulation step, shot-count accounting for amplitude estimation, and the crossover analysis that locates where — and whether — a quantum-TDA advantage over classical Ripser / sparse-Lanczos is plausible."</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "AIRINA Labs"</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## What you'll get from this lecture</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>By the end of this page you'll be able to:</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Compute the logical-qubit count of a fault-tolerant QTDA implementation given $n$, $k$, QPE precision $m$, and amplitude-estimation precision — and distinguish *logical* from *physical* qubit counts.</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Estimate the T-gate count of the Hamiltonian-simulation subroutine for $e^{i \Delta_k t}$ via a qubitised block-encoding, with explicit scaling in $n$, $k$ and precision $\varepsilon$.</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Write down the shot count for amplitude-estimation-based readout of $\widetilde{\beta}_k$ and read off the crossover against classical Ripser / sparse Lanczos.</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>State the Berry et al. 2024 finding: on current fault-tolerant cost models, the quantum-TDA crossover against classical sparse methods lies well into the millions of T-gates and thousands of logical qubits, with specific problem classes where it is plausibly reachable before 2030 and others where it is not.</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why resource estimates matter</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>Asymptotic complexity statements of the LGZ (<span class="co">[</span><span class="ot">Lecture 3</span><span class="co">](03-lgz-2016.qmd)</span>) and Hayakawa (<span class="co">[</span><span class="ot">Lecture 4</span><span class="co">](04-hayakawa-2022.qmd)</span>) form $T = \widetilde{O}(n^a / \varepsilon^b)$ collapse constants, logarithms and even the choice of simulation primitive into the $\widetilde{O}$. Those constants and logarithms are not cosmetic: the difference between "$10^9$ T-gates" and "$10^{18}$ T-gates" is the difference between "demo in the late 2020s on a fault-tolerant machine with $\sim 10^6$ physical qubits" and "nothing in the foreseeable future."</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>Berry, Su, Tong and collaborators wrote down the full accounting for several QTDA problem families in a 2024 paper that broke the field's habit of citing the asymptotic bound as if it were the actual resource cost. The upshot is a sobering picture that nevertheless identifies specific instances where quantum TDA plausibly crosses the classical line on fault-tolerant hardware of the next decade.</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="fu">## Logical-qubit counting</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>**The simplex register.** In the LGZ encoding of [Lecture 2](02-quantum-tda-pipeline.qmd), simplices on $n$ vertices are indexed by $n$-bit indicator strings. A clique complex on $n$ vertices therefore needs an **$n$-qubit** system register, independent of which dimension $k$ we care about. The alternative "ordinal" encoding directly indexes simplices by their position in some ordering, needing $\lceil \log_2 \binom{n}{k+1} \rceil$ qubits — logarithmically fewer — but at the cost of a much more expensive boundary-operator implementation. Current resource estimates use the $n$-qubit indicator encoding because the gate cost of the alternative overwhelms the qubit savings.</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>**QPE ancilla.** Quantum phase estimation uses $m = \lceil \log_2(1/\varepsilon_{\mathrm{QPE}}) \rceil$ ancilla qubits, where $\varepsilon_{\mathrm{QPE}}$ is the precision to which eigenphases must be resolved. For resolving zero from the smallest non-zero eigenvalue $\lambda_1 = \Omega(\gamma)$ on a Vietoris–Rips filtration of a point cloud with modest spectral gap, $\varepsilon_{\mathrm{QPE}} \sim \gamma/4$ is typical, giving $m \approx \log_2(4/\gamma)$. In regimes with $\gamma \sim 1/n$, $m \approx \log_2 n + 2$.</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>**Amplitude-estimation ancilla.** Amplitude estimation on the "phase = 0" projector uses a further $m_{\mathrm{AE}} = \lceil \log_2(1/\varepsilon_{\mathrm{AE}}) \rceil$ ancilla, where $\varepsilon_{\mathrm{AE}}$ is the precision on $\widetilde{\beta}_k$. For $\varepsilon_{\mathrm{AE}} = 10^{-3}$ (resolving three decimal digits of $\widetilde{\beta}_k$), $m_{\mathrm{AE}} \approx 10$.</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>**Block-encoding and junk ancilla.** The qubitised block-encoding of $\Delta_k$ requires $O(\log n)$ additional ancilla qubits for the LCU-style indexing of its constituent terms, and oracle-implementation ancillae that depend on the specific oracle representation (classical boundary-computation circuit).</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>**Totals for a representative instance.** For $n = 10^3$, $k = 2$, $\varepsilon_{\mathrm{AE}} = 10^{-3}$, $\gamma \sim 10^{-2}$:</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>Q_{\mathrm{logical}} \;\approx\; n + m + m_{\mathrm{AE}} + O(\log n) \;\approx\; 1000 + 9 + 10 + O(10) \;\approx\; 1030 \text{ logical qubits.}</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>**Physical qubits.** Under surface-code error correction at $10^{-3}$ physical error rate and $10^{-15}$ logical error rate per gate, each logical qubit costs $\sim 10^3$–$10^4$ physical qubits. The $10^3$ logical qubits above translate to $10^6$–$10^7$ physical qubits — comfortably past any machine built or seriously announced by any lab as of late 2026. A smaller demo at $n = 50, k = 2$ needs $\sim 70$ logical qubits, or $\sim 10^5$ physical qubits in the same error model — still beyond current fault-tolerant hardware but closer to the frontier.</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="fu">## T-gate counting for Hamiltonian simulation</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>The dominant gate-cost contribution is **Hamiltonian simulation of $e^{i \Delta_k t}$**. Qubitisation gives</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>T_{\mathrm{sim}} \;=\; \widetilde{O}\bigl( \alpha t + \log(1/\varepsilon_{\mathrm{sim}}) \bigr) \cdot C_{\mathrm{be}}</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>quantum queries to a block-encoding of $\Delta_k$, where $\alpha$ is the block-encoding normalisation and $C_{\mathrm{be}}$ is the gate cost of a single block-encoding query. For the LGZ fermionic construction on an $n$-vertex complex, $\alpha = O(n^2)$ generously bounded, and $C_{\mathrm{be}}$ decomposes into:</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>One classical membership-oracle call (gate-wise, a reversible boolean circuit for "is this subset a simplex of $K$?" — $O(n^2)$ Toffolis for VR, counting pairwise-distance comparisons).</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A Jordan–Wigner-conditioned Pauli-string application ($O(n)$ Clifford gates, no T-gates).</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Reflection and amplitude-amplification steps ($O(n)$ gates per iteration).</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>Each Toffoli costs $\sim 4$ T-gates under standard synthesis (Gidney's measurement-based Toffoli gives $\sim 2$ T-gates; this is a modern improvement). Putting it together, for QPE precision $m$ ancilla qubits and $2^m$-fold controlled simulation:</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>N_T^{\mathrm{sim}} \;=\; 2^m \cdot O(n^2 t) \cdot O(n^2) \;=\; O\bigl( 2^m \cdot n^4 \cdot t \bigr) \text{ T-gates.}</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>With $t = \pi/<span class="sc">\|</span>\Delta_k<span class="sc">\|</span> = O(1/k)$, $m = \log_2 n$, and $n = 10^3, k = 2$:</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>N_T^{\mathrm{sim}} \;\sim\; 10^3 \cdot 10^{12} \cdot 1 \;\approx\; 10^{15} \text{ T-gates per QPE circuit.}</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>Each T-gate under magic-state distillation costs $\sim 50$ distillation cycles; at a $10\ \mu\mathrm{s}$ surface-code cycle this is $\sim 5 \times 10^{-4}$ seconds per T-gate, or $\sim 5 \times 10^{11}$ seconds per QPE circuit — about 15,000 years. That is the honest wall for naive QTDA on $n = 10^3$.</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>**Where the number can shrink.** Three places:</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Smaller $n$.** Dropping to $n = 100, k = 2$ reduces $n^4$ by $10^4$, bringing the circuit cost to $\sim 10^{11}$ T-gates — $\sim 1.5$ years at the same cycle rate. Still bad, but inside two to three orders of magnitude of plausibility by 2035–2040 hardware.</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Better block-encodings.** The $O(n^2)$ block-encoding normalisation of the fermionic construction is pessimistic. Recent work (the Dirac-operator-based approaches in <span class="co">[</span><span class="ot">Lecture 7</span><span class="co">](07-recent-work.qmd)</span>) gives block-encodings with better dependence on $k$; a factor-of-$k$ improvement compounds through $t$ and QPE.</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Specialised oracles.** For structured input (regular clique complexes, graph classes with cheap clique-testing), $C_{\mathrm{be}}$ can drop from $O(n^2)$ to $O(n \log n)$ or better.</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="fu">## Shot counting</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>Amplitude estimation to additive precision $\varepsilon_{\mathrm{AE}}$ with confidence $1 - \delta$ requires</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>S \;=\; O\bigl( \varepsilon_{\mathrm{AE}}^{-1} \log(1/\delta) \bigr)</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>repetitions of the amplitude-estimation circuit. Each circuit uses $\sim 1/\varepsilon_{\mathrm{AE}}$ controlled-$U$ applications, so the total simulation calls scale as $\varepsilon_{\mathrm{AE}}^{-2}$ — the quadratic improvement over naive shot counting's $\varepsilon_{\mathrm{AE}}^{-3}$ for the same confidence.</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>For $\varepsilon_{\mathrm{AE}} = 10^{-3}$, $\delta = 10^{-3}$, this is $\sim 10^4$ amplitude-estimation circuits. At $10^{15}$ T-gates each, total $N_T \sim 10^{19}$ T-gates for a full estimate of one $\widetilde{\beta}_k$ at $n = 10^3$. Ripser on the same data gives $\beta_k$ in seconds on a laptop.</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>The honest conclusion: for $n = 10^3$, there is no plausible quantum advantage at any precision applied TDA would care about.</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a><span class="fu">## Where the crossover with classical plausibly sits</span></span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>Berry et al. 2024 identify three regimes:</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Small $n$, high $k$ dense clique complex.** $n \sim 50$–$100$, $k \in <span class="sc">\{</span>5, 6, 7<span class="sc">\}</span>$, dense Erdős–Rényi-like graphs. Here $n_k = \binom{n}{k+1}$ is combinatorially large ($10^6$–$10^9$) and classical dense diagonalisation is infeasible, while classical sparse Lanczos is bounded by the non-zero count of $\Delta_k$ which is $O(k n_k)$ — still $10^7$–$10^{10}$ operations, feasible on a laptop with careful implementation but genuinely expensive. Quantum resource counts here are in the $10^{10}$–$10^{12}$ T-gate range — within reach of mid-2030s fault-tolerant hardware under current trajectory estimates.</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Medium $n$, low $k$.** $n \sim 500$–$1000$, $k \in <span class="sc">\{</span>1, 2<span class="sc">\}</span>$. Classical Ripser is essentially free on this regime; quantum has no plausible advantage.</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Very large $n$, specific input structure.** $n \sim 10^4$ clique-dense graphs from quantum-information applications (e.g. certain spin-glass complexes where the clique count is enormous). Classical Ripser becomes marginal; quantum resource counts are $\sim 10^{14}$ T-gates, maybe reachable by 2040 under optimistic error-correction trajectories.</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>**The honest crossover statement.** Quantum-TDA crossover against classical sparse methods on real applied data exists in a narrow window: dense clique complexes at moderate $n$, high $k$, with uniform clique density. On the regimes applied TDA actually deploys on — persistent homology of point clouds in $\mathbb{R}^d$ with $n \sim 10^3$–$10^5$ and $k \in <span class="sc">\{</span>0, 1, 2<span class="sc">\}</span>$ — classical algorithms will dominate for the foreseeable future.</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a><span class="fu">## Implications for NISQ-era quantum TDA</span></span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>A perennial temptation is to run "quantum TDA" on a near-term NISQ device as a demonstration. Three things to be honest about:</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**NISQ-era noise erases the advantage.** QPE requires circuit depth $\sim 2^m$ — exponential in the precision — with high-fidelity gates throughout. At current gate fidelities of $\sim 99\%$, circuits beyond $\sim 100$ gates are dominated by noise. Any "demo" on $n &gt; 5$ is running on a decohered state.</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Variational / hybrid approaches change the problem.** Some recent work replaces QPE with VQE-style energy minimisation to find the ground state (kernel) of $\Delta_k$. This is a different algorithm and has different convergence guarantees — not the LGZ speedup, not the Hayakawa speedup, and typically no complexity-theoretic guarantee at all. Call it a "quantum-inspired heuristic," not a quantum-TDA advantage.</span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**A demo is not an advantage.** Running QTDA on a 3-vertex triangle (as in <span class="co">[</span><span class="ot">Lab 1</span><span class="co">](../labs/01-lgz-toy-implementation.qmd)</span>) is a valuable pedagogical exercise and checks every mechanical step of the pipeline. It is not evidence for or against practical quantum advantage; it is 7 orders of magnitude away from any regime where an advantage could manifest.</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a><span class="fu">## Methodological lesson</span></span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>The Berry et al. 2024 exercise should be mandatory for every quantum-algorithms paper that claims a practical advantage: write down the full logical-qubit count, write down the T-gate count including every subroutine, compare against *the best* classical algorithm (not a strawman), and locate the crossover explicitly. Papers that fail this — especially papers that quote asymptotic big-$O$ bounds and leave constants unstated — should be read with the question "what happens when I plug in $n = 10^3$ and count everything?" Most of the time the answer is "nothing that beats a laptop."</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>This is not a critique of quantum algorithms research. It is the bar the field has to clear for its advantage claims to mean anything to users of the resulting algorithms.</span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a><span class="fu">## References</span></span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Berry, Dominic W., et al.** "Analyzing prospects for quantum advantage in topological data analysis." *PRX Quantum* 5 (2024), 010319. <span class="co">[</span><span class="ot">canonical</span><span class="co">]</span> The resource-estimation paper this lecture summarises. The template every QTDA advantage claim should now follow.</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Gidney, Craig.** "Halving the cost of quantum addition." *Quantum* 2 (2018), 74. arXiv:1709.06648. <span class="co">[</span><span class="ot">canonical</span><span class="co">]</span> The measurement-based Toffoli that halves the T-gate count of the dominant subroutines.</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Litinski, Daniel.** "A game of surface codes: large-scale quantum computing with lattice surgery." *Quantum* 3 (2019), 128. arXiv:1808.02892. <span class="co">[</span><span class="ot">canonical</span><span class="co">]</span> The surface-code resource model this lecture's physical-qubit estimates use.</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Beverland, Michael E., et al.** "Assessing requirements to scale to practical quantum advantage." arXiv:2211.07629 (2022). <span class="co">[</span><span class="ot">preprint, unverified</span><span class="co">]</span> The Microsoft resource-estimation framework; useful methodological cross-check.</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Bauer, Ulrich.** "Ripser: efficient computation of Vietoris–Rips persistence barcodes." *Journal of Applied and Computational Topology* 5 (2021), 391–423. <span class="co">[</span><span class="ot">canonical</span><span class="co">]</span> The classical baseline against which quantum TDA must demonstrate a crossover.</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Dalzell, Alexander M., et al.** "Quantum algorithms: A survey of applications and end-to-end complexities." arXiv:2310.03011 (2023). <span class="co">[</span><span class="ot">preprint, unverified</span><span class="co">]</span> Section 9.4 for the end-to-end accounting of quantum TDA in context.</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next</span></span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Lecture 7 · Recent work and open directions</span><span class="co">](07-recent-work.qmd)</span> — the 2023–2026 developments: Dirac-operator block-encodings, structured-input algorithms, and the open questions a serious researcher would pick up today.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

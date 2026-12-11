@@ -7,9 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="AIRINA Labs">
-<meta name="dcterms.date" content="2026-12-10">
+<meta name="dcterms.date" content="2026-12-11">
+<meta name="description" content="A careful walk-through of the LGZ algorithm — fermionic encoding of the boundary operator, Grover-style simplex-register preparation, Hamiltonian simulation of the combinatorial Laplacian, phase-estimation readout of the kernel dimension — with an explicit statement of the complexity theorem and of the four conditions under which the stated speed-up holds.">
 
-<title>3 · Lloyd, Garnerone &amp; Zanardi (2016) – Quantum TDA — AIRINA Labs</title>
+<title>3 · Lloyd, Garnerone and Zanardi (2016) – Quantum TDA — AIRINA Labs</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -87,9 +88,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c36e5510a9883e0173856dce3fa20177.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8257bcfefb53ce571a305e9cff3adb0f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c36e5510a9883e0173856dce3fa20177.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-cf4ee3f2a56ed626dcda9eaeb9372f4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-db57d11e7a795af70f882a508b90b36a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-cf4ee3f2a56ed626dcda9eaeb9372f4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -119,6 +120,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
@@ -328,7 +372,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="../lectures/03-lgz-2016.html">
- <span class="dropdown-text">3 · Lloyd, Garnerone &amp; Zanardi (2016)</span></a>
+ <span class="dropdown-text">3 · Lloyd, Garnerone and Zanardi (2016)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../lectures/04-hayakawa-2022.html">
@@ -340,11 +384,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="../lectures/06-resource-estimates.html">
- <span class="dropdown-text">6 · Berry et al.&nbsp;(2024) — resource estimates</span></a>
+ <span class="dropdown-text">6 · Resource estimates</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../lectures/07-recent-work.html">
- <span class="dropdown-text">7 · Recent work (2025–2026) and open directions</span></a>
+ <span class="dropdown-text">7 · Recent work and open directions</span></a>
   </li>  
     </ul>
   </li>
@@ -404,7 +448,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-classical-tda-recap.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/03-lgz-2016.html">3 · Lloyd, Garnerone &amp; Zanardi (2016)</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-classical-tda-recap.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/03-lgz-2016.html">3 · Lloyd, Garnerone and Zanardi (2016)</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -443,7 +487,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/03-lgz-2016.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">3 · Lloyd, Garnerone &amp; Zanardi (2016)</span></a>
+ <span class="menu-text">3 · Lloyd, Garnerone and Zanardi (2016)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -461,13 +505,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/06-resource-estimates.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">6 · Berry et al.&nbsp;(2024) — resource estimates</span></a>
+ <span class="menu-text">6 · Resource estimates</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/07-recent-work.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">7 · Recent work (2025–2026) and open directions</span></a>
+ <span class="menu-text">7 · Recent work and open directions</span></a>
   </div>
 </li>
       </ul>
@@ -514,8 +558,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-claim" id="toc-the-claim" class="nav-link active" data-scroll-target="#the-claim">The claim</a></li>
-  <li><a href="#why-it-matters" id="toc-why-it-matters" class="nav-link" data-scroll-target="#why-it-matters">Why it matters</a></li>
+  <li><a href="#what-youll-get-from-this-lecture" id="toc-what-youll-get-from-this-lecture" class="nav-link active" data-scroll-target="#what-youll-get-from-this-lecture">What you’ll get from this lecture</a></li>
+  <li><a href="#the-claim-in-one-paragraph" id="toc-the-claim-in-one-paragraph" class="nav-link" data-scroll-target="#the-claim-in-one-paragraph">The claim, in one paragraph</a></li>
+  <li><a href="#encoding-the-complex" id="toc-encoding-the-complex" class="nav-link" data-scroll-target="#encoding-the-complex">Encoding the complex</a></li>
+  <li><a href="#the-boundary-operator-as-a-fermionic-operator" id="toc-the-boundary-operator-as-a-fermionic-operator" class="nav-link" data-scroll-target="#the-boundary-operator-as-a-fermionic-operator">The boundary operator as a fermionic operator</a></li>
+  <li><a href="#stage-1-the-lgz-simplex-preparation-subroutine" id="toc-stage-1-the-lgz-simplex-preparation-subroutine" class="nav-link" data-scroll-target="#stage-1-the-lgz-simplex-preparation-subroutine">Stage 1 — the LGZ simplex-preparation subroutine</a></li>
+  <li><a href="#stage-2-lcu-simulation-of-the-laplacian" id="toc-stage-2-lcu-simulation-of-the-laplacian" class="nav-link" data-scroll-target="#stage-2-lcu-simulation-of-the-laplacian">Stage 2 — LCU simulation of the Laplacian</a></li>
+  <li><a href="#stage-3-qpe-readout-of-the-kernel" id="toc-stage-3-qpe-readout-of-the-kernel" class="nav-link" data-scroll-target="#stage-3-qpe-readout-of-the-kernel">Stage 3 — QPE readout of the kernel</a></li>
+  <li><a href="#the-complexity-theorem-informal" id="toc-the-complexity-theorem-informal" class="nav-link" data-scroll-target="#the-complexity-theorem-informal">The complexity theorem (informal)</a></li>
+  <li><a href="#when-the-lgz-speed-up-is-real-and-when-it-is-not" id="toc-when-the-lgz-speed-up-is-real-and-when-it-is-not" class="nav-link" data-scroll-target="#when-the-lgz-speed-up-is-real-and-when-it-is-not">When the LGZ speed-up is real — and when it is not</a></li>
+  <li><a href="#what-lgz-definitely-did" id="toc-what-lgz-definitely-did" class="nav-link" data-scroll-target="#what-lgz-definitely-did">What LGZ definitely did</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/AIRINA-Labs/quantum-tda/edit/main/lectures/03-lgz-2016.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/quantum-tda/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -523,12 +577,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-classical-tda-recap.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/03-lgz-2016.html">3 · Lloyd, Garnerone &amp; Zanardi (2016)</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/01-classical-tda-recap.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/03-lgz-2016.html">3 · Lloyd, Garnerone and Zanardi (2016)</a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">3 · Lloyd, Garnerone &amp; Zanardi (2016)</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
-<p class="subtitle lead">The foundational quantum-TDA algorithm</p>
+<div class="quarto-title-block"><div><h1 class="title">3 · Lloyd, Garnerone and Zanardi (2016)</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">The first end-to-end quantum algorithm for Betti-number estimation</p>
 </div>
 
+<div>
+  <div class="description">
+    A careful walk-through of the LGZ algorithm — fermionic encoding of the boundary operator, Grover-style simplex-register preparation, Hamiltonian simulation of the combinatorial Laplacian, phase-estimation readout of the kernel dimension — with an explicit statement of the complexity theorem and of the four conditions under which the stated speed-up holds.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -543,7 +602,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 10, 2026</p>
+      <p class="date">December 11, 2026</p>
     </div>
   </div>
   
@@ -555,16 +614,119 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><strong>Reference.</strong> Lloyd, S., Garnerone, S., &amp; Zanardi, P. (2016). <em>Quantum algorithms for topological and geometric analysis of data.</em> Nature Communications 7, 10138. <a href="https://doi.org/10.1038/ncomms10138">DOI: 10.1038/ncomms10138</a>. Open access.</p>
-<section id="the-claim" class="level2">
-<h2 class="anchored" data-anchor-id="the-claim">The claim</h2>
-<p>An efficient quantum algorithm for estimating <strong>normalised Betti numbers</strong> of simplicial complexes built from point-cloud data, with running time polynomial in the number of points, the homology dimension, and the inverse accuracy.</p>
-<p><em>To be written: the three subroutines (Grover-style simplex membership, mixed-state preparation, phase estimation on the combinatorial Laplacian) · exact statement of the complexity theorem · what the normalisation hides · the implicit input-model assumption that distinguishes LGZ from a problem-solving algorithm.</em></p>
+<section id="what-youll-get-from-this-lecture" class="level2">
+<h2 class="anchored" data-anchor-id="what-youll-get-from-this-lecture">What you’ll get from this lecture</h2>
+<p>By the end of this page you’ll be able to:</p>
+<ul>
+<li>Write down the fermionic realisation of the simplicial boundary operator used in LGZ, and check it reproduces the sign convention of <a href="../lectures/01-classical-tda-recap.html">Lecture 1</a>.</li>
+<li>Reconstruct the LGZ algorithm as a particular instantiation of the three-stage pipeline of <a href="../lectures/02-quantum-tda-pipeline.html">Lecture 2</a> — Grover-amplified simplex preparation, LCU-style Laplacian simulation, QPE kernel-dimension readout.</li>
+<li>Quote the LGZ complexity theorem and identify the four conditions (dense clique complex, bounded condition number, gapped spectrum, additive-precision regime) under which the stated speed-up is meaningful.</li>
+<li>Say precisely what the LGZ “exponential speed-up” is over — the classical baseline it beats and the classical baselines it does not.</li>
+</ul>
 </section>
-<section id="why-it-matters" class="level2">
-<h2 class="anchored" data-anchor-id="why-it-matters">Why it matters</h2>
-<p>LGZ was the first paper to argue a <strong>polynomial-vs-combinatorial</strong> separation for a natural learning-adjacent task, and it set the vocabulary (clique-dense inputs, normalised Betti, Laplacian spectrum) that every subsequent paper uses.</p>
-<p>→ <a href="../lectures/04-hayakawa-2022.html">Lecture 4 · Hayakawa (2022)</a></p>
+<section id="the-claim-in-one-paragraph" class="level2">
+<h2 class="anchored" data-anchor-id="the-claim-in-one-paragraph">The claim, in one paragraph</h2>
+<p>LGZ’s claim: there is a quantum algorithm that, given access to a simplicial complex <span class="math inline">K</span> on <span class="math inline">n</span> vertices via a sparse membership oracle, estimates the normalised Betti number <span class="math inline">\widetilde{\beta}_k = \beta_k(K) / n_k</span> to additive precision <span class="math inline">\varepsilon</span> with probability at least <span class="math inline">1 - \delta</span>, in time <span class="math display">
+T_{\mathrm{LGZ}} \;=\; \widetilde{O}\!\left( \frac{n^{5/2}}{\varepsilon^2 \gamma^2} \cdot \frac{1}{\sqrt{p_k}} \cdot \log(1/\delta) \right),
+</span> where <span class="math inline">\gamma</span> is the spectral gap between zero and the smallest non-zero eigenvalue of the Laplacian <span class="math inline">\Delta_k</span> restricted to the on-complex subspace, and <span class="math inline">p_k = n_k / \binom{n}{k+1}</span> is the fraction of candidate <span class="math inline">(k+1)</span>-subsets that are actually <span class="math inline">k</span>-simplices of <span class="math inline">K</span>. The classical comparison baseline LGZ beat was naive <span class="math inline">O(n_k^3)</span> dense diagonalisation of <span class="math inline">\Delta_k</span> — exponential in <span class="math inline">n</span> when <span class="math inline">n_k = \Theta(\binom{n}{k+1})</span>. Whether the quantum algorithm also beats <em>sparse-Lanczos</em> classical methods is the subject of <a href="../lectures/05-advantage-debate.html">Lecture 5</a>; on many of the regimes where LGZ claims a speed-up, it does not.</p>
+<p>The rest of this lecture is the structural walk-through behind this bound.</p>
+</section>
+<section id="encoding-the-complex" class="level2">
+<h2 class="anchored" data-anchor-id="encoding-the-complex">Encoding the complex</h2>
+<p>LGZ use the <span class="math inline">n</span>-qubit indicator encoding of <a href="../lectures/02-quantum-tda-pipeline.html">Lecture 2</a>: a simplex <span class="math inline">\sigma \subseteq V</span> is a computational basis state <span class="math inline">|\sigma\rangle = |x_1 \cdots x_n\rangle</span> with <span class="math inline">x_v = 1</span> iff <span class="math inline">v \in \sigma</span>. Access to the complex is through a classical oracle <span class="math inline">f_K : \{0,1\}^n \to \{0,1\}</span> with <span class="math inline">f_K(x) = 1</span> iff <span class="math inline">\{v : x_v = 1\}</span> is a simplex of <span class="math inline">K</span>. The quantum version of this is the standard unitary extension <span class="math display">
+O_K : |x\rangle |y\rangle \;\mapsto\; |x\rangle |y \oplus f_K(x)\rangle.
+</span> For Vietoris–Rips complexes <span class="math inline">f_K</span> is cheap to compute — check that the maximum pairwise distance among the chosen vertices is at most <span class="math inline">\varepsilon</span> — so the oracle is efficient in the problem-specific sense. For clique complexes of a graph <span class="math inline">G</span>, <span class="math inline">f_K</span> just checks that the selected vertex set induces a clique. We treat <span class="math inline">O_K</span> as a single primitive throughout.</p>
+</section>
+<section id="the-boundary-operator-as-a-fermionic-operator" class="level2">
+<h2 class="anchored" data-anchor-id="the-boundary-operator-as-a-fermionic-operator">The boundary operator as a fermionic operator</h2>
+<p>LGZ’s key observation is that the oriented simplicial boundary operator <span class="math inline">d_k</span> can be realised as a specific fermionic operator on <span class="math inline">\mathcal{H} = (\mathbb{C}^2)^{\otimes n}</span>. For each vertex <span class="math inline">v \in \{1, \ldots, n\}</span> introduce fermionic annihilation operators <span class="math inline">a_v</span> satisfying <span class="math inline">\{a_v, a_w^\dagger\} = \delta_{vw}</span> under the Jordan–Wigner transformation <span class="math display">
+a_v \;=\; \Bigl(\prod_{u &lt; v} Z_u\Bigr) \cdot \frac{X_v + i Y_v}{2}.
+</span> The Jordan–Wigner string provides exactly the signs that match the oriented simplicial boundary convention <span class="math inline">d_k [v_0, \ldots, v_k] = \sum_i (-1)^i [v_0, \ldots, \widehat{v_i}, \ldots, v_k]</span>. LGZ then define <span class="math display">
+B \;=\; \sum_{v=1}^{n} a_v,
+</span> which as an operator on the indicator-encoded Hilbert space acts on simplex basis states <span class="math inline">|\sigma\rangle</span> by removing one vertex at a time <em>with the correct signs</em>. Projecting to the on-complex subspace via <span class="math inline">P_K</span> gives the on-complex boundary <span class="math display">
+\widetilde{B}_K \;=\; P_K B P_K,
+</span> and the full on-complex Laplacian is <span class="math display">
+\widetilde{\Delta}_K \;=\; \widetilde{B}_K^\dagger \widetilde{B}_K + \widetilde{B}_K \widetilde{B}_K^\dagger \;=\; P_K \bigl(B^\dagger B + B B^\dagger\bigr) P_K.
+</span> A short calculation using <span class="math inline">\{a_v, a_w^\dagger\} = \delta_{vw}</span> shows that <span class="math inline">B^\dagger B + B B^\dagger = n \cdot I</span>, i.e.&nbsp;in the bulk Hilbert space the Laplacian is a multiple of the identity — the structure of the complex enters entirely through the projector <span class="math inline">P_K</span>. Restricting back to the <span class="math inline">k</span>-simplex subspace <span class="math inline">\mathcal{H}_{K,k}</span> recovers the combinatorial Laplacian <span class="math inline">\Delta_k</span> of <a href="../lectures/01-classical-tda-recap.html">Lecture 1</a>.</p>
+<p><strong>Why this encoding is good.</strong> Three practical reasons:</p>
+<ol type="1">
+<li><span class="math inline">B</span> is a sum of <span class="math inline">n</span> local operators (each <span class="math inline">a_v</span> is a Pauli-string of weight at most <span class="math inline">n</span> under Jordan–Wigner, but the operator itself acts on a single site plus a string of <span class="math inline">Z</span>s), so block-encoding <span class="math inline">B</span> is a direct application of LCU.</li>
+<li>The sign convention of the oriented boundary is automatic — no bookkeeping of simplex orientations.</li>
+<li>The projector <span class="math inline">P_K</span> can be implemented by a single call to <span class="math inline">O_K</span> plus an uncomputation, and amplitude-amplifying <span class="math inline">P_K</span> gives the simplex-mixture state preparation.</li>
+</ol>
+</section>
+<section id="stage-1-the-lgz-simplex-preparation-subroutine" class="level2">
+<h2 class="anchored" data-anchor-id="stage-1-the-lgz-simplex-preparation-subroutine">Stage 1 — the LGZ simplex-preparation subroutine</h2>
+<p>Start with the uniform superposition over all size-<span class="math inline">(k+1)</span> subsets of <span class="math inline">V</span>: <span class="math display">
+|\psi_{\mathrm{Dicke}}^{n,k+1}\rangle \;=\; \binom{n}{k+1}^{-1/2} \sum_{|\sigma| = k+1} |\sigma\rangle.
+</span> This is a <strong>Dicke state</strong> and has an explicit <span class="math inline">O(n k)</span>-depth preparation circuit (Bärtschi &amp; Eidenbenz, <em>LATIN 2019</em>, arXiv:1904.07358). Applying <span class="math inline">O_K</span> to an ancilla and measuring, conditional on the ancilla reading <span class="math inline">1</span>, yields the uniform superposition over <em>on-complex</em> <span class="math inline">k</span>-simplices. LGZ instead use <strong>amplitude amplification</strong> on the “membership = 1” indicator to deterministically prepare this state in <span class="math display">
+Q_{\mathrm{prep}} \;=\; O\bigl(\sqrt{\tbinom{n}{k+1} / n_k}\bigr) \;=\; O(1/\sqrt{p_k})
+</span> oracle calls. For dense clique complexes — Erdős–Rényi <span class="math inline">G(n, p)</span> at <span class="math inline">p</span> above the threshold, say — <span class="math inline">p_k = \Theta(1)</span> and <span class="math inline">Q_{\mathrm{prep}} = O(1)</span>. For sparse complexes <span class="math inline">p_k</span> can be exponentially small; we return to this failure mode at the end of this lecture.</p>
+<p>To get the <em>mixed</em> state <span class="math inline">\rho_K = P_K / n_k</span> rather than the pure superposition, LGZ purify: prepare <span class="math inline">|\phi\rangle = n_k^{-1/2} \sum_{\sigma \in K_k} |\sigma\rangle |\sigma\rangle</span> on two <span class="math inline">n</span>-qubit registers, then trace out the second. The reduced state on the first register is exactly <span class="math inline">\rho_K</span>. This can be done with the same oracle-call budget.</p>
+</section>
+<section id="stage-2-lcu-simulation-of-the-laplacian" class="level2">
+<h2 class="anchored" data-anchor-id="stage-2-lcu-simulation-of-the-laplacian">Stage 2 — LCU simulation of the Laplacian</h2>
+<p>The Laplacian <span class="math inline">\widetilde{\Delta}_K</span> is a sum of simple terms in the fermionic language: <span class="math display">
+\widetilde{\Delta}_K \;=\; P_K \sum_{v, w} \bigl(a_v^\dagger a_w + a_v a_w^\dagger\bigr) P_K.
+</span> Each <span class="math inline">a_v^\dagger a_w</span> is a Pauli-string of length <span class="math inline">O(n)</span> under Jordan–Wigner. Using the linear-combination-of-unitaries construction of Berry, Childs, Cleve, Kothari and Somma (<em>PRL</em> 2015), we build a block-encoding of <span class="math inline">\widetilde{\Delta}_K</span> with normalisation <span class="math inline">\alpha = n^2</span> (the sum of absolute coefficients, generously bounded) and use qubitisation (Low &amp; Chuang, <em>Quantum</em> 2019) to simulate <span class="math display">
+U \;=\; e^{i \widetilde{\Delta}_K t}
+</span> to precision <span class="math inline">\varepsilon_U</span> in <span class="math display">
+Q_{\mathrm{sim}} \;=\; \widetilde{O}\bigl(\alpha t + \log(1/\varepsilon_U)\bigr)
+\;=\; \widetilde{O}(n^2 t)
+</span> oracle calls. Choosing <span class="math inline">t = \pi / \|\widetilde{\Delta}_K\|</span> so eigenphases sit in <span class="math inline">[0, 1)</span> and noting <span class="math inline">\|\widetilde{\Delta}_K\| = O(k+2) = O(k)</span> gives <span class="math inline">Q_{\mathrm{sim}} = \widetilde{O}(n^2 / k)</span> for a single application of <span class="math inline">U</span>.</p>
+</section>
+<section id="stage-3-qpe-readout-of-the-kernel" class="level2">
+<h2 class="anchored" data-anchor-id="stage-3-qpe-readout-of-the-kernel">Stage 3 — QPE readout of the kernel</h2>
+<p>With simplex-mixture state <span class="math inline">\rho_K</span> and controlled-<span class="math inline">U</span> in hand, QPE with <span class="math inline">m = O(\log(1/\gamma))</span> ancilla qubits resolves all non-zero eigenphases away from zero, where <span class="math inline">\gamma = \lambda_{\min}^+(\widetilde{\Delta}_K)</span> is the spectral gap. The probability of reading phase <span class="math inline">0</span> is <span class="math display">
+\Pr(\mathrm{phase} = 0) \;=\; \mathrm{tr}(\Pi_0 \rho_K) \;=\; \frac{\beta_k}{n_k} \;=\; \widetilde{\beta}_k.
+</span> To estimate this probability to additive precision <span class="math inline">\varepsilon</span> with confidence <span class="math inline">1 - \delta</span>, run the QPE circuit <span class="math inline">S = O(\log(1/\delta) / \varepsilon^2)</span> times and take the sample frequency. Amplitude estimation on the “phase = 0” projector improves this to <span class="math inline">S = O(\log(1/\delta) / \varepsilon)</span> — a quadratic Heisenberg-limited improvement that Hayakawa 2022 exploits in full (<a href="../lectures/04-hayakawa-2022.html">Lecture 4</a>); LGZ stated their result without this improvement.</p>
+<p><strong>Total cost, with the LGZ shot-counting:</strong> <span class="math display">
+T_{\mathrm{LGZ}} \;=\; S \cdot m \cdot Q_{\mathrm{sim}} \cdot Q_{\mathrm{prep}}
+\;=\; \widetilde{O}\!\left( \frac{1}{\varepsilon^2} \cdot \log\tfrac{1}{\gamma} \cdot \frac{n^2}{k} \cdot \frac{1}{\sqrt{p_k}} \cdot \log\tfrac{1}{\delta} \right).
+</span> Simplifying with the <span class="math inline">\widetilde{O}</span> absorbing polylogarithmic factors and inserting an explicit <span class="math inline">1/\gamma^2</span> for the gap dependence of the kernel resolution step gives the headline bound at the top of this lecture.</p>
+</section>
+<section id="the-complexity-theorem-informal" class="level2">
+<h2 class="anchored" data-anchor-id="the-complexity-theorem-informal">The complexity theorem (informal)</h2>
+<p><strong>Theorem (LGZ 2016, informal).</strong> There is a quantum algorithm that, given <span class="math inline">O_K</span> for a simplicial complex <span class="math inline">K</span> on <span class="math inline">n</span> vertices, parameters <span class="math inline">k \ge 0</span>, <span class="math inline">\varepsilon \in (0, 1)</span>, <span class="math inline">\delta \in (0, 1)</span>, outputs with probability at least <span class="math inline">1 - \delta</span> a value <span class="math inline">\widetilde{\beta}_k^{\mathrm{est}}</span> with <span class="math inline">|\widetilde{\beta}_k^{\mathrm{est}} - \widetilde{\beta}_k| \le \varepsilon</span>, using <span class="math display">
+\widetilde{O}\!\bigl(n^{5/2} \varepsilon^{-2} \gamma^{-2} p_k^{-1/2} \bigr)
+</span> oracle calls and quantum gates, where <span class="math inline">\gamma</span> is the on-complex spectral gap and <span class="math inline">p_k</span> the clique density.</p>
+<p>This is efficient in <span class="math inline">n</span> — polynomial — whereas naive classical diagonalisation of <span class="math inline">\Delta_k</span> is <span class="math inline">O(n_k^3) = O(n^{3(k+1)})</span>, super-polynomial in <span class="math inline">n</span> for fixed <span class="math inline">k</span> and <span class="math inline">n_k = \Theta(\binom{n}{k+1})</span>. That is the “exponential speed-up” headline. <strong>It does not say anything about classical sparse-Lanczos cost, which depends on sparsity and spectral gap, not matrix dimension.</strong></p>
+</section>
+<section id="when-the-lgz-speed-up-is-real-and-when-it-is-not" class="level2">
+<h2 class="anchored" data-anchor-id="when-the-lgz-speed-up-is-real-and-when-it-is-not">When the LGZ speed-up is real — and when it is not</h2>
+<p>Four conditions under which the LGZ cost is competitive:</p>
+<ol type="1">
+<li><strong>Dense clique complex: <span class="math inline">p_k = \Omega(1)</span>.</strong> Otherwise simplex preparation blows up as <span class="math inline">1/\sqrt{p_k}</span>. On sparse complexes — most VR complexes at <em>interesting</em> <span class="math inline">\varepsilon</span> — this condition fails.</li>
+<li><strong>Bounded spectral gap: <span class="math inline">\gamma \ge 1 / \mathrm{poly}(n)</span>.</strong> Otherwise QPE cannot resolve zero from the smallest non-zero eigenvalue in polynomial time. For random complexes this is typically true; for degenerate complexes it can fail.</li>
+<li><strong>Normalised-Betti regime: <span class="math inline">\widetilde{\beta}_k = \Omega(\varepsilon)</span>.</strong> Otherwise additive-<span class="math inline">\varepsilon</span> accuracy on <span class="math inline">\widetilde{\beta}_k</span> gives no information about <span class="math inline">\beta_k</span>. For small-Betti complexes, LGZ gives you almost nothing of value.</li>
+<li><strong>Classical baseline is dense diagonalisation.</strong> If the classical baseline is sparse Lanczos on <span class="math inline">\Delta_k</span> with the same spectral gap, the classical complexity is <span class="math inline">\widetilde{O}(n_k \gamma^{-1/2})</span> per eigenvalue — polynomial in <span class="math inline">n_k</span>, but possibly cheap on sparse instances. We return to this in <a href="../lectures/05-advantage-debate.html">Lecture 5</a>.</li>
+</ol>
+<p>In applied TDA, condition (3) is the one that bites hardest. The practitioner cares about small, robust Betti numbers; the algorithm estimates them to a normalised precision that is only informative when they are large.</p>
+</section>
+<section id="what-lgz-definitely-did" class="level2">
+<h2 class="anchored" data-anchor-id="what-lgz-definitely-did">What LGZ definitely did</h2>
+<p>Stepping back from the critique: LGZ was a conceptual advance. Three contributions that still hold:</p>
+<ul>
+<li>They identified the <strong>right linear-algebraic target</strong> — the combinatorial Laplacian and the Hodge identity <span class="math inline">\beta_k = \dim \ker \Delta_k</span> — rather than trying to quantise the boundary-matrix reduction algorithm directly.</li>
+<li>They introduced the <strong>fermionic encoding</strong> of the boundary operator, which every subsequent QTDA paper reuses.</li>
+<li>They gave the <strong>first non-trivial polynomial-vs-combinatorial separation</strong> for a natural data-analysis task, and in doing so set the vocabulary (clique density, normalised Betti, Laplacian spectrum) that structures the entire field.</li>
+</ul>
+<p>The quantitative speed-up claim has been refined downward; the conceptual framing has held up.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><strong>Lloyd, Seth, Silvano Garnerone, and Paolo Zanardi.</strong> “Quantum algorithms for topological and geometric analysis of data.” <em>Nature Communications</em> 7 (2016), 10138. arXiv:1408.3106. [canonical] The paper whose algorithm this lecture reconstructs.</li>
+<li><strong>Berry, Dominic W., Andrew M. Childs, Richard Cleve, Robin Kothari, and Rolando D. Somma.</strong> “Simulating Hamiltonian dynamics with a truncated Taylor series.” <em>Phys. Rev.&nbsp;Lett.</em> 114 (2015), 090502. arXiv:1412.4687. [canonical] The LCU simulation primitive LGZ invokes for <span class="math inline">e^{i \Delta_k t}</span>.</li>
+<li><strong>Low, Guang Hao and Isaac L. Chuang.</strong> “Hamiltonian simulation by qubitization.” <em>Quantum</em> 3 (2019), 163. arXiv:1610.06546. [canonical] Qubitisation — the sharper replacement for LCU in subsequent analyses.</li>
+<li><strong>Bärtschi, Andreas and Stephan Eidenbenz.</strong> “Deterministic preparation of Dicke states.” In <em>Fundamentals of Computation Theory (FCT 2019)</em>, Springer LNCS 11651, 126–139. arXiv:1904.07358. [canonical] The circuit LGZ needs for the uniform superposition over size-<span class="math inline">(k+1)</span> subsets.</li>
+<li><strong>Brassard, Gilles, Peter Høyer, Michele Mosca, and Alain Tapp.</strong> “Quantum amplitude amplification and estimation.” <em>Contemp. Math.</em> 305 (2002), 53–74. arXiv:quant-ph/0005055. [canonical] Amplitude amplification used in the simplex-preparation stage; amplitude estimation used (later) by Hayakawa.</li>
+<li><strong>Gyurik, Casper, Chris Cade, and Vedran Dunjko.</strong> “Towards quantum advantage via topological data analysis.” <em>Quantum</em> 6 (2022), 855. arXiv:2005.02607. [canonical] The careful complexity-theoretic re-analysis of what LGZ actually proves.</li>
+</ul>
+</section>
+<section id="next" class="level2">
+<h2 class="anchored" data-anchor-id="next">Next</h2>
+<p><a href="../lectures/04-hayakawa-2022.html">Lecture 4 · Hayakawa (2022)</a> — the first quantum algorithm for the <em>persistent</em> Betti number <span class="math inline">\beta_k^{i,j}</span>, built on top of the persistent combinatorial Laplacian and using amplitude estimation to improve the LGZ shot cost from <span class="math inline">1/\varepsilon^2</span> to <span class="math inline">1/\varepsilon</span>.</p>
 
 
 <!-- -->
@@ -1160,25 +1322,155 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "3 · Lloyd, Garnerone &amp; Zanardi (2016)"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "The foundational quantum-TDA algorithm"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "AIRINA Labs"</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>**Reference.** Lloyd, S., Garnerone, S., &amp; Zanardi, P. (2016). *Quantum algorithms for topological and geometric analysis of data.* Nature Communications 7, 10138. <span class="co">[</span><span class="ot">DOI: 10.1038/ncomms10138</span><span class="co">](https://doi.org/10.1038/ncomms10138)</span>. Open access.</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">## The claim</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>An efficient quantum algorithm for estimating **normalised Betti numbers** of simplicial complexes built from point-cloud data, with running time polynomial in the number of points, the homology dimension, and the inverse accuracy.</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>*To be written: the three subroutines (Grover-style simplex membership, mixed-state preparation, phase estimation on the combinatorial Laplacian) · exact statement of the complexity theorem · what the normalisation hides · the implicit input-model assumption that distinguishes LGZ from a problem-solving algorithm.*</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why it matters</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "3 · Lloyd, Garnerone and Zanardi (2016)"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "The first end-to-end quantum algorithm for Betti-number estimation"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "A careful walk-through of the LGZ algorithm — fermionic encoding of the boundary operator, Grover-style simplex-register preparation, Hamiltonian simulation of the combinatorial Laplacian, phase-estimation readout of the kernel dimension — with an explicit statement of the complexity theorem and of the four conditions under which the stated speed-up holds."</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "AIRINA Labs"</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## What you'll get from this lecture</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>By the end of this page you'll be able to:</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Write down the fermionic realisation of the simplicial boundary operator used in LGZ, and check it reproduces the sign convention of <span class="co">[</span><span class="ot">Lecture 1</span><span class="co">](01-classical-tda-recap.qmd)</span>.</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Reconstruct the LGZ algorithm as a particular instantiation of the three-stage pipeline of <span class="co">[</span><span class="ot">Lecture 2</span><span class="co">](02-quantum-tda-pipeline.qmd)</span> — Grover-amplified simplex preparation, LCU-style Laplacian simulation, QPE kernel-dimension readout.</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Quote the LGZ complexity theorem and identify the four conditions (dense clique complex, bounded condition number, gapped spectrum, additive-precision regime) under which the stated speed-up is meaningful.</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Say precisely what the LGZ "exponential speed-up" is over — the classical baseline it beats and the classical baselines it does not.</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>LGZ was the first paper to argue a **polynomial-vs-combinatorial** separation for a natural learning-adjacent task, and it set the vocabulary (clique-dense inputs, normalised Betti, Laplacian spectrum) that every subsequent paper uses.</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## The claim, in one paragraph</span></span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>→ <span class="co">[</span><span class="ot">Lecture 4 · Hayakawa (2022)</span><span class="co">](04-hayakawa-2022.qmd)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>LGZ's claim: there is a quantum algorithm that, given access to a simplicial complex $K$ on $n$ vertices via a sparse membership oracle, estimates the normalised Betti number $\widetilde{\beta}_k = \beta_k(K) / n_k$ to additive precision $\varepsilon$ with probability at least $1 - \delta$, in time</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>T_{\mathrm{LGZ}} \;=\; \widetilde{O}<span class="sc">\!</span>\left( \frac{n^{5/2}}{\varepsilon^2 \gamma^2} \cdot \frac{1}{\sqrt{p_k}} \cdot \log(1/\delta) \right),</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>where $\gamma$ is the spectral gap between zero and the smallest non-zero eigenvalue of the Laplacian $\Delta_k$ restricted to the on-complex subspace, and $p_k = n_k / \binom{n}{k+1}$ is the fraction of candidate $(k+1)$-subsets that are actually $k$-simplices of $K$. The classical comparison baseline LGZ beat was naive $O(n_k^3)$ dense diagonalisation of $\Delta_k$ — exponential in $n$ when $n_k = \Theta(\binom{n}{k+1})$. Whether the quantum algorithm also beats *sparse-Lanczos* classical methods is the subject of <span class="co">[</span><span class="ot">Lecture 5</span><span class="co">](05-advantage-debate.qmd)</span>; on many of the regimes where LGZ claims a speed-up, it does not.</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>The rest of this lecture is the structural walk-through behind this bound.</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="fu">## Encoding the complex</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>LGZ use the $n$-qubit indicator encoding of <span class="co">[</span><span class="ot">Lecture 2</span><span class="co">](02-quantum-tda-pipeline.qmd)</span>: a simplex $\sigma \subseteq V$ is a computational basis state $|\sigma\rangle = |x_1 \cdots x_n\rangle$ with $x_v = 1$ iff $v \in \sigma$. Access to the complex is through a classical oracle $f_K : <span class="sc">\{</span>0,1<span class="sc">\}</span>^n \to <span class="sc">\{</span>0,1<span class="sc">\}</span>$ with $f_K(x) = 1$ iff $<span class="sc">\{</span>v : x_v = 1<span class="sc">\}</span>$ is a simplex of $K$. The quantum version of this is the standard unitary extension</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>O_K : |x\rangle |y\rangle \;\mapsto\; |x\rangle |y \oplus f_K(x)\rangle.</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>For Vietoris–Rips complexes $f_K$ is cheap to compute — check that the maximum pairwise distance among the chosen vertices is at most $\varepsilon$ — so the oracle is efficient in the problem-specific sense. For clique complexes of a graph $G$, $f_K$ just checks that the selected vertex set induces a clique. We treat $O_K$ as a single primitive throughout.</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="fu">## The boundary operator as a fermionic operator</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>LGZ's key observation is that the oriented simplicial boundary operator $d_k$ can be realised as a specific fermionic operator on $\mathcal{H} = (\mathbb{C}^2)^{\otimes n}$. For each vertex $v \in <span class="sc">\{</span>1, \ldots, n<span class="sc">\}</span>$ introduce fermionic annihilation operators $a_v$ satisfying $<span class="sc">\{</span>a_v, a_w^\dagger<span class="sc">\}</span> = \delta_{vw}$ under the Jordan–Wigner transformation</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>a_v \;=\; \Bigl(\prod_{u &lt; v} Z_u\Bigr) \cdot \frac{X_v + i Y_v}{2}.</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>The Jordan–Wigner string provides exactly the signs that match the oriented simplicial boundary convention $d_k <span class="co">[</span><span class="ot">v_0, \ldots, v_k</span><span class="co">]</span> = \sum_i (-1)^i <span class="co">[</span><span class="ot">v_0, \ldots, \widehat{v_i}, \ldots, v_k</span><span class="co">]</span>$. LGZ then define</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>B \;=\; \sum_{v=1}^{n} a_v,</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>which as an operator on the indicator-encoded Hilbert space acts on simplex basis states $|\sigma\rangle$ by removing one vertex at a time *with the correct signs*. Projecting to the on-complex subspace via $P_K$ gives the on-complex boundary</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>\widetilde{B}_K \;=\; P_K B P_K,</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>and the full on-complex Laplacian is</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>\widetilde{\Delta}_K \;=\; \widetilde{B}_K^\dagger \widetilde{B}_K + \widetilde{B}_K \widetilde{B}_K^\dagger \;=\; P_K \bigl(B^\dagger B + B B^\dagger\bigr) P_K.</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>A short calculation using $<span class="sc">\{</span>a_v, a_w^\dagger<span class="sc">\}</span> = \delta_{vw}$ shows that $B^\dagger B + B B^\dagger = n \cdot I$, i.e. in the bulk Hilbert space the Laplacian is a multiple of the identity — the structure of the complex enters entirely through the projector $P_K$. Restricting back to the $k$-simplex subspace $\mathcal{H}_{K,k}$ recovers the combinatorial Laplacian $\Delta_k$ of <span class="co">[</span><span class="ot">Lecture 1</span><span class="co">](01-classical-tda-recap.qmd)</span>.</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>**Why this encoding is good.** Three practical reasons:</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>$B$ is a sum of $n$ local operators (each $a_v$ is a Pauli-string of weight at most $n$ under Jordan–Wigner, but the operator itself acts on a single site plus a string of $Z$s), so block-encoding $B$ is a direct application of LCU.</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>The sign convention of the oriented boundary is automatic — no bookkeeping of simplex orientations.</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>The projector $P_K$ can be implemented by a single call to $O_K$ plus an uncomputation, and amplitude-amplifying $P_K$ gives the simplex-mixture state preparation.</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="fu">## Stage 1 — the LGZ simplex-preparation subroutine</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>Start with the uniform superposition over all size-$(k+1)$ subsets of $V$:</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>\psi_{\mathrm{Dicke}}^{n,k+1}\rangle \;=\; \binom{n}{k+1}^{-1/2} \sum_{<span class="pp">|</span>\sigma<span class="pp">|</span> = k+1} <span class="pp">|</span>\sigma\rangle.</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>This is a **Dicke state** and has an explicit $O(n k)$-depth preparation circuit (Bärtschi &amp; Eidenbenz, *LATIN 2019*, arXiv:1904.07358). Applying $O_K$ to an ancilla and measuring, conditional on the ancilla reading $1$, yields the uniform superposition over *on-complex* $k$-simplices. LGZ instead use **amplitude amplification** on the "membership = 1" indicator to deterministically prepare this state in</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>Q_{\mathrm{prep}} \;=\; O\bigl(\sqrt{\tbinom{n}{k+1} / n_k}\bigr) \;=\; O(1/\sqrt{p_k})</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>oracle calls. For dense clique complexes — Erdős–Rényi $G(n, p)$ at $p$ above the threshold, say — $p_k = \Theta(1)$ and $Q_{\mathrm{prep}} = O(1)$. For sparse complexes $p_k$ can be exponentially small; we return to this failure mode at the end of this lecture.</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>To get the *mixed* state $\rho_K = P_K / n_k$ rather than the pure superposition, LGZ purify: prepare $|\phi\rangle = n_k^{-1/2} \sum_{\sigma \in K_k} |\sigma\rangle |\sigma\rangle$ on two $n$-qubit registers, then trace out the second. The reduced state on the first register is exactly $\rho_K$. This can be done with the same oracle-call budget.</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="fu">## Stage 2 — LCU simulation of the Laplacian</span></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>The Laplacian $\widetilde{\Delta}_K$ is a sum of simple terms in the fermionic language:</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>\widetilde{\Delta}_K \;=\; P_K \sum_{v, w} \bigl(a_v^\dagger a_w + a_v a_w^\dagger\bigr) P_K.</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>Each $a_v^\dagger a_w$ is a Pauli-string of length $O(n)$ under Jordan–Wigner. Using the linear-combination-of-unitaries construction of Berry, Childs, Cleve, Kothari and Somma (*PRL* 2015), we build a block-encoding of $\widetilde{\Delta}_K$ with normalisation $\alpha = n^2$ (the sum of absolute coefficients, generously bounded) and use qubitisation (Low &amp; Chuang, *Quantum* 2019) to simulate</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>U \;=\; e^{i \widetilde{\Delta}_K t}</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>to precision $\varepsilon_U$ in</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>Q_{\mathrm{sim}} \;=\; \widetilde{O}\bigl(\alpha t + \log(1/\varepsilon_U)\bigr)</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>\;=\; \widetilde{O}(n^2 t)</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>oracle calls. Choosing $t = \pi / <span class="sc">\|</span>\widetilde{\Delta}_K\|$ so eigenphases sit in $[0, 1)$ and noting $\|\widetilde{\Delta}_K\| = O(k+2) = O(k)$ gives $Q_{\mathrm{sim}} = \widetilde{O}(n^2 / k)$ for a single application of $U$.</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a><span class="fu">## Stage 3 — QPE readout of the kernel</span></span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>With simplex-mixture state $\rho_K$ and controlled-$U$ in hand, QPE with $m = O(\log(1/\gamma))$ ancilla qubits resolves all non-zero eigenphases away from zero, where $\gamma = \lambda_{\min}^+(\widetilde{\Delta}_K)$ is the spectral gap. The probability of reading phase $0$ is</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>\Pr(\mathrm{phase} = 0) \;=\; \mathrm{tr}(\Pi_0 \rho_K) \;=\; \frac{\beta_k}{n_k} \;=\; \widetilde{\beta}_k.</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>To estimate this probability to additive precision $\varepsilon$ with confidence $1 - \delta$, run the QPE circuit $S = O(\log(1/\delta) / \varepsilon^2)$ times and take the sample frequency. Amplitude estimation on the "phase = 0" projector improves this to $S = O(\log(1/\delta) / \varepsilon)$ — a quadratic Heisenberg-limited improvement that Hayakawa 2022 exploits in full (<span class="co">[</span><span class="ot">Lecture 4</span><span class="co">](04-hayakawa-2022.qmd)</span>); LGZ stated their result without this improvement.</span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>**Total cost, with the LGZ shot-counting:**</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>T_{\mathrm{LGZ}} \;=\; S \cdot m \cdot Q_{\mathrm{sim}} \cdot Q_{\mathrm{prep}}</span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>\;=\; \widetilde{O}<span class="sc">\!</span>\left( \frac{1}{\varepsilon^2} \cdot \log\tfrac{1}{\gamma} \cdot \frac{n^2}{k} \cdot \frac{1}{\sqrt{p_k}} \cdot \log\tfrac{1}{\delta} \right).</span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>Simplifying with the $\widetilde{O}$ absorbing polylogarithmic factors and inserting an explicit $1/\gamma^2$ for the gap dependence of the kernel resolution step gives the headline bound at the top of this lecture.</span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a><span class="fu">## The complexity theorem (informal)</span></span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>**Theorem (LGZ 2016, informal).** There is a quantum algorithm that, given $O_K$ for a simplicial complex $K$ on $n$ vertices, parameters $k \ge 0$, $\varepsilon \in (0, 1)$, $\delta \in (0, 1)$, outputs with probability at least $1 - \delta$ a value $\widetilde{\beta}_k^{\mathrm{est}}$ with $|\widetilde{\beta}_k^{\mathrm{est}} - \widetilde{\beta}_k| \le \varepsilon$, using</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>\widetilde{O}<span class="sc">\!</span>\bigl(n^{5/2} \varepsilon^{-2} \gamma^{-2} p_k^{-1/2} \bigr)</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>oracle calls and quantum gates, where $\gamma$ is the on-complex spectral gap and $p_k$ the clique density.</span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>This is efficient in $n$ — polynomial — whereas naive classical diagonalisation of $\Delta_k$ is $O(n_k^3) = O(n^{3(k+1)})$, super-polynomial in $n$ for fixed $k$ and $n_k = \Theta(\binom{n}{k+1})$. That is the "exponential speed-up" headline. **It does not say anything about classical sparse-Lanczos cost, which depends on sparsity and spectral gap, not matrix dimension.**</span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a><span class="fu">## When the LGZ speed-up is real — and when it is not</span></span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>Four conditions under which the LGZ cost is competitive:</span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Dense clique complex: $p_k = \Omega(1)$.** Otherwise simplex preparation blows up as $1/\sqrt{p_k}$. On sparse complexes — most VR complexes at *interesting* $\varepsilon$ — this condition fails.</span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Bounded spectral gap: $\gamma \ge 1 / \mathrm{poly}(n)$.** Otherwise QPE cannot resolve zero from the smallest non-zero eigenvalue in polynomial time. For random complexes this is typically true; for degenerate complexes it can fail.</span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Normalised-Betti regime: $\widetilde{\beta}_k = \Omega(\varepsilon)$.** Otherwise additive-$\varepsilon$ accuracy on $\widetilde{\beta}_k$ gives no information about $\beta_k$. For small-Betti complexes, LGZ gives you almost nothing of value.</span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Classical baseline is dense diagonalisation.** If the classical baseline is sparse Lanczos on $\Delta_k$ with the same spectral gap, the classical complexity is $\widetilde{O}(n_k \gamma^{-1/2})$ per eigenvalue — polynomial in $n_k$, but possibly cheap on sparse instances. We return to this in <span class="co">[</span><span class="ot">Lecture 5</span><span class="co">](05-advantage-debate.qmd)</span>.</span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>In applied TDA, condition (3) is the one that bites hardest. The practitioner cares about small, robust Betti numbers; the algorithm estimates them to a normalised precision that is only informative when they are large.</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a><span class="fu">## What LGZ definitely did</span></span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>Stepping back from the critique: LGZ was a conceptual advance. Three contributions that still hold:</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>They identified the **right linear-algebraic target** — the combinatorial Laplacian and the Hodge identity $\beta_k = \dim \ker \Delta_k$ — rather than trying to quantise the boundary-matrix reduction algorithm directly.</span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>They introduced the **fermionic encoding** of the boundary operator, which every subsequent QTDA paper reuses.</span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>They gave the **first non-trivial polynomial-vs-combinatorial separation** for a natural data-analysis task, and in doing so set the vocabulary (clique density, normalised Betti, Laplacian spectrum) that structures the entire field.</span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>The quantitative speed-up claim has been refined downward; the conceptual framing has held up.</span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a><span class="fu">## References</span></span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Lloyd, Seth, Silvano Garnerone, and Paolo Zanardi.** "Quantum algorithms for topological and geometric analysis of data." *Nature Communications* 7 (2016), 10138. arXiv:1408.3106. <span class="co">[</span><span class="ot">canonical</span><span class="co">]</span> The paper whose algorithm this lecture reconstructs.</span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Berry, Dominic W., Andrew M. Childs, Richard Cleve, Robin Kothari, and Rolando D. Somma.** "Simulating Hamiltonian dynamics with a truncated Taylor series." *Phys. Rev. Lett.* 114 (2015), 090502. arXiv:1412.4687. <span class="co">[</span><span class="ot">canonical</span><span class="co">]</span> The LCU simulation primitive LGZ invokes for $e^{i \Delta_k t}$.</span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Low, Guang Hao and Isaac L. Chuang.** "Hamiltonian simulation by qubitization." *Quantum* 3 (2019), 163. arXiv:1610.06546. <span class="co">[</span><span class="ot">canonical</span><span class="co">]</span> Qubitisation — the sharper replacement for LCU in subsequent analyses.</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Bärtschi, Andreas and Stephan Eidenbenz.** "Deterministic preparation of Dicke states." In *Fundamentals of Computation Theory (FCT 2019)*, Springer LNCS 11651, 126–139. arXiv:1904.07358. <span class="co">[</span><span class="ot">canonical</span><span class="co">]</span> The circuit LGZ needs for the uniform superposition over size-$(k+1)$ subsets.</span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Brassard, Gilles, Peter Høyer, Michele Mosca, and Alain Tapp.** "Quantum amplitude amplification and estimation." *Contemp. Math.* 305 (2002), 53–74. arXiv:quant-ph/0005055. <span class="co">[</span><span class="ot">canonical</span><span class="co">]</span> Amplitude amplification used in the simplex-preparation stage; amplitude estimation used (later) by Hayakawa.</span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Gyurik, Casper, Chris Cade, and Vedran Dunjko.** "Towards quantum advantage via topological data analysis." *Quantum* 6 (2022), 855. arXiv:2005.02607. <span class="co">[</span><span class="ot">canonical</span><span class="co">]</span> The careful complexity-theoretic re-analysis of what LGZ actually proves.</span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next</span></span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Lecture 4 · Hayakawa (2022)</span><span class="co">](04-hayakawa-2022.qmd)</span> — the first quantum algorithm for the *persistent* Betti number $\beta_k^{i,j}$, built on top of the persistent combinatorial Laplacian and using amplitude estimation to improve the LGZ shot cost from $1/\varepsilon^2$ to $1/\varepsilon$.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
